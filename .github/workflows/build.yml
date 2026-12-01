@@ -12,5 +12,8 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Check design token list is up to date
+        run: node scripts/generate-design-tokens-doc.mjs --check
+
       - name: Build Next.js app
         run: npm run build
