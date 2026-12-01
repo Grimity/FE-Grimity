@@ -34,3 +34,7 @@ Figma 링크와 함께 컴포넌트 구현 요청이 오면, **반드시 `src/co
 | **Thumbnail** | `Thumbnail` |
 | **Dm** | `ChatBubble`, `DmInput`, `DmList` |
 | **GroupSettings** | `GroupSettings` |
+
+## spec 파일로 구현할 때
+
+`docs/design-specs/<ComponentName>.md`로 구현 요청이 오면 spec 파일을 디자인 기준으로 삼는다. spec의 **미정 사항**은 임의로 정하지 않고 질문한다. 작성 형식은 [docs/design-specs/README.md](design-specs/README.md)에 있다.
