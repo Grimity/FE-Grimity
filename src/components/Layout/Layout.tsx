@@ -86,7 +86,7 @@ export default function Layout({ children }: LayoutProps) {
   const user_id = useAuthStore((s) => s.user_id);
   const { setIsLoggedIn, setAccessToken, setUserId, setIsAuthReady } = useAuthStore.getState();
   const { data: myData, refetch: fetchMyData } = useMyData();
-  const { currentChatId, setHasUnreadMessages } = useChatStore();
+  const { currentChatId, hasUnreadMessages, setHasUnreadMessages } = useChatStore();
   const { socket, isConnected } = useSocket();
   const logout = useLogout();
   const { showToast } = useToast();
@@ -125,6 +125,14 @@ export default function Layout({ children }: LayoutProps) {
   }, [isMobile]);
 
   const closeMobileSidebar = useCallback(() => setIsMobileSidebarOpen(false), []);
+
+  const showInquiryEmailCopyToast = useCallback(
+    (result: "success" | "error") => {
+      if (result === "success") showToast("링크를 복사했어요", "success");
+      else showToast("복사에 실패했습니다.", "error");
+    },
+    [showToast],
+  );
 
   // 모바일은 프로필 클릭으로 사이드바 열기, 데스크톱은 드롭다운 토글
   const onProfileClick = useCallback(() => {
@@ -439,6 +447,8 @@ export default function Layout({ children }: LayoutProps) {
               onLoginClick={goToLogin}
               onLogoutClick={logout}
               onNavigate={isMobile ? closeMobileSidebar : undefined}
+              hasUnreadMessages={hasUnreadMessages}
+              onInquiryEmailCopy={showInquiryEmailCopyToast}
             />
           )}
           {children}

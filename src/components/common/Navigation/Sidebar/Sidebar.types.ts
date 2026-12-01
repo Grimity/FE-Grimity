@@ -12,4 +12,6 @@ export interface SidebarProps {
   onProfileSavedClick?: () => void;
   activeRoute?: string;
   onNavigate?: (route: string) => void;
+  hasUnreadMessages?: boolean;
+  onInquiryEmailCopy?: (result: "success" | "error") => void;
 }

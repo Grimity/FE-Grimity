@@ -54,6 +54,11 @@ export const DesktopLoggedIn: Story = {
   args: { isLoggedIn: true, user: userData },
 };
 
+export const DesktopUnreadDm: Story = {
+  parameters: { viewport: { defaultViewport: "responsive" } },
+  args: { isLoggedIn: true, user: userData, hasUnreadMessages: true },
+};
+
 export const Tablet: Story = {
   parameters: { viewport: { defaultViewport: "tablet" } },
 };
