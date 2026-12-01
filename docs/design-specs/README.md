@@ -19,7 +19,7 @@
 ### 처음 한 번 준비하기
 
 1. Claude에서 Project를 하나 만든다.
-2. Project 지식에 이 폴더의 `README.md`, `_template.md`, `examples/SolidButton.md`를 올린다.
+2. Project 지식에 이 폴더의 `README.md`, `_template.md`, `tokens.md`, `examples/SolidButton.md`를 올린다.
 3. 컴포넌트 초안은 이 Project 안의 대화에서 만든다.
 
 이 폴더의 파일이 바뀌면 Project 지식의 파일도 새로 올린다.
@@ -34,7 +34,7 @@
 - Project 지식의 _template.md 형식을 그대로 따르고, README.md의 작성 기준을 지켜.
 - 채운 예시는 examples/SolidButton.md를 참고해.
 - 모든 섹션을 채워. 해당 사항이 없는 섹션에는 "해당 없음"이라고 써.
-- 색, 글자, 간격, 모서리는 README.md의 토큰 표기로 써. 디자인 시스템에 없는 값은 실제 값을 쓰고 "토큰 없음"이라고 표시해.
+- 색, 글자, 간격, 모서리, 그림자는 tokens.md에 있는 이름으로만 써. 맞는 토큰이 없는 값은 실제 값을 쓰고 "토큰 없음"이라고 표시해.
 - 디자인에서 정하지 않은 것은 추측해서 채우지 말고 "미정 사항"에 써.
 - 결과는 <ComponentName>.md 파일 하나의 md 원문으로만 줘.
 ```
@@ -82,7 +82,7 @@ PR에 아래 검사 결과가 달렸어. spec을 고쳐서 md 원문 전체를 �
 
 ### 토큰 이름
 
-값은 토큰 이름으로 쓴다. 토큰 정의는 `src/styles/tokens/`에 있다.
+값은 토큰 이름으로 쓴다. 쓸 수 있는 토큰 전체와 라이트, 다크 값은 [`tokens.md`](tokens.md)에 있다.
 
 | 종류 | spec에 쓰는 형식 | 코드에서 쓰는 이름 |
 |---|---|---|
@@ -92,7 +92,9 @@ PR에 아래 검사 결과가 달렸어. spec을 고쳐서 md 원문 전체를 �
 | 모서리 | `radius sm` | `radius.$radius-sm` |
 | 그림자 | `shadow level1` | `$shadow-level1` |
 
-간격 토큰은 2, 4, 6, 8, 10, 12, 16, 20, 24, 28, 32, 36, 40, 48, 56, 64, 72만 있다. 맞는 토큰이 없으면 실제 값을 쓰고 "토큰 없음"이라고 표시한다.
+맞는 토큰이 없으면 실제 값을 쓰고 "토큰 없음"이라고 표시한다.
+
+개발자가 `src/styles`의 토큰을 바꾸면 `node scripts/generate-design-tokens-doc.mjs`로 `tokens.md`를 다시 만든다. 다시 만들지 않으면 **Build** workflow가 실패한다.
 
 ### 브레이크포인트
 
