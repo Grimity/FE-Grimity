@@ -5,7 +5,7 @@ import { useRouter } from "next/router";
 import { useUserDataByUrl } from "@/api/users/getId";
 import { useDeviceStore } from "@/states/deviceStore";
 
-import ToastContainer from "@/components/common/PopUp/Toast/ToastContainer";
+import ToastContainer from "@/components/ToastContainer/ToastContainer";
 import Tab from "@/components/common/SegmentedControl/Tab/Tab";
 
 import ProfileInfo from "./Profile/Profile";

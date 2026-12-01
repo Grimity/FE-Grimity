@@ -4,8 +4,8 @@ import clsx from "clsx";
 
 import { useToast } from "@/hooks/useToast";
 
-import Toast from "./Toast";
-import type { ToastType as PopUpToastType } from "./Toast.types";
+import Toast from "@/components/common/PopUp/Toast/Toast";
+import type { ToastType as PopUpToastType } from "@/components/common/PopUp/Toast/Toast.types";
 import styles from "./ToastContainer.module.scss";
 
 type LegacyToastType = "success" | "error" | "warning" | "information";

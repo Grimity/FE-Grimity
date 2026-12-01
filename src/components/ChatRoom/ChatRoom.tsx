@@ -16,7 +16,7 @@ import { useAuthStore } from "@/states/authStore";
 
 import ChatRoomHeader from "@/components/ChatRoom/Header/Header";
 import MessageList from "@/components/ChatRoom/MessageList/MessageList";
-import ToastContainer from "@/components/common/PopUp/Toast/ToastContainer";
+import ToastContainer from "@/components/ToastContainer/ToastContainer";
 import DmInput from "@/components/common/Dm/DmInput/DmInput";
 import ImageViewer from "@/components/ImageViewer/ImageViewer";
 
