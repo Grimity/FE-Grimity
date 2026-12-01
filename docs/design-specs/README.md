@@ -8,6 +8,10 @@
 2. [`_template.md`](_template.md)를 복사해서 `docs/design-specs/<ComponentName>.md`로 저장한다.
 3. 아래 작성 기준에 따라 모든 섹션을 채운다.
 4. spec 파일 하나만 담은 PR을 연다.
+5. **Design spec implement** workflow가 spec을 검사한다. 형식이 틀렸거나 미정 사항이 남아 있으면 PR에 코멘트를 남기고 구현하지 않는다. spec을 고쳐 다시 push하면 검사를 다시 한다.
+6. 검사를 통과하면 workflow가 컴포넌트와 story를 구현해서 같은 PR에 커밋한다. 개발자가 리뷰하고 머지한다.
+
+push하기 전에 직접 검사하려면 저장소 루트에서 `node scripts/check-design-spec.mjs docs/design-specs/<ComponentName>.md`를 실행한다.
 
 채운 예시는 [`examples/SolidButton.md`](examples/SolidButton.md)에 있다.
 
