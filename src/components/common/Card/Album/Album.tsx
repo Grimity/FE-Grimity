@@ -15,7 +15,6 @@ import { THUMBNAIL_PATH } from "@/constants/imageUrl";
 
 import styles from "./Album.module.scss";
 import type { AlbumProps, AlbumRank } from "./Album.types";
-import AlbumAuthorNickname from "./AlbumAuthorNickname";
 
 const RANK_ICON_MAP: Record<AlbumRank, "rank-1" | "rank-2" | "rank-3" | "rank-4"> = {
   1: "rank-1",
@@ -41,8 +40,6 @@ export default function Album({
   viewCount,
   isLiked: isLikedProp,
   feedHref,
-  profileHref,
-  authorUrl,
   linkHref,
   onClick,
   onCheckClick,
@@ -170,17 +167,6 @@ export default function Album({
       node
     );
 
-  const nicknameNode =
-    profileHref || authorUrl ? (
-      <AlbumAuthorNickname
-        nickname={nickname}
-        profileHref={profileHref}
-        authorUrl={authorUrl}
-      />
-    ) : (
-      nickname
-    );
-
   return (
     <article
       className={clsx(styles.album, className)}
@@ -207,7 +193,7 @@ export default function Album({
         )}
         <UserInfo
           type="default"
-          nickname={nicknameNode}
+          nickname={nickname}
           showHeart
           heartCount={likeCount.toString()}
           showView

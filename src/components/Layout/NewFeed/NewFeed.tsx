@@ -6,6 +6,7 @@ import { useAuthStore } from "@/states/authStore";
 import { useFeedsLikeMutation } from "@/queries/feeds/useFeedsLikeMutation";
 
 import Album from "@/components/common/Card/Album/Album";
+import AlbumAuthorNickname from "@/components/AlbumAuthorNickname/AlbumAuthorNickname";
 import Title from "@/components/Layout/Title/Title";
 
 import { NewFeedProps } from "@/components/Layout/NewFeed/NewFeed.types";
@@ -64,13 +65,13 @@ export default function NewFeed({ isDetail = false }: NewFeedProps) {
                 variant="mainTitle"
                 imageUrl={feed.thumbnail}
                 title={feed.title}
-                nickname={feed.author?.name ?? ""}
+                nickname={
+                  <AlbumAuthorNickname nickname={feed.author?.name ?? ""} authorUrl={authorUrl} />
+                }
                 likeCount={feed.likeCount}
                 viewCount={feed.viewCount}
                 isLiked={isLoggedIn ? isLiked : undefined}
                 feedHref={`/feeds/${feed.id}`}
-                profileHref={authorUrl ? `/${authorUrl}` : undefined}
-                authorUrl={authorUrl ?? undefined}
                 onLikeClick={
                   isLoggedIn
                     ? () => toggleLike({ id: feed.id, isLiked })

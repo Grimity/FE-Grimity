@@ -6,8 +6,8 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { GoogleOAuthProvider } from "@react-oauth/google";
 
 import Layout from "@/components/Layout/Layout";
-import ToastContainer from "@/components/common/PopUp/Toast/ToastContainer";
-import GlobalLoading from "@/components/common/Loading/GlobalLoading/GlobalLoading";
+import ToastContainer from "@/components/ToastContainer/ToastContainer";
+import GlobalLoading from "@/components/GlobalLoading/GlobalLoading";
 import ModalProvider from "@/components/Modal/Provider";
 
 import { useInitializeDevice } from "@/hooks/useInitializeDevice";

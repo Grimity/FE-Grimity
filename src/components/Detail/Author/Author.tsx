@@ -18,6 +18,7 @@ import SolidButton from "@/components/common/Button/SolidButton/SolidButton";
 import OutlinedButton from "@/components/common/Button/OutlinedButton/OutlinedButton";
 import Icon from "@/components/common/Icon/Icon";
 import Album from "@/components/common/Card/Album/Album";
+import AlbumAuthorNickname from "@/components/AlbumAuthorNickname/AlbumAuthorNickname";
 
 export default function Author({ authorId, authorUrl }: AuthorProps) {
   const { data: userData } = useUserData(authorId);
@@ -117,12 +118,10 @@ export default function Author({ authorId, authorUrl }: AuthorProps) {
                   variant="mainTitle"
                   imageUrl={feed.thumbnail}
                   title={feed.title}
-                  nickname={userData.name}
+                  nickname={<AlbumAuthorNickname nickname={userData.name} authorUrl={authorUrl} />}
                   likeCount={feed.likeCount}
                   viewCount={feed.viewCount}
                   feedHref={`/feeds/${feed.id}`}
-                  profileHref={profileHref}
-                  authorUrl={authorUrl}
                 />
               </SwiperSlide>
             ))}

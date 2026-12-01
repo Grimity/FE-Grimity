@@ -161,29 +161,3 @@
   color: inherit;
   min-width: 0;
 }
-
-.nicknameWrap {
-  position: relative;
-  display: inline-flex;
-  min-width: 0;
-}
-
-.nicknameLink,
-.nicknameText {
-  display: inline-block;
-  text-decoration: none;
-  color: inherit;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.nicknameLink {
-  cursor: pointer;
-}
-
-.hoverPopup {
-  position: fixed;
-  z-index: 1000;
-}

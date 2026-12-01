@@ -4,6 +4,7 @@ import { subWeeks } from "date-fns";
 
 import DatePicker from "@/components/common/DatePicker";
 import Album from "@/components/common/Card/Album/Album";
+import AlbumAuthorNickname from "@/components/AlbumAuthorNickname/AlbumAuthorNickname";
 import Tab from "@/components/common/SegmentedControl/Tab/Tab";
 
 import { useRankings } from "@/api/feeds/getRankings";
@@ -88,13 +89,13 @@ export default function PopularFeed() {
               variant="mainTitle"
               imageUrl={feed.thumbnail}
               title={feed.title}
-              nickname={feed.author?.name ?? ""}
+              nickname={
+                <AlbumAuthorNickname nickname={feed.author?.name ?? ""} authorUrl={authorUrl} />
+              }
               likeCount={feed.likeCount}
               viewCount={feed.viewCount}
               isLiked={isLoggedIn ? isLiked : undefined}
               feedHref={`/feeds/${feed.id}`}
-              profileHref={authorUrl ? `/${authorUrl}` : undefined}
-              authorUrl={authorUrl ?? undefined}
               onLikeClick={isLoggedIn ? () => toggleLike({ id: feed.id, isLiked }) : undefined}
             />
           );

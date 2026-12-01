@@ -12,8 +12,6 @@ import BottomSheet from "@/components/common/PopUp/BottomSheet/BottomSheet";
 import SolidButton from "@/components/common/Button/SolidButton/SolidButton";
 import { PATH_ROUTES } from "@/constants/routes";
 import { EXTERNAL_URLS } from "@/constants/serviceurl";
-import { useToast } from "@/hooks/useToast";
-import { useChatStore } from "@/states/chatStore";
 import { useDeviceStore } from "@/states/deviceStore";
 
 import styles from "./Sidebar.module.scss";
@@ -74,11 +72,11 @@ export default function Sidebar({
   onProfileSavedClick,
   activeRoute,
   onNavigate,
+  hasUnreadMessages = false,
+  onInquiryEmailCopy,
 }: SidebarProps) {
   const router = useRouter();
-  const hasUnreadMessages = useChatStore((s) => s.hasUnreadMessages);
   const isMobile = useDeviceStore((s) => s.isMobile);
-  const { showToast } = useToast();
 
   const [hasInteracted, setHasInteracted] = useState(false);
   useEffect(() => {
@@ -114,12 +112,12 @@ export default function Sidebar({
   const copyEmail = useCallback(async () => {
     try {
       await navigator.clipboard.writeText(INQUIRY_EMAIL);
-      showToast("링크를 복사했어요", "success");
+      onInquiryEmailCopy?.("success");
       onClose?.();
     } catch {
-      showToast("복사에 실패했습니다.", "error");
+      onInquiryEmailCopy?.("error");
     }
-  }, [showToast, onClose]);
+  }, [onInquiryEmailCopy, onClose]);
 
   const closeInquirySheet = useCallback(() => {
     setIsInquirySheetOpen(false);
@@ -133,12 +131,12 @@ export default function Sidebar({
   const handleCopyInquiryEmail = useCallback(async () => {
     try {
       await navigator.clipboard.writeText(INQUIRY_EMAIL);
-      showToast("링크를 복사했어요", "success");
+      onInquiryEmailCopy?.("success");
       closeInquirySheet();
     } catch {
-      showToast("복사에 실패했습니다.", "error");
+      onInquiryEmailCopy?.("error");
     }
-  }, [showToast, closeInquirySheet]);
+  }, [onInquiryEmailCopy, closeInquirySheet]);
 
   const handleAskClick = useCallback(() => {
     if (isMobile) {
