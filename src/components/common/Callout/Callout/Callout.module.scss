@@ -1,0 +1,41 @@
+@use "@/styles/tokens/colors/semantic" as colors;
+@use "@/styles/tokens/typography/semantic" as typo;
+@use "@/styles/tokens/spacing" as spacing;
+@use "@/styles/tokens/radius" as radius;
+
+.callout {
+  display: flex;
+  align-items: flex-start;
+  gap: spacing.$spacing-8;
+  box-sizing: border-box;
+  width: 100%;
+  padding: spacing.$spacing-12 spacing.$spacing-16;
+  background-color: colors.$surface-gray-subtlest;
+  border: 1px solid colors.$border-gray-subtler;
+  border-radius: radius.$radius-md;
+  cursor: default;
+}
+
+.icon {
+  flex-shrink: 0;
+  margin-top: spacing.$spacing-2;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: spacing.$spacing-4;
+  min-width: 0;
+}
+
+.title {
+  margin: 0;
+  color: colors.$text-gray-bold;
+  @include typo.label-3;
+}
+
+.description {
+  margin: 0;
+  color: colors.$text-gray-normal;
+  @include typo.body-2-r;
+}
