@@ -1,6 +1,6 @@
 # 디자인 spec 작성 방법
 
-이 폴더의 md 파일은 디자인 시스템 컴포넌트를 구현하는 입력이다. 개발자나 Claude Code는 spec 파일만 읽고 `src/components/common/<category>/<component>/`에 컴포넌트와 story를 만든다. 머지 후 `/design-sync`를 실행하면 Claude Design에 반영된다.
+이 폴더의 md 파일은 디자인 시스템 컴포넌트를 구현하는 입력이다. 개발자나 Claude Code는 spec 파일만 읽고 `src/components/common` 아래에 컴포넌트와 story를 만든다. 머지 후 `/design-sync`를 실행하면 Claude Design에 반영된다.
 
 ## spec을 만들고 넘기기
 
@@ -17,6 +17,7 @@
 
 - `component`에는 PascalCase 이름을 쓴다. 이 이름이 폴더 이름과 파일 이름이 된다.
 - `category`에는 `src/components/common` 아래 폴더 이름을 쓴다. 맞는 폴더가 없으면 새 이름을 쓴다.
+- `category`와 `component`가 같으면 컴포넌트는 `src/components/common/<component>/`에 들어간다. `Chip`이 이 경우다. 다르면 `src/components/common/<category>/<component>/`에 들어간다.
 - `status`에는 새 컴포넌트면 `new`, 기존 컴포넌트를 바꾸면 `update`를 쓴다.
 - `design`에는 Claude Design 링크를 쓴다. `figma`는 Figma 프레임이 있을 때만 쓴다.
 
@@ -26,6 +27,7 @@
 - 추측으로 채우지 않는다. 정하지 못한 내용은 **미정 사항**에 쓴다. 구현하는 쪽은 미정 사항을 임의로 정하지 않고 질문한다.
 - **재사용할 컴포넌트**에는 구현 코드가 직접 가져다 쓰는 컴포넌트만 쓴다. 아이콘처럼 쓰는 쪽이 만들어 넘기는 요소는 **Props**에 쓴다.
 - **구성**의 모든 부위에 크기와 색을 쓴다. 아이콘과 스피너도 부위다. 쓰는 쪽이 정하는 값은 "쓰는 쪽이 정함"이라고 쓴다.
+- 글 옆에 놓이는 아이콘은 세로 정렬 기준을 쓴다. 예를 들어 "첫 줄의 가운데에 맞춤"이나 "컨테이너 높이의 가운데에 맞춤"으로 쓴다.
 - **상태**의 각 행에는 색과 커서를 쓰고, 클릭과 키보드 입력을 받는지, 포커스를 받는지 쓴다.
 - **상태 조합**에는 두 상태가 함께 켜질 때의 모양을 쓴다. 상태와 선택 부위가 함께 있을 때도 쓴다. 예를 들어 loading 중에 아이콘이 있으면 스피너와 아이콘이 어떻게 놓이는지 쓴다.
 - **스크린 리더**에는 상태가 바뀔 때 무엇을 읽는지도 쓴다.
