@@ -5,11 +5,51 @@
 ## spec을 만들고 넘기기
 
 1. Claude Design에서 컴포넌트 초안을 만든다.
-2. [`_template.md`](_template.md)를 복사해서 `docs/design-specs/<ComponentName>.md`로 저장한다.
-3. 아래 작성 기준에 따라 모든 섹션을 채운다.
-4. spec 파일 하나만 담은 PR을 연다.
+2. 초안을 만든 대화에서 Claude에게 spec을 쓰게 한다. 방법은 [Claude로 spec 쓰기](#claude로-spec-쓰기)에 있다. 직접 쓰려면 [`_template.md`](_template.md)를 복사해서 아래 작성 기준에 따라 채운다.
+3. 결과를 `<ComponentName>.md` 파일로 저장한다.
+4. spec 파일 하나만 담은 PR을 연다. git을 쓰지 않으면 GitHub 웹에서 연다.
+    1. 저장소의 `docs/design-specs/` 폴더에서 **Add file**을 누르고 **Create new file**을 고른다.
+    2. 파일 이름에 `<ComponentName>.md`를 쓰고 내용을 붙여 넣는다.
+    3. **Commit changes**에서 **Create a new branch for this commit and start a pull request**를 고른다.
 
 채운 예시는 [`examples/SolidButton.md`](examples/SolidButton.md)에 있다.
+
+## Claude로 spec 쓰기
+
+### 처음 한 번 준비하기
+
+1. Claude에서 Project를 하나 만든다.
+2. Project 지식에 이 폴더의 `README.md`, `_template.md`, `examples/SolidButton.md`를 올린다.
+3. 컴포넌트 초안은 이 Project 안의 대화에서 만든다.
+
+이 폴더의 파일이 바뀌면 Project 지식의 파일도 새로 올린다.
+
+### spec을 쓰게 하는 프롬프트
+
+초안이 끝나면 같은 대화에 아래 프롬프트를 붙여 넣는다.
+
+```text
+이 대화에서 만든 디자인으로 Grimity 디자인 시스템 컴포넌트 spec을 써 줘.
+
+- Project 지식의 _template.md 형식을 그대로 따르고, README.md의 작성 기준을 지켜.
+- 채운 예시는 examples/SolidButton.md를 참고해.
+- 모든 섹션을 채워. 해당 사항이 없는 섹션에는 "해당 없음"이라고 써.
+- 색, 글자, 간격, 모서리는 README.md의 토큰 표기로 써. 디자인 시스템에 없는 값은 실제 값을 쓰고 "토큰 없음"이라고 표시해.
+- 디자인에서 정하지 않은 것은 추측해서 채우지 말고 "미정 사항"에 써.
+- 결과는 <ComponentName>.md 파일 하나의 md 원문으로만 줘.
+```
+
+### 검사 코멘트를 받았을 때
+
+PR에 **디자인 spec 검사** 코멘트가 달리면, 같은 대화에 아래 프롬프트와 코멘트 내용을 붙여 넣는다. 고친 결과로 PR의 파일을 바꾼다.
+
+```text
+PR에 아래 검사 결과가 달렸어. spec을 고쳐서 md 원문 전체를 다시 줘.
+미정 사항으로 남은 항목은 내가 정한 내용을 반영해 줘.
+
+(검사 코멘트 붙여 넣기)
+(미정 사항을 정한 내용)
+```
 
 ## 작성 기준
 
