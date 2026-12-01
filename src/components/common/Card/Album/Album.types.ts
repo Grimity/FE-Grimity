@@ -13,7 +13,6 @@ export interface AlbumProps {
   likeCount: number;
   viewCount: number;
   isLiked?: boolean;
-  /** 피드 상세 링크 (이미지·타이틀) */
   feedHref?: string;
   /** 이미지와 타이틀에만 링크. feedHref와 함께 사용하지 않음 */
   linkHref?: string;
