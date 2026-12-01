@@ -105,7 +105,10 @@ function checkSpec(file) {
       `\`category\`는 PascalCase 폴더 이름이어야 합니다. 지금 값은 \`${category}\`입니다.`,
     );
   }
-  const componentDir = join("src/components/common", category, component);
+  const componentDir =
+    category === component
+      ? join("src/components/common", component)
+      : join("src/components/common", category, component);
   if (status === "new" && existsSync(componentDir)) {
     errors.push(
       `\`status: new\`인데 \`${componentDir}\` 폴더가 이미 있습니다. 기존 컴포넌트를 바꾸려면 \`status: update\`를 쓰세요.`,
