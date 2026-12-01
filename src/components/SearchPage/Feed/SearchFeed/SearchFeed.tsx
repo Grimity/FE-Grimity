@@ -8,6 +8,7 @@ import { useFeedsLikeMutation } from "@/queries/feeds/useFeedsLikeMutation";
 import { useGlobalLoading } from "@/hooks/useGlobalLoading";
 
 import Album from "@/components/common/Card/Album/Album";
+import AlbumAuthorNickname from "@/components/AlbumAuthorNickname/AlbumAuthorNickname";
 import Empty from "@/components/common/Empty/Empty";
 import SearchHighlightText from "@/components/SearchPage/SearchHighlightText/SearchHighlightText";
 import { resolveSortOption } from "@/components/SearchPage/searchPage.constants";
@@ -75,13 +76,13 @@ export default function SearchFeed() {
                   variant="mainTitle"
                   imageUrl={feed.thumbnail}
                   title={<SearchHighlightText text={feed.title} keyword={keyword} />}
-                  nickname={feed.author?.name ?? ""}
+                  nickname={
+                    <AlbumAuthorNickname nickname={feed.author?.name ?? ""} authorUrl={authorUrl} />
+                  }
                   likeCount={feed.likeCount}
                   viewCount={feed.viewCount}
                   isLiked={isLiked}
                   feedHref={`/feeds/${feed.id}`}
-                  profileHref={authorUrl ? `/${authorUrl}` : undefined}
-                  authorUrl={authorUrl ?? undefined}
                   onLikeClick={
                     isLoggedIn ? () => toggleLike({ id: feed.id, isLiked }) : undefined
                   }

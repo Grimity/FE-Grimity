@@ -9,7 +9,7 @@ import { usePutFollow } from "@/api/users/putIdFollow";
 import { useDeleteFollow } from "@/api/users/deleteIdFollow";
 import { useToast } from "@/hooks/useToast";
 
-import styles from "./Album.module.scss";
+import styles from "./AlbumAuthorNickname.module.scss";
 
 const HOVER_OPEN_DELAY = 200;
 const HOVER_CLOSE_DELAY = 150;
@@ -18,7 +18,6 @@ const HOVER_GAP = 10;
 
 interface AlbumAuthorNicknameProps {
   nickname: string;
-  profileHref?: string;
   authorUrl?: string;
 }
 
@@ -31,17 +30,7 @@ type Position = {
   placement: "top" | "bottom";
 };
 
-/**
- * Album 카드의 작성자 닉네임 + 호버 시 UserHover 팝업.
- * - profileHref 가 있으면 닉네임을 <Link>로 감쌈
- * - authorUrl 이 있으면 호버 시 작성자 프로필을 lazy fetch 하여 UserHover 노출
- * - 팝업은 Portal 로 document.body 에 렌더 (부모 overflow:hidden 영향을 받지 않음)
- */
-export default function AlbumAuthorNickname({
-  nickname,
-  profileHref,
-  authorUrl,
-}: AlbumAuthorNicknameProps) {
+export default function AlbumAuthorNickname({ nickname, authorUrl }: AlbumAuthorNicknameProps) {
   const wrapRef = useRef<HTMLSpanElement | null>(null);
   const openTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -137,16 +126,16 @@ export default function AlbumAuthorNickname({
     }
   };
 
-  const nicknameNode = profileHref ? (
+  if (!authorUrl) return <>{nickname}</>;
+
+  const nicknameNode = (
     <Link
-      href={profileHref}
+      href={`/${authorUrl}`}
       className={styles.nicknameLink}
       onClick={(e) => e.stopPropagation()}
     >
       {nickname}
     </Link>
-  ) : (
-    <span className={styles.nicknameText}>{nickname}</span>
   );
 
   return (
