@@ -1,5 +1,6 @@
 import clsx from "clsx";
 import Icon from "@/components/common/Icon/Icon";
+import baseStyles from "../ButtonBase.module.scss";
 import styles from "./FloatingButton.module.scss";
 import { FloatingButtonProps } from "./FloatingButton.types";
 
@@ -10,11 +11,14 @@ import { FloatingButtonProps } from "./FloatingButton.types";
 export default function FloatingButton({
   icon,
   disabled = false,
+  loading = false,
   onClick,
   onMouseDown,
   className,
   type = "button",
   "aria-label": ariaLabel,
+  "aria-expanded": ariaExpanded,
+  "aria-haspopup": ariaHasPopup,
 }: FloatingButtonProps) {
   return (
     <button
@@ -23,9 +27,15 @@ export default function FloatingButton({
       onClick={onClick}
       onMouseDown={onMouseDown}
       aria-label={ariaLabel}
-      className={clsx(styles.fab, className)}
+      aria-expanded={ariaExpanded}
+      aria-haspopup={ariaHasPopup}
+      className={clsx(styles.fab, loading && baseStyles.loading, className)}
     >
-      {icon ?? <Icon name="plus" size={24} color="white" />}
+      {loading ? (
+        <span className={baseStyles.spinner} />
+      ) : (
+        (icon ?? <Icon name="plus" size={24} color="white" />)
+      )}
     </button>
   );
 }
