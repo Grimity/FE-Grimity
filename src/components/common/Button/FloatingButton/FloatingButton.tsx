@@ -29,7 +29,6 @@ export default function FloatingButton({
       aria-label={ariaLabel}
       aria-expanded={ariaExpanded}
       aria-haspopup={ariaHasPopup}
-      aria-busy={loading || undefined}
       className={clsx(styles.fab, loading && baseStyles.loading, className)}
     >
       {loading ? (

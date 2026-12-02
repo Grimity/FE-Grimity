@@ -7,7 +7,6 @@ function NavigationPage({ page, active = false, className, ...props }: Navigatio
   return (
     <button
       type="button"
-      role="tab"
       aria-current={active ? "page" : undefined}
       className={clsx(styles.page, active && styles.active, className)}
       {...props}
@@ -41,7 +40,7 @@ export default function Navigation({
   const firstVisiblePage = Math.floor((currentPage - 1) / maxVisiblePages) * maxVisiblePages + 1;
   const lastVisiblePage = Math.min(firstVisiblePage + maxVisiblePages - 1, totalPages);
   const pages = Array.from(
-    { length: Math.max(0, lastVisiblePage - firstVisiblePage + 1) },
+    { length: lastVisiblePage - firstVisiblePage + 1 },
     (_, i) => firstVisiblePage + i,
   );
 
