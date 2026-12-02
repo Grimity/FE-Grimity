@@ -8,6 +8,13 @@ const meta = {
     layout: "centered",
   },
   tags: ["autodocs"],
+  decorators: [
+    (Story) => (
+      <div style={{ width: 375, display: "flex", flexDirection: "column" }}>
+        <Story />
+      </div>
+    ),
+  ],
   argTypes: {
     variant: {
       control: { type: "select" },
