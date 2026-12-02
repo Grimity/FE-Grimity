@@ -18,6 +18,8 @@ export default function TextButton({
   type = "button",
   href,
   "aria-label": ariaLabel,
+  "aria-expanded": ariaExpanded,
+  "aria-haspopup": ariaHasPopup,
 }: TextButtonProps) {
   const classes = clsx(
     baseStyles.button,
@@ -51,6 +53,8 @@ export default function TextButton({
       onClick={onClick}
       onMouseDown={onMouseDown}
       aria-label={ariaLabel}
+      aria-expanded={ariaExpanded}
+      aria-haspopup={ariaHasPopup}
       className={classes}
     >
       {loading && (

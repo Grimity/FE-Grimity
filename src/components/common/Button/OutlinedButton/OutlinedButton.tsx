@@ -16,6 +16,8 @@ export default function OutlinedButton({
   className,
   type = "button",
   "aria-label": ariaLabel,
+  "aria-expanded": ariaExpanded,
+  "aria-haspopup": ariaHasPopup,
 }: OutlinedButtonProps) {
   const isIconOnly = !!iconOnly;
 
@@ -26,6 +28,8 @@ export default function OutlinedButton({
       onClick={onClick}
       onMouseDown={onMouseDown}
       aria-label={ariaLabel}
+      aria-expanded={ariaExpanded}
+      aria-haspopup={ariaHasPopup}
       className={clsx(
         baseStyles.button,
         styles.outlined,

@@ -16,6 +16,8 @@ export default function SolidButton({
   className,
   type = "button",
   "aria-label": ariaLabel,
+  "aria-expanded": ariaExpanded,
+  "aria-haspopup": ariaHasPopup,
 }: SolidButtonProps) {
   const isIconOnly = !!iconOnly;
 
@@ -26,6 +28,8 @@ export default function SolidButton({
       onClick={onClick}
       onMouseDown={onMouseDown}
       aria-label={ariaLabel}
+      aria-expanded={ariaExpanded}
+      aria-haspopup={ariaHasPopup}
       className={clsx(
         baseStyles.button,
         styles.solid,
