@@ -45,3 +45,12 @@ env/
 
 # playwright mcp artifacts
 .playwright-mcp/
+
+# design-sync
+.design-sync/sb-reference/
+.design-sync/learnings/
+.design-sync/.cache/
+.design-sync/node_modules
+.design-sync/gds/
+.ds-sync/
+ds-bundle/

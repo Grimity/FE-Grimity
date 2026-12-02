@@ -1,0 +1,91 @@
+{
+  "pkg": "@grimity/gds-web",
+  "globalName": "GrimityDS",
+  "shape": "storybook",
+  "storybookConfigDir": ".storybook",
+  "storybookStatic": ".design-sync/sb-reference",
+  "buildCmd": "node .design-sync/build-ds.mjs",
+  "entry": ".design-sync/gds/dist/index.js",
+  "cssEntry": "dist/index.css",
+  "srcDir": "../../src/components/common",
+  "tsconfig": "../../tsconfig.json",
+  "titleMap": {
+    "Icon(Legacy)": null,
+    "User": "UserCard",
+    "GNB": "Gnb"
+  },
+  "componentSrcMap": {
+    "UserCard": "../../src/components/common/Card/User/User.tsx"
+  },
+  "overrides": {
+    "ActionMenu": {
+      "cardMode": "single"
+    },
+    "BottomSheet": {
+      "cardMode": "single"
+    },
+    "Modal": {
+      "cardMode": "single"
+    },
+    "Alert": {
+      "cardMode": "column"
+    },
+    "Avatar": {
+      "cardMode": "column"
+    },
+    "DatePicker": {
+      "cardMode": "column"
+    },
+    "DmInput": {
+      "cardMode": "column"
+    },
+    "Icon": {
+      "cardMode": "column"
+    },
+    "Input": {
+      "cardMode": "column"
+    },
+    "MentionTextField": {
+      "cardMode": "column"
+    },
+    "Navigation": {
+      "cardMode": "column"
+    },
+    "TagSelect": {
+      "cardMode": "column"
+    },
+    "TextArea": {
+      "cardMode": "column"
+    },
+    "TextField": {
+      "cardMode": "column"
+    },
+    "UserItem": {
+      "cardMode": "column"
+    },
+    "CommissionTab": {
+      "cardMode": "column"
+    },
+    "ConfirmDialog": {
+      "cardMode": "single"
+    },
+    "MonthCalendar": {
+      "cardMode": "column"
+    },
+    "Gnb": {
+      "cardMode": "column"
+    },
+    "ChatBubble": {
+      "cardMode": "column"
+    }
+  },
+  "readmeHeader": ".design-sync/conventions.md",
+  "dtsPropsFor": {
+    "Icon": "  name: IconName;\n  size?: 2 | 12 | 16 | 20 | 24 | 32 | 40 | 64;\n  color?: IconColor;\n  className?: string;\n  \"aria-label\"?: string;",
+    "Empty": "  size?: \"xl\" | \"md\";\n  mobileSize?: \"xl\" | \"md\";\n  icon?: React.ReactNode;\n  iconName?: IconName;\n  title: string;\n  content?: string;\n  buttonLabel?: string;\n  onButtonClick?: () => void;\n  buttonVariant?: \"solid\" | \"outline\";\n  className?: string;",
+    "Modal": "  buttonType?: \"primary\" | \"secondary\" | \"tertiary\" | \"double\";\n  primaryLabel?: string;\n  onPrimary?: () => void;\n  primaryDisabled?: boolean;\n  secondaryLabel?: string;\n  onSecondary?: () => void;\n  secondaryDisabled?: boolean;\n  title: string;\n  onBack?: () => void;\n  headerRightAction?: React.ReactNode;\n  onClose: () => void;\n  children: React.ReactNode;\n  className?: string;",
+    "BottomSheet": "  buttonType?: \"primary\" | \"secondary\" | \"tertiary\" | \"double\";\n  primaryLabel?: string;\n  onPrimary?: () => void;\n  primaryDisabled?: boolean;\n  secondaryLabel?: string;\n  onSecondary?: () => void;\n  secondaryDisabled?: boolean;\n  isOpen: boolean;\n  onClose: () => void;\n  children: React.ReactNode;\n  title?: string;\n  showArrow?: boolean;\n  showCloseIcon?: boolean;\n  onBack?: () => void;\n  exceed?: boolean;\n  className?: string;",
+    "UserCard": "  variant?: \"default\" | \"search\" | \"tagView\";\n  avatarUrl?: string;\n  bannerUrl?: string;\n  nickname?: React.ReactNode;\n  followerCount?: number;\n  followingCount?: number;\n  isFollowing?: boolean;\n  onFollowClick?: () => void;\n  images?: UserCardImages;\n  content?: React.ReactNode;\n  tagText?: string;\n  onClick?: () => void;\n  className?: string;"
+  },
+  "docsDir": "component-docs"
+}
