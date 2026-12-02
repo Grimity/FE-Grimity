@@ -103,7 +103,7 @@ export const ReplyPlusLiked: Story = {
 
 export const AllVariants: Story = {
   render: () => (
-    <div style={{ display: "flex", flexDirection: "column", gap: 24, padding: 24 }}>
+    <div style={{ display: "flex", flexDirection: "column", gap: 32 }}>
       {[
         { label: "Default", props: {} },
         { label: "Hovered", props: { isHovered: true } },
@@ -112,8 +112,8 @@ export const AllVariants: Story = {
         { label: "Slide", props: { showSlide: true } },
         { label: "Pending (mine only)", props: { isPending: true } },
       ].map(({ label, props }) => (
-        <div key={label} style={{ display: "flex", gap: 32, alignItems: "center" }}>
-          <span style={{ width: 140, fontSize: 12, color: "#70737e" }}>{label}</span>
+        <div key={label} style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+          <span style={{ fontSize: 12, color: "#70737e" }}>{label}</span>
           <ChatBubble variant="others" text="Hello~" {...props} />
           <ChatBubble variant="mine" text="Hello~" {...props} />
         </div>
