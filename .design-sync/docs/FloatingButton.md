@@ -10,7 +10,8 @@
 
 - `icon`: 버튼 안의 아이콘입니다. 넘기지 않으면 흰색 `plus` 아이콘(24px)이 들어갑니다.
 - `disabled`: 회색으로 바뀌고 누를 수 없습니다.
-- `aria-label`: 글자가 없으니 꼭 넘기세요.
+- `loading`: 아이콘 대신 스피너가 돌고 누를 수 없습니다.
+- `aria-label`: 글자가 없으니 꼭 넘기세요. `aria-expanded`, `aria-haspopup`도 받습니다.
 
 ## 예시
 
@@ -40,4 +41,4 @@ function WriteEntry() {
 
 - 버튼 자체에는 위치 설정이 없습니다. 고정 위치는 버튼을 감싼 요소에 `position`으로 주세요. `style` prop은 받지 않습니다.
 - 배경은 `--surface-primary-normal` 초록이고 누르는 동안 검정으로 바뀝니다. 아이콘은 흰색을 쓰세요.
-- `loading`은 타입에는 있지만 동작하지 않습니다. `size`는 없습니다.
+- `size`는 없습니다. 크기는 54px로 고정입니다.

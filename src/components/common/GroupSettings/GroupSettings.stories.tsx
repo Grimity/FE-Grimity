@@ -51,7 +51,9 @@ export const States: Story = {
     title: "Title",
   },
   render: () => (
-    <div style={{ display: "flex", flexDirection: "column", gap: 16, width: 320 }}>
+    <div
+      style={{ display: "flex", flexDirection: "column", gap: 16, width: 320, maxWidth: "100%" }}
+    >
       <GroupSettings title="Enabled" state="enabled" />
       <GroupSettings title="Pressed" state="pressed" />
       <GroupSettings title="Delete" state="delete" />
@@ -86,7 +88,13 @@ function DraggableList() {
           <div
             ref={provided.innerRef}
             {...provided.droppableProps}
-            style={{ display: "flex", flexDirection: "column", gap: 8, width: 320 }}
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              gap: 8,
+              width: 320,
+              maxWidth: "100%",
+            }}
           >
             {items.map((item, index) => (
               <Draggable key={item.id} draggableId={item.id} index={index}>

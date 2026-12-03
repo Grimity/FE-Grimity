@@ -25,7 +25,7 @@ const meta: Meta<MentionTextFieldProps> = {
   tags: ["autodocs"],
   decorators: [
     (Story) => (
-      <div style={{ width: 360 }}>
+      <div style={{ width: 360, minHeight: 280 }}>
         <Story />
       </div>
     ),

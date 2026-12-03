@@ -21,7 +21,7 @@
 | `notification` | 카테고리, 메시지, 시간, 오른쪽 닫기 버튼 | `category`, `message`, `time`, `read`, `onClick`, `onClose` |
 | `link` | 브랜드 아이콘, 사이트 이름, 주소 | `brandIcon`, `siteName`, `url`, `onClick` |
 | `linkMain` | 브랜드 아이콘과 사이트 이름만 | `brandIcon`, `siteName`, `onClick` |
-| `bookMark` | 게시글 제목, 본문, 닉네임, 통계, 오른쪽 북마크 | `showTag`, `tag`, `postTitle`, `body`, `commentCount`, `nickname`과 통계 props, `bookmarkActive`, `onBookmarkClick`, `onClick` |
+| `bookMark` | 게시글 제목, 본문, 닉네임, 통계, 오른쪽 북마크 | `showTag`, `tag`, `postTitle`, `body`, `commentCount`, `nickname`과 통계 props, `showBookmark`, `bookmarkActive`, `onBookmarkClick`, `onClick` |
 | `communityTitle` | 커뮤니티 글 제목, 본문, 통계, 하단 구분선 | `showTag`, `tag`, `postTitle`, `body`, `commentCount`, `nickname`과 통계 props, `onClick` |
 | `title` | 제목 한 줄과 통계. 커뮤니티 글 목록용 | `showTag`, `tag`, `postTitle`, `nickname`과 통계 props, `showTrailingDivider`, `onClick` |
 | `image` | 왼쪽 썸네일, 제목, 통계 | `thumbnailUrl`, `postTitle`, `nickname`과 통계 props, `showTrailingDivider`, `onClick` |
@@ -91,6 +91,6 @@ function Comments() {
 
 ## 주의
 
-- `showBookmark`는 소스에서 읽지 않습니다. `bookMark` 타입은 항상 북마크 버튼을 그립니다.
+- `bookMark` 타입은 기본으로 북마크 버튼을 그립니다. `showBookmark={false}`를 넘기면 숨깁니다.
 - 댓글 계열은 `menuItems`를 넘기면 더보기 버튼에 메뉴가 붙고, 열림 여부는 `menuOpen`과 `onMenuOpenChange`로 제어합니다. 넘기지 않으면 `onMenuClick`만 호출됩니다.
 - `radio` 타입은 `children`을 그리지 않습니다.

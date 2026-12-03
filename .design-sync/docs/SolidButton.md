@@ -13,6 +13,7 @@
 - `iconOnly`: 글자 없이 아이콘만 있는 정사각형 버튼이 됩니다. 이때는 `aria-label`을 꼭 넘기세요.
 - `disabled`: 회색으로 바뀌고 누를 수 없습니다.
 - `loading`: 글자 앞에 스피너가 돌고 누를 수 없습니다.
+- `aria-expanded`, `aria-haspopup`: 메뉴나 팝업을 여는 버튼이면 넘기세요.
 
 ## 예시
 

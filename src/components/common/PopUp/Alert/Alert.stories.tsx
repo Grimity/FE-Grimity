@@ -7,6 +7,13 @@ const meta = {
   component: Alert,
   parameters: { layout: "centered" },
   tags: ["autodocs"],
+  decorators: [
+    (Story) => (
+      <div style={{ padding: 12 }}>
+        <Story />
+      </div>
+    ),
+  ],
   argTypes: {
     variant: { options: ["illust", "content", "normal"], control: { type: "radio" } },
     size: { options: ["xl", "md"], control: { type: "radio" } },

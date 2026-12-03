@@ -15,6 +15,7 @@
 - `href`: 넘기면 버튼 대신 링크로 그려집니다. 이때 `onClick`, `disabled`, `loading`은 적용되지 않습니다.
 - `disabled`: 글자가 옅어지고 누를 수 없습니다.
 - `loading`: 글자 앞에 스피너가 돌고 누를 수 없습니다.
+- `aria-expanded`, `aria-haspopup`: 메뉴나 팝업을 여는 버튼이면 넘기세요. `href`로 링크가 되면 붙지 않습니다.
 
 ## 예시
 

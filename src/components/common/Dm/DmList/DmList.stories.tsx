@@ -22,7 +22,7 @@ const meta = {
   },
   decorators: [
     (Story) => (
-      <div style={{ width: 320 }}>
+      <div style={{ width: 320, maxWidth: "100%" }}>
         <Story />
       </div>
     ),
@@ -106,7 +106,7 @@ export const LongTimeAgo: Story = {
 
 export const BothStates: Story = {
   render: () => (
-    <div style={{ display: "flex", flexDirection: "column", width: 320 }}>
+    <div style={{ display: "flex", flexDirection: "column", width: 320, maxWidth: "100%" }}>
       <DmList
         active={false}
         nickname="Nickname"
