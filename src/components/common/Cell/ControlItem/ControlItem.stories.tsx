@@ -46,7 +46,7 @@ export const Default: Story = {
 
 export const BoldToggle: Story = {
   render: () => (
-    <div style={{ display: "flex", flexDirection: "column", width: 320 }}>
+    <div style={{ display: "flex", flexDirection: "column", width: 320, maxWidth: "100%" }}>
       <ControlItem variant="bold" type="toggle" text="Toggle Off" />
       <ControlItem variant="bold" type="toggle" text="Toggle On" active />
       <ControlItem
@@ -68,7 +68,7 @@ export const BoldToggle: Story = {
 
 export const NormalToggle: Story = {
   render: () => (
-    <div style={{ display: "flex", flexDirection: "column", width: 320 }}>
+    <div style={{ display: "flex", flexDirection: "column", width: 320, maxWidth: "100%" }}>
       <ControlItem variant="normal" type="toggle" text="Toggle Off" />
       <ControlItem variant="normal" type="toggle" text="Toggle On" active />
       <ControlItem
@@ -90,7 +90,7 @@ export const NormalToggle: Story = {
 
 export const BoldCheckBox: Story = {
   render: () => (
-    <div style={{ display: "flex", flexDirection: "column", width: 320 }}>
+    <div style={{ display: "flex", flexDirection: "column", width: 320, maxWidth: "100%" }}>
       <ControlItem variant="bold" type="checkBox" text="CheckBox Off" />
       <ControlItem variant="bold" type="checkBox" text="CheckBox On" active />
       <ControlItem
@@ -112,7 +112,7 @@ export const BoldCheckBox: Story = {
 
 export const NormalCheckBox: Story = {
   render: () => (
-    <div style={{ display: "flex", flexDirection: "column", width: 320 }}>
+    <div style={{ display: "flex", flexDirection: "column", width: 320, maxWidth: "100%" }}>
       <ControlItem variant="normal" type="checkBox" text="CheckBox Off" />
       <ControlItem
         variant="normal"
@@ -139,7 +139,7 @@ export const NormalCheckBox: Story = {
 
 export const BoldRadio: Story = {
   render: () => (
-    <div style={{ display: "flex", flexDirection: "column", width: 320 }}>
+    <div style={{ display: "flex", flexDirection: "column", width: 320, maxWidth: "100%" }}>
       <ControlItem variant="bold" type="radio" text="Radio Off" />
       <ControlItem variant="bold" type="radio" text="Radio On" active />
       <ControlItem
@@ -161,7 +161,7 @@ export const BoldRadio: Story = {
 
 export const NormalRadio: Story = {
   render: () => (
-    <div style={{ display: "flex", flexDirection: "column", width: 320 }}>
+    <div style={{ display: "flex", flexDirection: "column", width: 320, maxWidth: "100%" }}>
       <ControlItem variant="normal" type="radio" text="Radio Off" />
       <ControlItem variant="normal" type="radio" text="Radio On" active />
       <ControlItem
@@ -183,7 +183,7 @@ export const NormalRadio: Story = {
 
 export const BoldCheckMark: Story = {
   render: () => (
-    <div style={{ display: "flex", flexDirection: "column", width: 320 }}>
+    <div style={{ display: "flex", flexDirection: "column", width: 320, maxWidth: "100%" }}>
       <ControlItem variant="bold" type="checkMark" text="CheckMark Off" />
       <ControlItem variant="bold" type="checkMark" text="CheckMark On" active />
       <ControlItem
@@ -205,7 +205,7 @@ export const BoldCheckMark: Story = {
 
 export const NormalCheckMark: Story = {
   render: () => (
-    <div style={{ display: "flex", flexDirection: "column", width: 320 }}>
+    <div style={{ display: "flex", flexDirection: "column", width: 320, maxWidth: "100%" }}>
       <ControlItem variant="normal" type="checkMark" text="CheckMark Off" />
       <ControlItem
         variant="normal"
@@ -232,7 +232,7 @@ export const NormalCheckMark: Story = {
 
 export const AllTypes: Story = {
   render: () => (
-    <div style={{ display: "flex", flexDirection: "column", width: 320 }}>
+    <div style={{ display: "flex", flexDirection: "column", width: 320, maxWidth: "100%" }}>
       <ControlItem variant="bold" type="toggle" text="Toggle" active />
       <ControlItem variant="bold" type="checkBox" text="CheckBox" active />
       <ControlItem variant="bold" type="radio" text="Radio" active />
@@ -252,7 +252,7 @@ function ControlItemPlayground() {
   const [checkMark, setCheckMark] = useState(false);
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 24, width: 320 }}>
+    <div style={{ display: "flex", flexDirection: "column", gap: 24, width: 320, maxWidth: "100%" }}>
       <div>
         <p style={{ margin: "0 0 8px", fontSize: 13, color: "#888" }}>
           Bold 스타일

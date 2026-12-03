@@ -39,7 +39,15 @@ export const WithoutBorderBottom: Story = {
 export const WithToggle: Story = {
   args: { items: [] },
   render: () => (
-    <div style={{ display: "flex", justifyContent: "flex-end", width: "100%" }}>
+    <div
+      style={{
+        display: "flex",
+        justifyContent: "flex-end",
+        alignItems: "flex-start",
+        width: "100%",
+        minHeight: 380,
+      }}
+    >
       <Menu
         trigger={<SolidButton size="small">메뉴 열기</SolidButton>}
         items={[
