@@ -2,7 +2,13 @@ import * as React from "react";
 import { Sidebar } from "@grimity/gds-web";
 
 const FRAME_CLASS = "ds-sidebar-frame";
-const FRAME_CSS = `.${FRAME_CLASS} > aside { top: 0 !important; height: 100% !important; }`;
+const SIDEBAR_CLASS = "ds-sidebar-preview";
+const MOBILE_HEADER_HEIGHT = 52;
+const FRAME_CSS = `
+.${FRAME_CLASS} .${SIDEBAR_CLASS} { height: 100%; }
+@media (max-width: 767px) {
+  .${FRAME_CLASS} .${SIDEBAR_CLASS} { height: calc(100% - ${MOBILE_HEADER_HEIGHT}px); }
+}`;
 
 const user = { username: "체리마루", avatarSrc: undefined };
 
@@ -18,7 +24,9 @@ function Frame({ children }: { children: React.ReactNode }) {
   );
 }
 
-function InteractiveSidebar(props: Record<string, unknown>) {
+function InteractiveSidebar(
+  props: Pick<React.ComponentProps<typeof Sidebar>, "isLoggedIn" | "user" | "hasUnreadMessages">,
+) {
   const [activeRoute, setActiveRoute] = React.useState("/");
   const [profileActiveItem, setProfileActiveItem] = React.useState<"liked" | "saved" | undefined>();
   return (
@@ -29,6 +37,7 @@ function InteractiveSidebar(props: Record<string, unknown>) {
         onLoginClick={() => {}}
         onLogoutClick={() => {}}
         {...props}
+        className={SIDEBAR_CLASS}
         activeRoute={activeRoute}
         onNavigate={setActiveRoute}
         profileActiveItem={profileActiveItem}

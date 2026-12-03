@@ -12,13 +12,6 @@ const meta = {
     layout: "centered",
   },
   tags: ["autodocs"],
-  decorators: [
-    (Story) => (
-      <div style={{ minHeight: 420 }}>
-        <Story />
-      </div>
-    ),
-  ],
   args: {
     onDateChange: fn(),
   },
@@ -68,7 +61,7 @@ export const Month: Story = {
   render: function Render(args) {
     const [date, setDate] = useState<Date>(args.selectedDate ?? new Date());
     return (
-      <div style={{ width: 400 }}>
+      <div style={{ width: 400, minHeight: 420 }}>
         <DatePicker
           {...args}
           selectedDate={date}

@@ -23,13 +23,6 @@ const meta = {
     layout: "centered",
   },
   tags: ["autodocs"],
-  decorators: [
-    (Story) => (
-      <div style={{ minHeight: 220 }}>
-        <Story />
-      </div>
-    ),
-  ],
   args: {
     onChange: fn(),
   },
@@ -47,7 +40,16 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+const openDropdownSpace: Story["decorators"] = [
+  (Story) => (
+    <div style={{ minHeight: 220 }}>
+      <Story />
+    </div>
+  ),
+];
+
 export const Outline: Story = {
+  decorators: openDropdownSpace,
   args: {
     variant: "outline",
     options: TITLE_OPTIONS,
@@ -73,6 +75,7 @@ export const OutlineDisabled: Story = {
 };
 
 export const Text: Story = {
+  decorators: openDropdownSpace,
   args: {
     variant: "text",
     options: SORT_OPTIONS,
@@ -99,6 +102,7 @@ export const TextDisabled: Story = {
 
 // renderDropdown이 주어지면 기본 옵션 리스트 대신 임의의 커스텀 본문을 드롭다운에 렌더한다.
 export const CustomDropdown: Story = {
+  decorators: openDropdownSpace,
   args: {
     variant: "outline",
     options: TITLE_OPTIONS,
