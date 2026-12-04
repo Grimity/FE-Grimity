@@ -52,16 +52,20 @@ jobs:
           echo "files=$files" >> "$GITHUB_OUTPUT"
           echo "spec files: ${files:-없음}"
 
+      - name: Set up pnpm
+        if: steps.specs.outputs.files != ''
+        uses: pnpm/action-setup@v6
+
       - name: Set up Node
         if: steps.specs.outputs.files != ''
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
+          cache: pnpm
 
       - name: Install dependencies
         if: steps.specs.outputs.files != ''
-        run: npm ci
+        run: pnpm install --frozen-lockfile
 
       - name: Check specs
         id: check
@@ -108,11 +112,11 @@ jobs:
             6. Write one story for each row of the spec's "Storybook story" table, using the values in its 예시 값 column.
             7. Write no code comments.
             8. Change files only under src/components/common. Do not commit or push.
-            9. Run `npx tsc --noEmit` and `npm run lint`. Fix every error in the files you changed until both pass.
+            9. Run `pnpm exec tsc --noEmit` and `pnpm run lint`. Fix every error in the files you changed until both pass.
           claude_args: |
             --model claude-sonnet-5-5
             --max-turns 80
-            --allowedTools "Read,Glob,Grep,Edit(src/components/common/**),Bash(npx tsc --noEmit),Bash(npm run lint)"
+            --allowedTools "Read,Glob,Grep,Edit(src/components/common/**),Bash(pnpm exec tsc --noEmit),Bash(pnpm run lint)"
 
       - name: Check changed files stay in common
         if: steps.check.outputs.status == '0'
@@ -133,9 +137,9 @@ jobs:
       - name: Typecheck, lint, and build Storybook
         if: steps.check.outputs.status == '0'
         run: |
-          npx tsc --noEmit
-          npm run lint
-          npm run build-storybook -- --quiet --output-dir "$RUNNER_TEMP/storybook-static"
+          pnpm exec tsc --noEmit
+          pnpm run lint
+          pnpm run build-storybook --quiet --output-dir "$RUNNER_TEMP/storybook-static"
 
       - name: Commit and push
         if: steps.check.outputs.status == '0'
