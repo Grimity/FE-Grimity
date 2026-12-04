@@ -1,8 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
-import Script from "next/script";
 import clsx from "clsx";
-import { Editor as TinyMCEEditor } from "tinymce";
+import type { Editor as TinyMCEEditor } from "tinymce";
 
 import Filter from "@/components/common/Filter/Filter";
 import TextField from "@/components/common/Input/TextField/TextField";
@@ -22,13 +21,17 @@ import { stripHtml } from "@/utils/stripHtml";
 import type { PostFormProps } from "./PostForm.types";
 import styles from "./PostForm.module.scss";
 
-const Editor = dynamic(() => import("@tinymce/tinymce-react").then((mod) => mod.Editor), {
-  ssr: false,
-  loading: () => <Loader />,
-});
+const Editor = dynamic(
+  () => import("@/components/Board/BoardWrite/PostForm/TinyMceEditor/TinyMceEditor"),
+  {
+    ssr: false,
+    loading: () => <Loader />,
+  },
+);
 
 const TITLE_MAX_LENGTH = 32;
 const CONTENT_MAX_LENGTH = 500;
+const UPLOADING_OVERLAY_DELAY_MS = 500;
 
 const CATEGORY_OPTIONS = [
   { label: "일반", value: "일반" },
@@ -92,7 +95,6 @@ export default function PostForm({
   const { showToast } = useToast();
   const { uploadImage } = useEditorImageUploader();
 
-  const [isScriptLoaded, setIsScriptLoaded] = useState(false);
   const [editor, setEditor] = useState<TinyMCEEditor | null>(null);
   const [isLinkPopupOpen, setIsLinkPopupOpen] = useState(false);
   const [showUploading, setShowUploading] = useState(false);
@@ -103,18 +105,11 @@ export default function PostForm({
   > | null>(null);
 
   useEffect(() => {
-    if (window.tinymce) {
-      setIsScriptLoaded(true);
-    }
-  }, []);
-
-  // 업로드가 오래 걸리는 경우에만 로딩 모달 노출
-  useEffect(() => {
     if (!isSubmitting) {
       setShowUploading(false);
       return;
     }
-    const timer = setTimeout(() => setShowUploading(true), 500);
+    const timer = setTimeout(() => setShowUploading(true), UPLOADING_OVERLAY_DELAY_MS);
     return () => clearTimeout(timer);
   }, [isSubmitting]);
 
@@ -167,11 +162,6 @@ export default function PostForm({
 
   return (
     <div className={styles.page}>
-      <Script
-        src="https://public.grimity.com/tinymce/tinymce.min.js"
-        onLoad={() => setIsScriptLoaded(true)}
-        strategy="afterInteractive"
-      />
       {isMobile && (
         <GNB
           variant="text-button"
@@ -212,43 +202,35 @@ export default function PostForm({
             <div className={styles.editorBox}>
               <EditorToolbar editor={editor} onAddLink={handleAddLink} onAddImage={handleAddImage} />
               <div className={styles.editorArea}>
-                {isScriptLoaded ? (
-                  <Editor
-                    licenseKey="gpl"
-                    onInit={(_, ed) => setEditor(ed)}
-                    init={{
-                      height: "100%",
-                      menubar: false,
-                      toolbar: false,
-                      statusbar: false,
-                      plugins: ["autolink"],
-                      placeholder: "내용을 입력해주세요",
-                      content_style: EDITOR_CONTENT_STYLE,
-                      base_url: "https://public.grimity.com/tinymce",
-                      skin_url: "https://public.grimity.com/tinymce/skins/ui/oxide",
-                      icons_url: "https://public.grimity.com/tinymce/icons/default/icons.js",
-                      indent: false,
-                      relative_urls: false,
-                      remove_script_host: false,
-                      default_link_target: "_blank",
-                      paste_data_images: true,
-                      automatic_uploads: true,
-                      images_upload_handler: uploadImage,
-                      setup: (ed) => {
-                        ed.on("keydown", (event) => {
-                          if (event.key === "Tab") {
-                            event.preventDefault();
-                            ed.execCommand("mceInsertContent", false, "&nbsp;&nbsp;&nbsp;&nbsp;");
-                          }
-                        });
-                      },
-                    }}
-                    value={content}
-                    onEditorChange={onEditorChange}
-                  />
-                ) : (
-                  <Loader />
-                )}
+                <Editor
+                  onInit={(_, ed) => setEditor(ed)}
+                  init={{
+                    height: "100%",
+                    menubar: false,
+                    toolbar: false,
+                    statusbar: false,
+                    plugins: ["autolink"],
+                    placeholder: "내용을 입력해주세요",
+                    content_style: EDITOR_CONTENT_STYLE,
+                    indent: false,
+                    relative_urls: false,
+                    remove_script_host: false,
+                    link_default_target: "_blank",
+                    paste_data_images: true,
+                    automatic_uploads: true,
+                    images_upload_handler: uploadImage,
+                    setup: (ed) => {
+                      ed.on("keydown", (event) => {
+                        if (event.key === "Tab") {
+                          event.preventDefault();
+                          ed.execCommand("mceInsertContent", false, "&nbsp;&nbsp;&nbsp;&nbsp;");
+                        }
+                      });
+                    },
+                  }}
+                  value={content}
+                  onEditorChange={onEditorChange}
+                />
               </div>
               <div className={styles.countRow}>
                 <p className={styles.errorMessage} role="alert">
