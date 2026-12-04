@@ -1,7 +1,7 @@
 overrides:
   webpack: 5.101.2
   ws: ^8.23.1
-  uuid: $uuid
+  uuid: ^11.1.1
   sharp: ^0.35.6
   webpack-dev-middleware: ^7.4.6
   next>postcss: ^8.5.34
