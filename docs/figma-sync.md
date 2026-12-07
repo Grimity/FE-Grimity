@@ -9,7 +9,7 @@
 
 - 브라우저 확인은 **Aside**(`aside repl`)로 한다. Playwright는 사용하지 않는다.
 - Aside 뷰포트는 고정(1440)이므로 같은 origin 페이지에 폭을 고정한 iframe을 띄워 반응형을 확인한다(1200 / 768 / 360).
-- 각 단계 완료 조건: `npm run lint` 통과 + 해당 화면을 Aside로 렌더링해 아래 "기대값"과 computed style 일치 확인.
+- 각 단계 완료 조건: `pnpm lint` 통과 + 해당 화면을 Aside로 렌더링해 아래 "기대값"과 computed style 일치 확인.
 
 ## 수정 단계
 
