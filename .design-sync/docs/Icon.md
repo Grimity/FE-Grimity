@@ -58,4 +58,4 @@ function StatusRow() {
 ## 주의
 
 - 일러스트는 `Empty`의 `iconName`으로 쓰는 것이 기본입니다. `Empty`가 크기를 정해 줍니다.
-- `graphic-`으로 시작하는 `color` 값은 스타일 규칙이 없어서 색이 바뀌지 않습니다. 쓰지 마세요.
+- `color`의 `graphic-primary`, `graphic-bold`, `graphic-normal`, `graphic-subtle`, `graphic-subtler`는 `--graphic-*` 색을 씁니다. 차트나 일러스트처럼 글자가 아닌 그래픽 요소에 쓰세요.

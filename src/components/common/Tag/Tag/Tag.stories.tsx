@@ -39,7 +39,7 @@ export const AllVariants: Story = {
     <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
       <div>
         <p style={{ marginBottom: 8, fontSize: 14, color: "#888" }}>Default</p>
-        <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center" }}>
           <Tag size="md" active>
             Text
           </Tag>
@@ -56,7 +56,7 @@ export const AllVariants: Story = {
       </div>
       <div>
         <p style={{ marginBottom: 8, fontSize: 14, color: "#888" }}>Icon</p>
-        <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center" }}>
           <Tag size="md" active onRemove={() => {}}>
             Text
           </Tag>
@@ -75,7 +75,7 @@ export const AllVariants: Story = {
         <p style={{ marginBottom: 8, fontSize: 14, color: "#888" }}>
           Custom Icon
         </p>
-        <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center" }}>
           <Tag
             size="md"
             active

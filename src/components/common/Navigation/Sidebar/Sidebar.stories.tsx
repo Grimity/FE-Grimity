@@ -70,9 +70,10 @@ export const TabletLoggedIn: Story = {
 
 export const MobileGuest: Story = {
   parameters: { viewport: { defaultViewport: "mobile2" } },
+  args: { isOpen: true },
 };
 
 export const MobileLoggedIn: Story = {
   parameters: { viewport: { defaultViewport: "mobile2" } },
-  args: { isLoggedIn: true, user: userData },
+  args: { isOpen: true, isLoggedIn: true, user: userData },
 };
