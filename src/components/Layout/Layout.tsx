@@ -3,6 +3,7 @@ import { useRouter } from "next/router";
 import { useQueryClient } from "@tanstack/react-query";
 
 import { useMyData } from "@/api/users/getMe";
+import getWebSession from "@/api/auth/getWebSession";
 
 import { useAuthStore } from "@/states/authStore";
 import { useChatStore } from "@/states/chatStore";
@@ -285,10 +286,19 @@ export default function Layout({ children }: LayoutProps) {
   // 인증 초기화
   useEffect(() => {
     const init = async () => {
-      const token = localStorage.getItem("access_token");
+      let token = localStorage.getItem("access_token");
+      let restoredFromWebSession = false;
       if (!token) {
-        setIsAuthReady(true);
-        return;
+        // 그리미티 보드에서 로그인했다면 공유 쿠키로 로그인을 이어받는다.
+        const restored = await getWebSession();
+        if (!restored) {
+          setIsAuthReady(true);
+          return;
+        }
+        localStorage.setItem("access_token", restored.accessToken);
+        localStorage.setItem("refresh_token", restored.refreshToken);
+        token = restored.accessToken;
+        restoredFromWebSession = true;
       }
       setAccessToken(token);
       try {
@@ -296,7 +306,12 @@ export default function Layout({ children }: LayoutProps) {
         if (fetched.data) {
           setIsLoggedIn(true);
           setUserId(fetched.data.id.toString());
+          localStorage.setItem("user_id", fetched.data.id.toString());
           setHasUnreadMessages(fetched.data.hasUnreadChatMessage);
+          // 복원 전에 토큰 없이 받아 둔 데이터(좋아요 여부 등)를 로그인 상태로 다시 받는다.
+          if (restoredFromWebSession) {
+            queryClient.invalidateQueries({ predicate: (query) => query.queryKey[0] !== "myInfo" });
+          }
         } else {
           localStorage.clear();
           setIsLoggedIn(false);

@@ -101,6 +101,7 @@ Required in `.env.local`:
 - `NEXT_PUBLIC_IMAGE_URL` - Image CDN URL
 - `NEXT_PUBLIC_SERVICE_URL` - Frontend service URL
 - `NEXT_PUBLIC_GOOGLE_CLIENT_ID` - Google OAuth client ID
+- `NEXT_PUBLIC_WEB_SESSION` (선택) - `true`면 운영 주소가 아니어도 공유 로그인 쿠키를 주고받는다. 로컬 서버의 `AUTH_ALLOWED_ORIGINS`에 로컬 주소를 넣고 확인할 때만 쓴다(`src/utils/webSession.ts`).
 
 ### Path Alias
 
