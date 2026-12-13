@@ -15,6 +15,8 @@ import { usePreventScroll } from "@/hooks/usePreventScroll";
 import useGoBack from "@/hooks/useGoBack";
 import { useMobileSearchHeader } from "@/hooks/useMobileSearchHeader";
 import { useLogout } from "@/hooks/useLogout";
+
+import { restoreSession, startSession } from "@/utils/authSession";
 import { useToast } from "@/hooks/useToast";
 
 import IconButton from "@/components/common/Button/IconButton/IconButton";
@@ -84,8 +86,8 @@ export default function Layout({ children }: LayoutProps) {
   const isLoggedIn = useAuthStore((s) => s.isLoggedIn);
   const isAuthReady = useAuthStore((s) => s.isAuthReady);
   const user_id = useAuthStore((s) => s.user_id);
-  const { setIsLoggedIn, setAccessToken, setUserId, setIsAuthReady } = useAuthStore.getState();
-  const { data: myData, refetch: fetchMyData } = useMyData();
+  const { setIsAuthReady } = useAuthStore.getState();
+  const { data: myData } = useMyData();
   const { currentChatId, hasUnreadMessages, setHasUnreadMessages } = useChatStore();
   const { socket, isConnected } = useSocket();
   const logout = useLogout();
@@ -282,30 +284,15 @@ export default function Layout({ children }: LayoutProps) {
     return () => window.removeEventListener("resize", setDocumentViewportHeight);
   }, []);
 
-  // 인증 초기화
+  // 인증 초기화: 로그인 쿠키가 있으면 내 정보를 받아 로그인 상태로 만든다.
   useEffect(() => {
     const init = async () => {
-      const token = localStorage.getItem("access_token");
-      if (!token) {
-        setIsAuthReady(true);
-        return;
-      }
-      setAccessToken(token);
       try {
-        const fetched = await fetchMyData();
-        if (fetched.data) {
-          setIsLoggedIn(true);
-          setUserId(fetched.data.id.toString());
-          setHasUnreadMessages(fetched.data.hasUnreadChatMessage);
-        } else {
-          localStorage.clear();
-          setIsLoggedIn(false);
-        }
-      } catch {
-        localStorage.clear();
-        setIsLoggedIn(false);
+        const me = await restoreSession();
+        if (me) startSession(queryClient, me);
+      } finally {
+        setIsAuthReady(true);
       }
-      setIsAuthReady(true);
     };
     init();
   }, []);

@@ -49,11 +49,8 @@ export async function getUserInfoByUrl({
 
 export async function getSSRUserInfoByUrl(url: string): Promise<UserMetaResponse> {
   try {
-    const token = typeof window !== "undefined" ? localStorage.getItem("access_token") : null;
-
     const response = await axios.get(`${baseUrl}/users/profile/${url}/meta`, {
       params: { url },
-      headers: token ? { Authorization: `Bearer ${token}` } : {},
     });
 
     return response.data;

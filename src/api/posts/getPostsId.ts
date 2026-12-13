@@ -20,11 +20,8 @@ export async function getPostsDetails(id: string): Promise<PostDetailResponse> {
 
 export async function getSSRPostsDetails(id: string): Promise<PostBaseResponse> {
   try {
-    const token = typeof window !== "undefined" ? localStorage.getItem("access_token") : null;
-
     const response = await axios.get(`${baseUrl}/posts/${id}/meta`, {
       params: { id },
-      headers: token ? { Authorization: `Bearer ${token}` } : {},
     });
 
     return response.data;

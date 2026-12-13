@@ -1,42 +1,32 @@
 import { useCallback } from "react";
 import { useRouter } from "next/router";
 
-import axiosInstance from "@/constants/baseurl";
-import { useAuthStore } from "@/states/authStore";
-import { useChatStore } from "@/states/chatStore";
+import axios from "axios";
+
+import postLogout from "@/api/auth/postLogout";
+
+import { useToastStore } from "@/states/toastState";
+
+import { endSession } from "@/utils/authSession";
 
 export function useLogout() {
   const router = useRouter();
-  const setIsLoggedIn = useAuthStore((s) => s.setIsLoggedIn);
-  const setAccessToken = useAuthStore((s) => s.setAccessToken);
-  const setUserId = useAuthStore((s) => s.setUserId);
-  const resetChat = useChatStore((s) => s.reset);
 
   return useCallback(async () => {
     try {
-      const refreshToken = localStorage.getItem("refresh_token");
-      if (refreshToken) {
-        await axiosInstance.post(
-          "/auth/logout",
-          {},
-          {
-            headers: {
-              Authorization: `Bearer ${refreshToken}`,
-              "exclude-access-token": true,
-            },
-          },
-        );
-      }
+      await postLogout();
     } catch (error) {
-      console.error("Logout failed", error);
-    } finally {
-      localStorage.clear();
-      setIsLoggedIn(false);
-      setAccessToken("");
-      setUserId("");
-      resetChat();
-      router.push("/");
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      // 401은 이미 끝난 로그인이다(서버가 남은 쿠키를 지운다).
+      // 그 밖의 실패는 쿠키가 그대로 남아, 로그아웃된 척하면 새로고침 때 다시 로그인된다.
+      if (!(axios.isAxiosError(error) && error.response?.status === 401)) {
+        console.error("Logout failed", error);
+        useToastStore.getState().showToast("로그아웃에 실패했습니다. 다시 시도해주세요.", "error");
+        return;
+      }
     }
-  }, [resetChat, router, setAccessToken, setIsLoggedIn, setUserId]);
+
+    endSession();
+    router.push("/");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, [router]);
 }

@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { NotificationResponse } from "@grimity/dto";
 import axiosInstance from "@/constants/baseurl";
+import { useAuthStore } from "@/states/authStore";
 
 export async function getNotifications(): Promise<NotificationResponse[]> {
   const response = await axiosInstance.get("/notifications");
@@ -8,11 +9,11 @@ export async function getNotifications(): Promise<NotificationResponse[]> {
 }
 
 export function useGetNotifications() {
-  const accessToken = typeof window !== "undefined" ? localStorage.getItem("access_token") : null;
+  const isLoggedIn = useAuthStore((state) => state.isLoggedIn);
 
   return useQuery<NotificationResponse[]>({
     queryKey: ["getNotifications"],
     queryFn: getNotifications,
-    enabled: Boolean(accessToken),
+    enabled: isLoggedIn,
   });
 }
