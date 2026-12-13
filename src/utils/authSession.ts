@@ -120,6 +120,43 @@ export async function confirmSession(): Promise<MyProfileResponse | null> {
   return restoreSession();
 }
 
+async function verify(): Promise<void> {
+  const { isLoggedIn, user_id } = useAuthStore.getState();
+  if (!isLoggedIn) return;
+
+  const { me, status } = await fetchMe();
+
+  // 확인하는 사이 이 탭에서 로그아웃했거나 다시 로그인했으면 이 결과는 쓰지 않는다.
+  const current = useAuthStore.getState();
+  if (!current.isLoggedIn || current.user_id !== user_id) return;
+
+  if (me) {
+    // 쿠키의 계정이 이 화면의 계정과 다르다. 새로 불러와 화면과 요청의 계정을 맞춘다.
+    if (me.id.toString() !== user_id) window.location.reload();
+    return;
+  }
+  // 탈퇴한 계정의 access 쿠키만 남은 경우. 남은 쿠키를 지우고 새로 불러온다.
+  if (status === 404) {
+    await postLogout().catch(() => undefined);
+    window.location.reload();
+  }
+  // 401(로그아웃됨)은 axios 응답 처리에서 로그인 화면으로 보낸다. 그 밖의 실패는 다음 확인에 맡긴다.
+}
+
+let verifying: Promise<void> | null = null;
+
+/**
+ * 로그인 쿠키는 다른 탭·그리미티 보드와 함께 쓴다. 거기서 다른 계정으로 바꾸면
+ * 이 탭의 요청은 새 계정으로 나가는데 화면은 이전 계정으로 남는다.
+ * 탭으로 돌아왔을 때 쿠키의 계정이 이 화면의 계정과 같은지 확인한다.
+ */
+export function verifySession(): Promise<void> {
+  verifying ??= verify().finally(() => {
+    verifying = null;
+  });
+  return verifying;
+}
+
 export function startSession(queryClient: QueryClient, me: MyProfileResponse) {
   queryClient.setQueryData(MY_INFO_QUERY_KEY, me);
   useChatStore.getState().setHasUnreadMessages(me.hasUnreadChatMessage);

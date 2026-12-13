@@ -16,7 +16,7 @@ import useGoBack from "@/hooks/useGoBack";
 import { useMobileSearchHeader } from "@/hooks/useMobileSearchHeader";
 import { useLogout } from "@/hooks/useLogout";
 
-import { restoreSession, startSession } from "@/utils/authSession";
+import { restoreSession, startSession, verifySession } from "@/utils/authSession";
 import { useToast } from "@/hooks/useToast";
 
 import IconButton from "@/components/common/Button/IconButton/IconButton";
@@ -296,6 +296,20 @@ export default function Layout({ children }: LayoutProps) {
     };
     init();
   }, []);
+
+  // 다른 탭·그리미티 보드에서 계정이 바뀌었는지, 이 탭으로 돌아올 때 확인한다.
+  useEffect(() => {
+    if (!isLoggedIn) return;
+    const handleReturn = () => {
+      if (document.visibilityState === "visible") verifySession();
+    };
+    document.addEventListener("visibilitychange", handleReturn);
+    window.addEventListener("focus", handleReturn);
+    return () => {
+      document.removeEventListener("visibilitychange", handleReturn);
+      window.removeEventListener("focus", handleReturn);
+    };
+  }, [isLoggedIn]);
 
   // 실시간 채팅 알림 + 채팅 목록 갱신
   useEffect(() => {

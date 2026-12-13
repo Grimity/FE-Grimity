@@ -56,7 +56,8 @@ src/
 - Login is kept only in HttpOnly cookies set by the API server (`grimity_access`, `grimity_refresh`). No tokens in localStorage, no `Authorization` header
 - Sends cookies (`withCredentials`) only on hosts the API allows (`canUseCookieAuth`: https://www.grimity.com, https://grimity.com, http://localhost:3000, http://localhost:3001). On any other host (e.g. Vercel previews) the site is browse-only
 - The server reissues the access cookie by itself, so there is no client refresh call. A 401 while logged in means the session ended: the auth store is cleared and the browser is sent to `/login`
-- Session helpers live in `src/utils/authSession.ts` (`restoreSession`, `startSession`, `endSession`)
+- Session helpers live in `src/utils/authSession.ts` (`restoreSession`, `startSession`, `endSession`, `verifySession`)
+- The cookies are shared with other tabs and Grimity Board. When a logged-in tab becomes visible or focused again, `verifySession` calls `GET /me` and reloads the page if the cookie now belongs to a different account
 - Local development must point `NEXT_PUBLIC_BASE_URL` at the dev API (`https://api-dev.grimity.com`), which allows `http://localhost:3000` / `:3001`
 
 **React Query Mutations** (`src/queries/`): Use optimistic updates pattern:
