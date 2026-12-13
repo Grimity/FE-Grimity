@@ -34,8 +34,12 @@ axiosInstance.interceptors.response.use(
     if (error.response?.status === 401 && !isLogout && useAuthStore.getState().isLoggedIn) {
       useAuthStore.getState().clearAuth();
       // 로그인 화면으로 새로 이동해 메모리에 남은 이전 로그인의 데이터(쿼리 캐시·채팅·소켓)를 비운다.
+      // 다시 로그인하면 보던 페이지로 돌아온다.
       if (typeof window !== "undefined") {
-        window.location.href = "/login";
+        const { pathname, search } = window.location;
+        window.location.href = pathname.startsWith("/login")
+          ? "/login"
+          : `/login?redirect=${encodeURIComponent(pathname + search)}`;
       }
     }
     return Promise.reject(error);

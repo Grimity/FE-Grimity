@@ -2,6 +2,7 @@ import { useCallback } from "react";
 import { useRouter } from "next/router";
 
 import axios from "axios";
+import { useQueryClient } from "@tanstack/react-query";
 
 import postLogout from "@/api/auth/postLogout";
 
@@ -11,6 +12,7 @@ import { endSession } from "@/utils/authSession";
 
 export function useLogout() {
   const router = useRouter();
+  const queryClient = useQueryClient();
 
   return useCallback(async () => {
     try {
@@ -25,8 +27,8 @@ export function useLogout() {
       }
     }
 
-    endSession();
+    endSession(queryClient);
     router.push("/");
     window.scrollTo({ top: 0, behavior: "smooth" });
-  }, [router]);
+  }, [queryClient, router]);
 }

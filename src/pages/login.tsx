@@ -77,7 +77,16 @@ export default function LoginPage() {
     },
   });
 
+  // 서버가 쿠키 인증을 허용하지 않는 주소(미리보기 등)에서는 소셜 로그인 창을 열기 전에 알린다.
+  const canLogin = () => {
+    if (canUseCookieAuth) return true;
+    showToast("이 주소에서는 로그인할 수 없습니다.", "error");
+    return false;
+  };
+
   const handleKaKaoLogin = async () => {
+    if (!canLogin()) return;
+
     if (!window.Kakao.isInitialized()) {
       window.Kakao.init(CONFIG.AUTH.KAKAO_APP_KEY);
     }
@@ -125,6 +134,8 @@ export default function LoginPage() {
   });
 
   const handleAppleLogin = async () => {
+    if (!canLogin()) return;
+
     try {
       const data = await window.AppleID.auth.signIn();
       await login({
@@ -185,7 +196,9 @@ export default function LoginPage() {
             <SolidButton
               size="large"
               iconLeft={<Icon name="google" size={24} />}
-              onClick={() => googleLogin()}
+              onClick={() => {
+                if (canLogin()) googleLogin();
+              }}
               disabled={isPending}
               className={`${styles.oauthBtn} ${styles.google}`}
             >

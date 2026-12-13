@@ -14,6 +14,11 @@ import { useChatStore } from "@/states/chatStore";
 const LEGACY_KEYS = ["access_token", "refresh_token", "user_id"];
 const MIGRATION_LOCK = "grimity-auth-migration";
 
+// 응답이 오지 않으면 isAuthReady가 켜지지 않아 화면이 로더에 머문다. 기다리는 시간을 정해 둔다.
+const ME_TIMEOUT = 10_000;
+// 서버가 토큰을 바꾼 뒤에 끊으면 그 로그인을 잃으므로 넉넉하게 둔다.
+const MIGRATION_TIMEOUT = 15_000;
+
 function readLegacyRefreshToken(): string | null {
   try {
     return localStorage.getItem("refresh_token");
@@ -45,6 +50,7 @@ async function migrateLegacyTokens(): Promise<boolean> {
       await axios.get(`${baseUrl}/auth/refresh`, {
         headers: { Authorization: `Bearer ${refreshToken}` },
         withCredentials: true,
+        timeout: MIGRATION_TIMEOUT,
       });
       clearLegacyTokens();
       return true;
@@ -55,16 +61,18 @@ async function migrateLegacyTokens(): Promise<boolean> {
         if (readLegacyRefreshToken() === refreshToken) clearLegacyTokens();
         return true;
       }
-      // 그 밖의 실패(네트워크 등)는 다음 방문에 다시 시도한다.
+      // 그 밖의 실패(네트워크, 시간 초과 등)는 다음 방문에 다시 시도한다.
       return false;
     }
   };
 
-  // refreshToken은 한 번 쓰면 바뀌므로 여러 탭이 동시에 쓰지 않게 한다.
+  // 예전 헤더 refreshToken은 한 번 쓰면 바뀐다(로그인 쿠키는 바뀌지 않는다).
+  // 여러 탭이 같은 토큰을 동시에 쓰지 않게 한다.
   if (typeof navigator !== "undefined" && navigator.locks) {
     try {
       return await navigator.locks.request(MIGRATION_LOCK, migrate);
     } catch {
+      // 잠금을 쓸 수 없는 환경. 잠금 없이 옮겨도, 진 탭은 401을 받고 이긴 탭이 심은 쿠키로 로그인된다.
       return migrate();
     }
   }
@@ -73,7 +81,7 @@ async function migrateLegacyTokens(): Promise<boolean> {
 
 async function fetchMe(): Promise<{ me: MyProfileResponse | null; status?: number }> {
   try {
-    const { data } = await axiosInstance.get<MyProfileResponse>("/me");
+    const { data } = await axiosInstance.get<MyProfileResponse>("/me", { timeout: ME_TIMEOUT });
     return { me: data };
   } catch (error) {
     return { me: null, status: axios.isAxiosError(error) ? error.response?.status : undefined };
@@ -148,7 +156,7 @@ let verifying: Promise<void> | null = null;
 /**
  * 로그인 쿠키는 다른 탭·그리미티 보드와 함께 쓴다. 거기서 다른 계정으로 바꾸면
  * 이 탭의 요청은 새 계정으로 나가는데 화면은 이전 계정으로 남는다.
- * 탭으로 돌아왔을 때 쿠키의 계정이 이 화면의 계정과 같은지 확인한다.
+ * 탭으로 돌아왔을 때와 소켓이 다시 연결됐을 때, 쿠키의 계정이 이 화면의 계정과 같은지 확인한다.
  */
 export function verifySession(): Promise<void> {
   verifying ??= verify().finally(() => {
@@ -164,8 +172,10 @@ export function startSession(queryClient: QueryClient, me: MyProfileResponse) {
   useAuthStore.getState().setIsLoggedIn(true);
 }
 
-export function endSession() {
+/** 로그아웃·탈퇴. 다음에 로그인하는 계정에게 이전 계정의 데이터가 보이지 않게 쿼리 캐시도 비운다. */
+export function endSession(queryClient: QueryClient) {
   clearLegacyTokens();
   useAuthStore.getState().clearAuth();
   useChatStore.getState().reset();
+  queryClient.clear();
 }

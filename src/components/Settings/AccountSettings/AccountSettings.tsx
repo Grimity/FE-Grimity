@@ -1,6 +1,7 @@
 import { ReactNode } from "react";
 import { useRouter } from "next/router";
 import { v4 as uuidv4 } from "uuid";
+import { useQueryClient } from "@tanstack/react-query";
 
 import { useMyData } from "@/api/users/getMe";
 import { deleteMe } from "@/api/users/deleteMe";
@@ -22,6 +23,7 @@ import styles from "./AccountSettings.module.scss";
 
 export default function AccountSettings() {
   const router = useRouter();
+  const queryClient = useQueryClient();
   const { data: myData } = useMyData();
   const openNewModal = useNewModalStore((s) => s.openModal);
   const logout = useLogout();
@@ -43,7 +45,7 @@ export default function AccountSettings() {
         onConfirm={async () => {
           try {
             await deleteMe();
-            endSession();
+            endSession(queryClient);
             showToast("회원 탈퇴 되었습니다.", "success");
             router.push("/");
           } catch (err) {

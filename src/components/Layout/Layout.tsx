@@ -298,18 +298,24 @@ export default function Layout({ children }: LayoutProps) {
   }, []);
 
   // 다른 탭·그리미티 보드에서 계정이 바뀌었는지, 이 탭으로 돌아올 때 확인한다.
+  // 소켓은 자동으로 다시 연결될 때 그 시점의 쿠키로 인증하므로, 그때도 확인한다.
   useEffect(() => {
     if (!isLoggedIn) return;
     const handleReturn = () => {
       if (document.visibilityState === "visible") verifySession();
     };
+    const handleReconnect = () => {
+      verifySession();
+    };
     document.addEventListener("visibilitychange", handleReturn);
     window.addEventListener("focus", handleReturn);
+    socket?.io.on("reconnect", handleReconnect);
     return () => {
       document.removeEventListener("visibilitychange", handleReturn);
       window.removeEventListener("focus", handleReturn);
+      socket?.io.off("reconnect", handleReconnect);
     };
-  }, [isLoggedIn]);
+  }, [isLoggedIn, socket]);
 
   // 실시간 채팅 알림 + 채팅 목록 갱신
   useEffect(() => {
