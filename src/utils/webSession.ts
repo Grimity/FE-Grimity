@@ -13,3 +13,27 @@ export function isWebSessionEnabled(): boolean {
   if (process.env.NEXT_PUBLIC_WEB_SESSION === "true") return true;
   return WEB_SESSION_HOSTS.includes(window.location.hostname);
 }
+
+/**
+ * 로그아웃 요청이 실패해(네트워크 오류, 5xx) 공유 로그인 쿠키가 남았을 수 있다는 표시.
+ * 쿠키는 HttpOnly라 직접 지울 수 없어서, 표시가 있으면 다음 진입 때 쿠키로 로그인을 복원하지 않고
+ * 로그아웃을 다시 보낸다(Layout). 로그인·회원가입에 성공하면 지운다.
+ */
+const LOGOUT_PENDING_KEY = "web_session_logout_pending";
+
+export function isLogoutPending(): boolean {
+  try {
+    return localStorage.getItem(LOGOUT_PENDING_KEY) === "true";
+  } catch {
+    return false;
+  }
+}
+
+export function setLogoutPending(pending: boolean): void {
+  try {
+    if (pending) localStorage.setItem(LOGOUT_PENDING_KEY, "true");
+    else localStorage.removeItem(LOGOUT_PENDING_KEY);
+  } catch {
+    // 저장소를 쓸 수 없으면 표시 없이 진행한다.
+  }
+}

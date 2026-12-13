@@ -4,6 +4,7 @@ import { useQueryClient } from "@tanstack/react-query";
 
 import { useMyData } from "@/api/users/getMe";
 import getWebSession from "@/api/auth/getWebSession";
+import postLogout from "@/api/auth/postLogout";
 
 import { useAuthStore } from "@/states/authStore";
 import { useChatStore } from "@/states/chatStore";
@@ -17,6 +18,8 @@ import useGoBack from "@/hooks/useGoBack";
 import { useMobileSearchHeader } from "@/hooks/useMobileSearchHeader";
 import { useLogout } from "@/hooks/useLogout";
 import { useToast } from "@/hooks/useToast";
+
+import { isLogoutPending } from "@/utils/webSession";
 
 import IconButton from "@/components/common/Button/IconButton/IconButton";
 import Icon from "@/components/common/Icon/Icon";
@@ -85,7 +88,8 @@ export default function Layout({ children }: LayoutProps) {
   const isLoggedIn = useAuthStore((s) => s.isLoggedIn);
   const isAuthReady = useAuthStore((s) => s.isAuthReady);
   const user_id = useAuthStore((s) => s.user_id);
-  const { setIsLoggedIn, setAccessToken, setUserId, setIsAuthReady } = useAuthStore.getState();
+  const { setIsLoggedIn, setAccessToken, setUserId, setIsAuthReady, clearAuth } =
+    useAuthStore.getState();
   const { data: myData, refetch: fetchMyData } = useMyData();
   const { currentChatId, hasUnreadMessages, setHasUnreadMessages } = useChatStore();
   const { socket, isConnected } = useSocket();
@@ -289,6 +293,12 @@ export default function Layout({ children }: LayoutProps) {
       let token = localStorage.getItem("access_token");
       let restoredFromWebSession = false;
       if (!token) {
+        // 지난 로그아웃 요청이 실패해 공유 쿠키가 남았을 수 있으면, 복원하지 않고 로그아웃을 다시 보낸다.
+        if (isLogoutPending()) {
+          await postLogout(null);
+          setIsAuthReady(true);
+          return;
+        }
         // 그리미티 보드에서 로그인했다면 공유 쿠키로 로그인을 이어받는다.
         const restored = await getWebSession();
         if (!restored) {
@@ -314,11 +324,11 @@ export default function Layout({ children }: LayoutProps) {
           }
         } else {
           localStorage.clear();
-          setIsLoggedIn(false);
+          clearAuth();
         }
       } catch {
         localStorage.clear();
-        setIsLoggedIn(false);
+        clearAuth();
       }
       setIsAuthReady(true);
     };

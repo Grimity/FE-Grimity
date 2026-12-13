@@ -8,6 +8,33 @@ const axiosInstance = axios.create({
   headers: { "Content-Type": "application/json" },
 });
 
+// 토큰 갱신은 한 번에 하나만 보낸다. 리프레시 토큰은 쓸 때마다 바뀌어서,
+// 401을 받은 요청들이 각자 갱신하면 하나만 성공하고 나머지는 실패해 로그아웃된다.
+let refreshing: Promise<string> | null = null;
+
+const refreshAccessToken = (refreshToken: string): Promise<string> => {
+  refreshing ??= axios
+    // withCredentials: 공유 로그인 쿠키(그리미티 보드)의 만료도 함께 연장된다. 인증은 헤더가 우선이다.
+    .get(`${baseUrl}/auth/refresh`, {
+      headers: { Authorization: `Bearer ${refreshToken}` },
+      withCredentials: isWebSessionEnabled(),
+    })
+    .then((response) => {
+      const { accessToken, refreshToken: newRefreshToken } = response.data;
+
+      useAuthStore.getState().setAccessToken(accessToken);
+      useAuthStore.getState().setIsLoggedIn(true);
+      localStorage.setItem("access_token", accessToken);
+      localStorage.setItem("refresh_token", newRefreshToken);
+
+      return accessToken as string;
+    })
+    .finally(() => {
+      refreshing = null;
+    });
+  return refreshing;
+};
+
 axiosInstance.interceptors.request.use(
   (config: InternalAxiosRequestConfig) => {
     const { access_token } = useAuthStore.getState();
@@ -57,22 +84,16 @@ axiosInstance.interceptors.response.use(
       if (!originalRequest._retry) {
         originalRequest._retry = true;
 
+        // 요청을 보낸 뒤 토큰이 바뀌었으면(공유 쿠키 복원, 다른 요청의 갱신) 갱신하지 않고 지금 토큰으로 다시 보낸다.
+        // 토큰 없이 나간 요청이 복원 뒤에 401로 돌아온 경우도 여기에 해당한다.
+        const currentToken = useAuthStore.getState().access_token;
+        if (currentToken && originalRequest.headers.Authorization !== `Bearer ${currentToken}`) {
+          originalRequest.headers.Authorization = `Bearer ${currentToken}`;
+          return axiosInstance(originalRequest);
+        }
+
         try {
-          // withCredentials: 공유 로그인 쿠키(그리미티 보드)의 만료도 함께 연장된다. 인증은 헤더가 우선이다.
-          const response = await axios.get(`${baseUrl}/auth/refresh`, {
-            headers: {
-              Authorization: `Bearer ${refreshToken}`,
-            },
-            withCredentials: isWebSessionEnabled(),
-          });
-
-          const { accessToken, refreshToken: newRefreshToken } = response.data;
-
-          useAuthStore.getState().setAccessToken(accessToken);
-          useAuthStore.getState().setIsLoggedIn(true);
-          localStorage.setItem("access_token", accessToken);
-          localStorage.setItem("refresh_token", newRefreshToken);
-
+          const accessToken = await refreshAccessToken(refreshToken);
           originalRequest.headers.Authorization = `Bearer ${accessToken}`;
           return axiosInstance(originalRequest);
         } catch (refreshError) {

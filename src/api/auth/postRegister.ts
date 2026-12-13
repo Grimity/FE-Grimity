@@ -3,7 +3,7 @@ import { AxiosError } from "axios";
 import { AuthProvider } from "@/api/auth/postLogin";
 
 import axiosInstance from "@/constants/baseurl";
-import { isWebSessionEnabled } from "@/utils/webSession";
+import { isWebSessionEnabled, setLogoutPending } from "@/utils/webSession";
 
 import type { LoginResponse } from "@grimity/dto";
 
@@ -20,6 +20,7 @@ const postRegister = async (data: RegisterRequest) => {
     const response = await axiosInstance.post<LoginResponse>("/auth/register", data, {
       withCredentials: isWebSessionEnabled(),
     });
+    setLogoutPending(false);
     return response.data;
   } catch (error) {
     if (error instanceof AxiosError) {

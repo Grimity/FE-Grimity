@@ -1,5 +1,5 @@
 import axiosInstance from "@/constants/baseurl";
-import { isWebSessionEnabled } from "@/utils/webSession";
+import { isWebSessionEnabled, setLogoutPending } from "@/utils/webSession";
 
 export enum AuthProvider {
   GOOGLE = "GOOGLE",
@@ -28,6 +28,9 @@ const postLogin = async ({ provider, providerAccessToken }: LoginRequest) => {
     },
     { withCredentials: isWebSessionEnabled() },
   );
+
+  // 새로 로그인했으므로 지난 로그아웃 실패 표시는 지운다(서버가 쿠키를 새 세션으로 바꾼다).
+  setLogoutPending(false);
 
   return response.data;
 };
