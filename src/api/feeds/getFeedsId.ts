@@ -23,11 +23,8 @@ export async function getDetails(id: string): Promise<FeedDetailResponse> {
 
 export async function getSSRDetails(id: string): Promise<FeedMetaResponse> {
   try {
-    const token = typeof window !== "undefined" ? localStorage.getItem("access_token") : null;
-
     const response = await axios.get(`${baseUrl}/feeds/${id}/meta`, {
       params: { id },
-      headers: token ? { Authorization: `Bearer ${token}` } : {},
     });
 
     return response.data;

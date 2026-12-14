@@ -17,18 +17,14 @@ class SocketManager {
     return SocketManager.instance;
   }
 
-  initialize(serverUrl: string, accessToken?: string): Socket {
+  initialize(serverUrl: string): Socket {
     if (this.socket) {
-      // 이미 소켓이 존재하면 토큰만 업데이트
-      if (accessToken) {
-        this.socket.auth = { accessToken };
-      }
       return this.socket;
     }
 
+    // 토큰을 넘기지 않는다. 브라우저가 연결 요청에 로그인 쿠키를 실어 보내고 서버가 그것으로 인증한다.
     this.socket = io(serverUrl, {
       transports: ["websocket"],
-      auth: accessToken ? { accessToken } : undefined,
       autoConnect: false,
     });
 
@@ -51,13 +47,9 @@ class SocketManager {
     return this.socket;
   }
 
-  connect(accessToken?: string): void {
+  connect(): void {
     if (!this.socket) {
       throw new Error("Socket not initialized. Call initialize() first.");
-    }
-
-    if (accessToken) {
-      this.socket.auth = { accessToken };
     }
 
     if (!this.socket.connected) {

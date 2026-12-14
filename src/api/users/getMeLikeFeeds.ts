@@ -1,4 +1,5 @@
 import axiosInstance from "@/constants/baseurl";
+import { useAuthStore } from "@/states/authStore";
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { MyLikeFeedsResponse } from "@grimity/dto";
 
@@ -37,13 +38,13 @@ export async function getMyLikeList({
 }
 
 export function useMyLikeList({ size }: MyLikeListRequest) {
-  const accessToken = typeof window !== "undefined" ? localStorage.getItem("access_token") : null;
+  const isLoggedIn = useAuthStore((state) => state.isLoggedIn);
 
   return useInfiniteQuery<MyLikeFeedsResponse>({
     queryKey: ["MyLikeList"],
     queryFn: ({ pageParam }) => getMyLikeList({ cursor: pageParam as string | undefined }),
     initialPageParam: undefined,
-    enabled: Boolean(accessToken),
+    enabled: isLoggedIn,
     getNextPageParam: (lastPage) => lastPage.nextCursor || undefined,
     refetchOnMount: false,
     refetchOnReconnect: false,

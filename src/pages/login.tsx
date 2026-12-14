@@ -5,14 +5,12 @@ import { useEffect } from "react";
 import { useRouter } from "next/router";
 
 import { AxiosError } from "axios";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useGoogleLogin } from "@react-oauth/google";
 
 import postLogin, { AuthProvider } from "@/api/auth/postLogin";
-import { useMyData } from "@/api/users/getMe";
 
 import { useAuthStore } from "@/states/authStore";
-import { useChatStore } from "@/states/chatStore";
 
 import Icon from "@/components/common/Icon/Icon";
 import SolidButton from "@/components/common/Button/SolidButton/SolidButton";
@@ -22,6 +20,9 @@ import Loader from "@/components/Layout/Loader/Loader";
 
 import { useToast } from "@/hooks/useToast";
 import { CONFIG } from "@/config";
+import { canUseCookieAuth } from "@/constants/baseurl";
+
+import { confirmSession, startSession } from "@/utils/authSession";
 
 import styles from "@/styles/pages/login.module.scss";
 
@@ -34,12 +35,6 @@ interface ErrorResponse {
   error_description: string;
 }
 
-interface LoginResponse {
-  accessToken: string;
-  refreshToken: string;
-  id: string;
-}
-
 function getRedirectTo(v?: string | string[]): string {
   const raw = Array.isArray(v) ? v[0] : v;
   return raw?.startsWith("/") && !raw.startsWith("//") ? raw : "/";
@@ -48,10 +43,9 @@ function getRedirectTo(v?: string | string[]): string {
 const SIGNUP_OAUTH_KEY = "signup_oauth_data";
 
 export default function LoginPage() {
-  const { isLoggedIn, isAuthReady, setAccessToken, setIsLoggedIn, setUserId } = useAuthStore();
-  const { setHasUnreadMessages } = useChatStore();
+  const { isLoggedIn, isAuthReady } = useAuthStore();
   const { showToast } = useToast();
-  const { refetch: fetchMyData } = useMyData();
+  const queryClient = useQueryClient();
   const router = useRouter();
   const redirectTo = getRedirectTo(router.query.redirect as string | string[] | undefined);
 
@@ -68,29 +62,31 @@ export default function LoginPage() {
   }, [isAuthReady, isLoggedIn, redirectTo, routerReplace]);
 
   const { mutateAsync: login, isPending } = useMutation({
-    mutationFn: postLogin,
-    onSuccess: async (data: LoginResponse) => {
-      setAccessToken(data.accessToken);
-      setIsLoggedIn(true);
-      setUserId(data.id);
-      localStorage.setItem("access_token", data.accessToken);
-      localStorage.setItem("refresh_token", data.refreshToken);
-      localStorage.setItem("user_id", data.id);
-
-      try {
-        const myData = await fetchMyData();
-        if (myData.data) {
-          setHasUnreadMessages(myData.data.hasUnreadChatMessage);
-        }
-      } catch (error) {
-        console.error("Failed to fetch user data", error);
-      }
-
+    mutationFn: async (request: Parameters<typeof postLogin>[0]) => {
+      // 응답 본문의 토큰은 쓰지 않는다. 서버가 심은 쿠키로 로그인됐는지 내 정보를 받아 확인한다.
+      // 서버가 쿠키 인증을 허용하지 않는 주소(미리보기 등)에서는 로그인해도 쿠키가 저장되지 않는다.
+      if (!canUseCookieAuth) throw new Error("이 주소에서는 로그인할 수 없습니다.");
+      await postLogin(request);
+      const me = await confirmSession();
+      if (!me) throw new Error("로그인 쿠키가 저장되지 않았습니다.");
+      return me;
+    },
+    onSuccess: (me) => {
+      startSession(queryClient, me);
       router.push(redirectTo);
     },
   });
 
+  // 서버가 쿠키 인증을 허용하지 않는 주소(미리보기 등)에서는 소셜 로그인 창을 열기 전에 알린다.
+  const canLogin = () => {
+    if (canUseCookieAuth) return true;
+    showToast("이 주소에서는 로그인할 수 없습니다.", "error");
+    return false;
+  };
+
   const handleKaKaoLogin = async () => {
+    if (!canLogin()) return;
+
     if (!window.Kakao.isInitialized()) {
       window.Kakao.init(CONFIG.AUTH.KAKAO_APP_KEY);
     }
@@ -138,6 +134,8 @@ export default function LoginPage() {
   });
 
   const handleAppleLogin = async () => {
+    if (!canLogin()) return;
+
     try {
       const data = await window.AppleID.auth.signIn();
       await login({
@@ -198,7 +196,9 @@ export default function LoginPage() {
             <SolidButton
               size="large"
               iconLeft={<Icon name="google" size={24} />}
-              onClick={() => googleLogin()}
+              onClick={() => {
+                if (canLogin()) googleLogin();
+              }}
               disabled={isPending}
               className={`${styles.oauthBtn} ${styles.google}`}
             >

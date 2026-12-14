@@ -3,12 +3,10 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/router";
 
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import postRegister from "@/api/auth/postRegister";
 import { AuthProvider } from "@/api/auth/postLogin";
-
-import { useAuthStore } from "@/states/authStore";
 
 import Icon from "@/components/common/Icon/Icon";
 import SolidButton from "@/components/common/Button/SolidButton/SolidButton";
@@ -19,6 +17,7 @@ import HelperText from "@/components/common/Input/HelperText/HelperText";
 import { useToast } from "@/hooks/useToast";
 
 import { isValidProfileIdFormat, isForbiddenProfileId } from "@/utils/isValidProfileId";
+import { confirmSession, startSession } from "@/utils/authSession";
 
 import styles from "@/styles/pages/signup-profile-url.module.scss";
 
@@ -34,9 +33,7 @@ export default function SignupProfileUrlPage() {
   const router = useRouter();
   const { showToast } = useToast();
 
-  const setAccessToken = useAuthStore((state) => state.setAccessToken);
-  const setIsLoggedIn = useAuthStore((state) => state.setIsLoggedIn);
-  const setUserId = useAuthStore((state) => state.setUserId);
+  const queryClient = useQueryClient();
 
   const [profileId, setProfileId] = useState("");
   const [oauth, setOauth] = useState<OAuthData | null>(null);
@@ -73,16 +70,18 @@ export default function SignupProfileUrlPage() {
 
   const { mutate: register, isPending } = useMutation({
     mutationFn: postRegister,
-    onSuccess: (data) => {
-      setAccessToken(data.accessToken);
-      setIsLoggedIn(true);
-      setUserId(data.id);
-
-      localStorage.setItem("access_token", data.accessToken);
-      localStorage.setItem("refresh_token", data.refreshToken || "");
-      localStorage.setItem("user_id", data.id);
-
+    onSuccess: async () => {
       sessionStorage.removeItem(SIGNUP_OAUTH_KEY);
+
+      // 응답 본문의 토큰은 쓰지 않는다. 서버가 심은 쿠키로 로그인됐는지 내 정보를 받아 확인한다.
+      const me = await confirmSession();
+      if (!me) {
+        showToast("가입은 완료됐어요. 다시 로그인해주세요.", "error");
+        router.replace("/login");
+        return;
+      }
+
+      startSession(queryClient, me);
       router.push("/signup/complete");
     },
     onError: (error: Error) => {

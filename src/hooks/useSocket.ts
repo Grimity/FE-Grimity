@@ -11,14 +11,14 @@ interface UseSocketProps {
 
 export const useSocket = ({ autoConnect = false }: UseSocketProps = {}) => {
   const serverUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://api.grimity.com";
-  const { access_token, isLoggedIn } = useAuthStore();
+  const isLoggedIn = useAuthStore((state) => state.isLoggedIn);
 
   const [isConnected, setIsConnected] = useState(socketManager.getConnectionStatus());
   const [socket, setSocket] = useState<Socket | null>(socketManager.getSocket());
 
   // 소켓 초기화 및 구독
   useEffect(() => {
-    const socketInstance = socketManager.initialize(serverUrl, access_token);
+    const socketInstance = socketManager.initialize(serverUrl);
     setSocket(socketInstance);
 
     const unsubscribe = socketManager.subscribe(() => {
@@ -30,19 +30,19 @@ export const useSocket = ({ autoConnect = false }: UseSocketProps = {}) => {
 
   // 소켓 연결/해제 관리
   useEffect(() => {
-    if (isLoggedIn && access_token) {
-      socketManager.connect(access_token);
+    if (isLoggedIn) {
+      socketManager.connect();
     } else {
       socketManager.disconnect();
     }
-  }, [isLoggedIn, access_token]);
+  }, [isLoggedIn]);
 
   // autoConnect 옵션 처리 (하위 호환성)
   useEffect(() => {
-    if (autoConnect && access_token) {
-      socketManager.connect(access_token);
+    if (autoConnect && isLoggedIn) {
+      socketManager.connect();
     }
-  }, [autoConnect, access_token]);
+  }, [autoConnect, isLoggedIn]);
 
   return {
     socket,

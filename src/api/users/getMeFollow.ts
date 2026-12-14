@@ -1,4 +1,5 @@
 import axiosInstance from "@/constants/baseurl";
+import { useAuthStore } from "@/states/authStore";
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { MyFollowersResponse, MyFollowingsResponse } from "@grimity/dto";
 
@@ -26,13 +27,13 @@ export async function getMyFollower({
 }
 
 export function useMyFollower({ size }: MyFollowerRequest) {
-  const accessToken = typeof window !== "undefined" ? localStorage.getItem("access_token") : null;
+  const isLoggedIn = useAuthStore((state) => state.isLoggedIn);
 
   return useInfiniteQuery<MyFollowersResponse>({
     queryKey: ["myFollowers"],
     queryFn: ({ pageParam }) => getMyFollower({ size, cursor: pageParam as string | undefined }),
     initialPageParam: undefined,
-    enabled: Boolean(accessToken),
+    enabled: isLoggedIn,
     getNextPageParam: (lastPage) => {
       return lastPage.nextCursor ? lastPage.nextCursor : undefined;
     },
@@ -69,14 +70,14 @@ export async function getMyFollowing({
 }
 
 export function useMyFollowing({ size, keyword }: MyFollowerRequest) {
-  const accessToken = typeof window !== "undefined" ? localStorage.getItem("access_token") : null;
+  const isLoggedIn = useAuthStore((state) => state.isLoggedIn);
 
   return useInfiniteQuery<MyFollowingsResponse>({
     queryKey: ["myFollowings", keyword],
     queryFn: ({ pageParam }) =>
       getMyFollowing({ size, cursor: pageParam as string | undefined, keyword }),
     initialPageParam: undefined,
-    enabled: Boolean(accessToken),
+    enabled: isLoggedIn,
     getNextPageParam: (lastPage) => {
       return lastPage.nextCursor ? lastPage.nextCursor : undefined;
     },

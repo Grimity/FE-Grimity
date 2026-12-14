@@ -33,7 +33,6 @@ import ProfileCardPopover from "@/components/Layout/ProfileCardPopover/ProfileCa
 import Comment from "./Comment/Comment";
 import NewFeed from "../Layout/NewFeed/NewFeed";
 import { usePreventRightClick } from "@/hooks/usePreventRightClick";
-import { useAuthRefresh } from "@/hooks/useAuthRefresh";
 import ResponsiveImage from "@/components/ResponsiveImage/ResponsiveImage";
 import useUserBlock from "@/hooks/useUserBlock";
 import { DetailLayout } from "@/components/Layout/DetailLayout";
@@ -125,8 +124,6 @@ export default function Detail({ id }: DetailProps) {
   useEffect(() => {
     refetch();
   }, [router.pathname]);
-
-  useAuthRefresh();
 
   // 새로고침 시 조회수 증가
   useEffect(() => {

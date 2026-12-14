@@ -15,6 +15,8 @@ import { usePreventScroll } from "@/hooks/usePreventScroll";
 import useGoBack from "@/hooks/useGoBack";
 import { useMobileSearchHeader } from "@/hooks/useMobileSearchHeader";
 import { useLogout } from "@/hooks/useLogout";
+
+import { restoreSession, startSession, verifySession } from "@/utils/authSession";
 import { useToast } from "@/hooks/useToast";
 
 import IconButton from "@/components/common/Button/IconButton/IconButton";
@@ -84,8 +86,8 @@ export default function Layout({ children }: LayoutProps) {
   const isLoggedIn = useAuthStore((s) => s.isLoggedIn);
   const isAuthReady = useAuthStore((s) => s.isAuthReady);
   const user_id = useAuthStore((s) => s.user_id);
-  const { setIsLoggedIn, setAccessToken, setUserId, setIsAuthReady } = useAuthStore.getState();
-  const { data: myData, refetch: fetchMyData } = useMyData();
+  const { setIsAuthReady } = useAuthStore.getState();
+  const { data: myData } = useMyData();
   const { currentChatId, hasUnreadMessages, setHasUnreadMessages } = useChatStore();
   const { socket, isConnected } = useSocket();
   const logout = useLogout();
@@ -282,33 +284,38 @@ export default function Layout({ children }: LayoutProps) {
     return () => window.removeEventListener("resize", setDocumentViewportHeight);
   }, []);
 
-  // 인증 초기화
+  // 인증 초기화: 로그인 쿠키가 있으면 내 정보를 받아 로그인 상태로 만든다.
   useEffect(() => {
     const init = async () => {
-      const token = localStorage.getItem("access_token");
-      if (!token) {
-        setIsAuthReady(true);
-        return;
-      }
-      setAccessToken(token);
       try {
-        const fetched = await fetchMyData();
-        if (fetched.data) {
-          setIsLoggedIn(true);
-          setUserId(fetched.data.id.toString());
-          setHasUnreadMessages(fetched.data.hasUnreadChatMessage);
-        } else {
-          localStorage.clear();
-          setIsLoggedIn(false);
-        }
-      } catch {
-        localStorage.clear();
-        setIsLoggedIn(false);
+        const me = await restoreSession();
+        if (me) startSession(queryClient, me);
+      } finally {
+        setIsAuthReady(true);
       }
-      setIsAuthReady(true);
     };
     init();
   }, []);
+
+  // 다른 탭·그리미티 보드에서 계정이 바뀌었는지, 이 탭으로 돌아올 때 확인한다.
+  // 소켓은 자동으로 다시 연결될 때 그 시점의 쿠키로 인증하므로, 그때도 확인한다.
+  useEffect(() => {
+    if (!isLoggedIn) return;
+    const handleReturn = () => {
+      if (document.visibilityState === "visible") verifySession();
+    };
+    const handleReconnect = () => {
+      verifySession();
+    };
+    document.addEventListener("visibilitychange", handleReturn);
+    window.addEventListener("focus", handleReturn);
+    socket?.io.on("reconnect", handleReconnect);
+    return () => {
+      document.removeEventListener("visibilitychange", handleReturn);
+      window.removeEventListener("focus", handleReturn);
+      socket?.io.off("reconnect", handleReconnect);
+    };
+  }, [isLoggedIn, socket]);
 
   // 실시간 채팅 알림 + 채팅 목록 갱신
   useEffect(() => {

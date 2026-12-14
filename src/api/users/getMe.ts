@@ -3,6 +3,8 @@ import { useAuthStore } from "@/states/authStore";
 import axiosInstance from "@/constants/baseurl";
 import { MyProfileResponse } from "@grimity/dto";
 
+export const MY_INFO_QUERY_KEY = ["myInfo"];
+
 export async function getMyInfo(): Promise<MyProfileResponse> {
   try {
     const response = await axiosInstance.get("/me");
@@ -16,12 +18,11 @@ export async function getMyInfo(): Promise<MyProfileResponse> {
 
 export function useMyData() {
   const isLoggedIn = useAuthStore((state) => state.isLoggedIn);
-  const accessToken = typeof window !== "undefined" ? localStorage.getItem("access_token") : null;
 
   return useQuery<MyProfileResponse>({
-    queryKey: ["myInfo"],
+    queryKey: MY_INFO_QUERY_KEY,
     queryFn: getMyInfo,
-    enabled: isLoggedIn && Boolean(accessToken),
+    enabled: isLoggedIn,
     refetchOnMount: false,
     refetchOnReconnect: false,
     refetchOnWindowFocus: false,
