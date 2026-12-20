@@ -1,4 +1,4 @@
-import { forwardRef, useImperativeHandle, memo } from "react";
+import { forwardRef, useImperativeHandle, memo, useState } from "react";
 
 import { useInViewImage } from "@/hooks/useInViewImage";
 
@@ -11,10 +11,13 @@ const ResponsiveImage = memo(
     ({ src, alt = "", mobileSize = 600, desktopSize = 1200, ...props }, forwardedRef) => {
       const { imgRef, imageSrc, isInView } = useInViewImage(src);
       useImperativeHandle(forwardedRef, () => imgRef.current!);
+      const [failedSrc, setFailedSrc] = useState<string | null>(null);
 
       return (
         <picture>
-          {isInView && (
+          {/* 로드에 실패하면 source 를 없앤다. img.src 만 바꾸면 source 가 깨진 URL 을 계속 골라
+              error 가 끝없이 반복된다. */}
+          {isInView && failedSrc !== src && (
             <>
               <source media="(min-width: 1024px)" srcSet={`${imageSrc}?s=${desktopSize}`} />
               <source srcSet={`${imageSrc}?s=${mobileSize}`} />
@@ -27,9 +30,7 @@ const ResponsiveImage = memo(
             alt={alt}
             ref={imgRef}
             loading="lazy"
-            onError={(e) => {
-              e.currentTarget.src = placeholder;
-            }}
+            onError={() => setFailedSrc(src)}
             {...props}
           />
         </picture>
