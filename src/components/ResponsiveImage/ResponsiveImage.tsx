@@ -17,11 +17,13 @@ const ResponsiveImage = memo(
           {isInView && (
             <>
               <source media="(min-width: 1024px)" srcSet={`${imageSrc}?s=${desktopSize}`} />
-              <source media="(max-width: 1023px)" srcSet={`${imageSrc}?s=${mobileSize}`} />
+              <source srcSet={`${imageSrc}?s=${mobileSize}`} />
             </>
           )}
+          {/* img 의 src 에 원본 URL 을 넣지 않는다. React 는 img 를 picture 에 붙이기 전에 src 를
+              설정하므로, 다시 마운트될 때 WebKit 이 원본을 내려받는다. 실제 이미지는 source 가 고른다. */}
           <img
-            src={isInView ? imageSrc ?? placeholder : placeholder}
+            src={placeholder}
             alt={alt}
             ref={imgRef}
             loading="lazy"
