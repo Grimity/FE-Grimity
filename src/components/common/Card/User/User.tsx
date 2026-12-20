@@ -41,8 +41,8 @@ function UserCardImage({ image }: { image: UserCardImageItem }) {
         src={image.url ?? THUMBNAIL_PATH}
         alt=""
         className={styles.image}
-        mobileSize={320}
-        desktopSize={640}
+        mobileSize={600}
+        desktopSize={1200}
       />
       {image.url && image.onLikeClick && (
         <button
@@ -90,8 +90,8 @@ function TagViewCard({ bannerUrl, tagText, onClick, className }: TagViewUserCard
             src={resolvedBannerUrl}
             alt=""
             className={styles.tagViewBgImage}
-            mobileSize={360}
-            desktopSize={720}
+            mobileSize={600}
+            desktopSize={1200}
           />
         ) : (
           <Thumbnail alt="" ratio="3/4" className={styles.tagViewBgThumbnail} />
@@ -148,8 +148,8 @@ function SearchCard({
               avatarUrl={avatarUrl}
               nickname={nicknameText}
               imageClassName={styles.searchAvatarImage}
-              mobileSize={80}
-              desktopSize={160}
+              mobileSize={300}
+              desktopSize={300}
               fallbackIconSize={40}
             />
           </div>

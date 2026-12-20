@@ -96,8 +96,8 @@ export default function Album({
         src={imageUrl ?? THUMBNAIL_PATH}
         alt=""
         className={styles.image}
-        mobileSize={400}
-        desktopSize={800}
+        mobileSize={600}
+        desktopSize={600}
       />
 
       {isRank && (

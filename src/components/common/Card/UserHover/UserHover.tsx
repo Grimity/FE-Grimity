@@ -24,8 +24,8 @@ export default function UserHover({
           src={bannerUrl}
           alt=""
           className={styles.bannerImage}
-          mobileSize={560}
-          desktopSize={1120}
+          mobileSize={600}
+          desktopSize={1200}
         /> : <Thumbnail alt="" ratio="2/1" />}
       </div>
 
@@ -36,8 +36,8 @@ export default function UserHover({
               avatarUrl={avatarUrl}
               nickname={nickname}
               imageClassName={styles.avatarImage}
-              mobileSize={128}
-              desktopSize={256}
+              mobileSize={300}
+              desktopSize={300}
               fallbackIconSize={64}
             />
           </div>
