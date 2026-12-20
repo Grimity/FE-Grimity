@@ -47,8 +47,8 @@ export default function Img({
             alt=""
             className={styles.image}
             style={{ objectFit }}
-            mobileSize={400}
-            desktopSize={800}
+            mobileSize={600}
+            desktopSize={600}
           />
         )}
 

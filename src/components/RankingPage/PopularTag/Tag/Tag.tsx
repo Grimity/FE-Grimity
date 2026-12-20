@@ -9,7 +9,7 @@ export default function Tag({ tagName, thumbnail }: PopularTagResponse) {
     <div className={styles.container}>
       <div className={styles.imageWrapper} ref={divRef}>
         <img
-          src={thumbnail}
+          src={`${thumbnail}?s=600`}
           alt="인기 태그 이미지"
           className={styles.image}
           loading="lazy"

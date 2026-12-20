@@ -79,8 +79,8 @@ export default function ImageViewer({
               src={image}
               alt=""
               className={styles.thumbImage}
-              mobileSize={128}
-              desktopSize={128}
+              mobileSize={300}
+              desktopSize={300}
               draggable={false}
             />
           </SwiperSlide>

@@ -1,4 +1,4 @@
-import { forwardRef, useImperativeHandle, memo } from "react";
+import { forwardRef, useImperativeHandle, memo, useState } from "react";
 
 import { useInViewImage } from "@/hooks/useInViewImage";
 
@@ -11,23 +11,26 @@ const ResponsiveImage = memo(
     ({ src, alt = "", mobileSize = 600, desktopSize = 1200, ...props }, forwardedRef) => {
       const { imgRef, imageSrc, isInView } = useInViewImage(src);
       useImperativeHandle(forwardedRef, () => imgRef.current!);
+      const [failedSrc, setFailedSrc] = useState<string | null>(null);
 
       return (
         <picture>
-          {isInView && (
+          {/* 로드에 실패하면 source 를 없앤다. img.src 만 바꾸면 source 가 깨진 URL 을 계속 골라
+              error 가 끝없이 반복된다. */}
+          {isInView && failedSrc !== src && (
             <>
               <source media="(min-width: 1024px)" srcSet={`${imageSrc}?s=${desktopSize}`} />
-              <source media="(max-width: 1023px)" srcSet={`${imageSrc}?s=${mobileSize}`} />
+              <source srcSet={`${imageSrc}?s=${mobileSize}`} />
             </>
           )}
+          {/* img 의 src 에 원본 URL 을 넣지 않는다. React 는 img 를 picture 에 붙이기 전에 src 를
+              설정하므로, 다시 마운트될 때 WebKit 이 원본을 내려받는다. 실제 이미지는 source 가 고른다. */}
           <img
-            src={isInView ? imageSrc ?? placeholder : placeholder}
+            src={placeholder}
             alt={alt}
             ref={imgRef}
             loading="lazy"
-            onError={(e) => {
-              e.currentTarget.src = placeholder;
-            }}
+            onError={() => setFailedSrc(src)}
             {...props}
           />
         </picture>
