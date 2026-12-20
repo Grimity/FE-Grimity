@@ -10,6 +10,7 @@ import UserInfo from "../UserInfo/UserInfo";
 import styles from "./UserItem.module.scss";
 import { UserItemProps } from "./UserItem.types";
 import Avatar from "@/components/common/Avatar/Avatar";
+import ResponsiveImage from "@/components/ResponsiveImage/ResponsiveImage";
 
 // ============================================
 // UserItem component
@@ -420,7 +421,15 @@ export default function UserItem({
   if (type === "image") {
     return (
       <div className={clsx(styles.image, className)} onClick={onClick}>
-        {thumbnailUrl && <img src={thumbnailUrl} alt="" className={styles.imageThumbnail} />}
+        {thumbnailUrl && (
+          <ResponsiveImage
+            src={thumbnailUrl}
+            alt=""
+            className={styles.imageThumbnail}
+            mobileSize={300}
+            desktopSize={300}
+          />
+        )}
         <div className={styles.imageRight}>
           <span className={styles.imageTitle}>{postTitle}</span>
           <UserInfo
