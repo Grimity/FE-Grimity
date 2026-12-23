@@ -27,10 +27,10 @@ import ProfileCardPopover from "@/components/Layout/ProfileCardPopover/ProfileCa
 
 import { PATH_ROUTES } from "@/constants/routes";
 
+import { linkifyText } from "@/utils/linkifyText";
+
 import styles from "./FollowingFeed.module.scss";
 import type { FollowingFeedProps } from "./FollowingFeed.types";
-
-const URL_REGEX = /(https?:\/\/[^\s]+)/g;
 
 export default function FollowingFeed({ feed }: FollowingFeedProps) {
   const router = useRouter();
@@ -91,14 +91,7 @@ export default function FollowingFeed({ feed }: FollowingFeedProps) {
     return () => observer.disconnect();
   }, [feed.id]);
 
-  const formattedContent = useMemo(
-    () =>
-      (feed.content ?? "").replace(
-        URL_REGEX,
-        '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>',
-      ),
-    [feed.content],
-  );
+  const formattedContent = useMemo(() => linkifyText(feed.content ?? ""), [feed.content]);
 
   const handleDelete = async () => {
     try {

@@ -23,6 +23,7 @@ import Author from "./Author/Author";
 import ImageViewer from "@/components/ImageViewer/ImageViewer";
 import ShareBtn from "./ShareBtn/ShareBtn";
 import { timeAgo } from "@/utils/timeAgo";
+import { linkifyText } from "@/utils/linkifyText";
 import Tag from "@/components/common/Tag/Tag/Tag";
 import Alert from "@/components/common/PopUp/Alert/Alert";
 import { useModal } from "@/hooks/useModal";
@@ -136,11 +137,7 @@ export default function Detail({ id }: DetailProps) {
     });
   }, [id]);
 
-  const urlRegex = /(https?:\/\/[^\s]+)/g;
-  const formattedContent = (details?.content ?? "").replace(
-    urlRegex,
-    '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>',
-  );
+  const formattedContent = linkifyText(details?.content ?? "");
 
   // 헤더 메뉴 = base, 리액션바 메뉴 = [공유하기, ...base]
   const buildMenuItems = (withShare: boolean): MenuItem[] => {
