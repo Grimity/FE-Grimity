@@ -1,6 +1,6 @@
 import axios from "axios";
 import type { QueryClient } from "@tanstack/react-query";
-import type { MyProfileResponse } from "@grimity/dto";
+import type { MyProfileResponse } from "@/api/generated/model";
 
 import postLogout from "@/api/auth/postLogout";
 import { MY_INFO_QUERY_KEY } from "@/api/users/getMe";

@@ -1,0 +1,85 @@
+import { useRouter } from "next/router";
+import { useQueryClient } from "@tanstack/react-query";
+
+import { meVerifyIdentity } from "@/api/generated/me/me";
+
+import { useModal } from "@/hooks/useModal";
+import { useToast } from "@/hooks/useToast";
+
+import Alert from "@/components/common/PopUp/Alert/Alert";
+import Backdrop from "@/components/common/PopUp/Backdrop/Backdrop";
+import ConfirmDialog from "@/components/common/PopUp/ConfirmDialog/ConfirmDialog";
+
+import {
+  getVerificationErrorDescription,
+  requestIdentityVerification,
+} from "@/utils/identityVerification";
+
+interface OpenVerificationOptions {
+  description?: string;
+  onVerified?: () => void | Promise<void>;
+}
+
+export function useIdentityVerification() {
+  const router = useRouter();
+  const queryClient = useQueryClient();
+  const { openModal } = useModal();
+  const { showToast } = useToast();
+
+  const showVerificationError = (error?: unknown) => {
+    openModal(
+      (close) => (
+        <Backdrop>
+          <Alert
+            variant="content"
+            title="인증 오류"
+            contentText={getVerificationErrorDescription(error)}
+            primaryLabel="확인"
+            onPrimary={close}
+          />
+        </Backdrop>
+      ),
+      undefined,
+      { bare: true },
+    );
+  };
+
+  const completeVerification = async (identityVerificationId: string) => {
+    await meVerifyIdentity({ identityVerificationId });
+    queryClient.removeQueries({ type: "inactive" });
+    await queryClient.invalidateQueries();
+    showToast("본인 인증이 완료되었어요.", "success");
+  };
+
+  const startVerification = async (onVerified?: () => void | Promise<void>) => {
+    try {
+      const identityVerificationId = await requestIdentityVerification(router.asPath);
+      if (!identityVerificationId) return;
+      await completeVerification(identityVerificationId);
+      await onVerified?.();
+    } catch (error) {
+      showVerificationError(error);
+    }
+  };
+
+  const openVerification = ({ description, onVerified }: OpenVerificationOptions = {}) => {
+    openModal(
+      (close) => (
+        <ConfirmDialog
+          title="본인 인증을 진행하시겠어요?"
+          description={description ?? "정보가 변경될 경우 다시 인증할 수 있어요."}
+          confirmLabel="인증하기"
+          cancelLabel="아니요"
+          onConfirm={() => {
+            void startVerification(onVerified);
+          }}
+          onClose={close}
+        />
+      ),
+      undefined,
+      { bare: true },
+    );
+  };
+
+  return { openVerification, completeVerification, showVerificationError };
+}

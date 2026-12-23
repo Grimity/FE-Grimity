@@ -1,0 +1,54 @@
+@use "@/styles/tokens/colors/semantic" as colors;
+@use "@/styles/tokens/typography/semantic" as typo;
+@use "@/styles/tokens/spacing" as spacing;
+@use "@/styles/breakpoint" as bp;
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: spacing.$spacing-24;
+  padding: spacing.$spacing-24 spacing.$spacing-20;
+
+  @include bp.breakpoint-down("xs") {
+    padding: spacing.$spacing-24 spacing.$spacing-16;
+  }
+}
+
+.title {
+  @include typo.title-1;
+  color: colors.$text-gray-bold;
+
+  @include bp.breakpoint-down("xs") {
+    @include typo.title-2;
+  }
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: spacing.$spacing-20;
+  margin: 0;
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: spacing.$spacing-8;
+}
+
+.label {
+  @include typo.subtitle-2;
+  color: colors.$text-gray-bold;
+}
+
+.value {
+  @include typo.body-2-r;
+  margin: 0;
+  color: colors.$text-gray-bold;
+}
+
+.container .editButton {
+  padding-left: 0;
+  color: colors.$text-gray-subtle;
+}
