@@ -2,7 +2,7 @@ import axiosInstance from "@/constants/baseurl";
 import axios from "axios";
 import { useQuery } from "@tanstack/react-query";
 import { baseUrl } from "@/constants/baseurl";
-import type { FeedDetailResponse, FeedMetaResponse } from "@grimity/dto";
+import type { FeedDetailResponse, FeedMetaResponse } from "@/api/generated/model";
 export type { FeedMetaResponse };
 
 export async function getDetails(id: string): Promise<FeedDetailResponse> {
@@ -47,5 +47,6 @@ export function useDetails(id?: string) {
     refetchOnWindowFocus: false,
     staleTime: 5 * 60 * 1000,
     gcTime: 10 * 60 * 1000,
+    retry: (failureCount, error) => error.message !== "DELETED_FEED" && failureCount < 3,
   });
 }

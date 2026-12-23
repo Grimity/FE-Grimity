@@ -37,6 +37,8 @@ import ResponsiveImage from "@/components/ResponsiveImage/ResponsiveImage";
 import useUserBlock from "@/hooks/useUserBlock";
 import { DetailLayout } from "@/components/Layout/DetailLayout";
 import LatestPosts from "@/components/Board/Detail/LatestPosts/LatestPosts";
+import AdultOnlyNotice from "@/components/AdultOnlyNotice/AdultOnlyNotice";
+import Empty from "@/components/common/Empty/Empty";
 import { CONFIG } from "@/config";
 
 export default function Detail({ id }: DetailProps) {
@@ -44,7 +46,7 @@ export default function Detail({ id }: DetailProps) {
   const user_id = useAuthStore((state) => state.user_id);
   const { isMobile } = useDeviceStore();
   const [openMenu, setOpenMenu] = useState<"header" | "reaction" | null>(null);
-  const { data: details, isLoading, refetch } = useDetails(id);
+  const { data: details, error, isLoading, refetch } = useDetails(id);
   const { showToast } = useToast();
   const { mutate: toggleLike } = useFeedsLikeMutation();
   const [viewerIndex, setViewerIndex] = useState<number | null>(null);
@@ -184,6 +186,15 @@ export default function Detail({ id }: DetailProps) {
   return (
     <DetailLayout>
       <DetailLayout.Content>
+        {error?.message === "DELETED_FEED" && (
+          <Empty
+            size="xl"
+            mobileSize="md"
+            iconName="illust-result-null"
+            title="볼 수 없는 그림이에요"
+            content="비공개로 바뀌었거나 삭제된 그림이에요"
+          />
+        )}
         {details && (
           <>
             <div className={styles.header}>
@@ -204,24 +215,28 @@ export default function Detail({ id }: DetailProps) {
               </div>
             </div>
             {isOpen && <ProfileCardPopover {...popoverProps} authorUrl={details.author.url} />}
-            <section className={styles.imageGallery} ref={sectionRef}>
-              {details.cards.map((card, index) => (
-                <div key={index} className={styles.imageWrapper} ref={divRef}>
-                  <ResponsiveImage
-                    src={card}
-                    alt={`Card image ${index + 1}`}
-                    width={880}
-                    height={0}
-                    loading={index === 0 ? "eager" : "lazy"}
-                    className={styles.cardImage}
-                    onClick={() => setViewerIndex(index)}
-                    ref={imgRef}
-                    mobileSize={1200}
-                    onContextMenu={(e: React.MouseEvent<HTMLImageElement>) => e.preventDefault()}
-                  />
-                </div>
-              ))}
-            </section>
+            {details.isRestricted ? (
+              <AdultOnlyNotice />
+            ) : (
+              <section className={styles.imageGallery} ref={sectionRef}>
+                {details.cards.map((card, index) => (
+                  <div key={index} className={styles.imageWrapper} ref={divRef}>
+                    <ResponsiveImage
+                      src={card}
+                      alt={`Card image ${index + 1}`}
+                      width={880}
+                      height={0}
+                      loading={index === 0 ? "eager" : "lazy"}
+                      className={styles.cardImage}
+                      onClick={() => setViewerIndex(index)}
+                      ref={imgRef}
+                      mobileSize={1200}
+                      onContextMenu={(e: React.MouseEvent<HTMLImageElement>) => e.preventDefault()}
+                    />
+                  </div>
+                ))}
+              </section>
+            )}
             {viewerIndex !== null && (
               <ImageViewer
                 images={details.cards}
@@ -233,6 +248,11 @@ export default function Detail({ id }: DetailProps) {
 
             <section className={styles.contentContainer}>
               <div className={styles.contentWrapper}>
+                {!details.isPublic && (
+                  <Tag size="xs" className={styles.privateTag}>
+                    비공개
+                  </Tag>
+                )}
                 <h2 className={styles.title}>{details.title}</h2>
                 <p
                   className={styles.content}
@@ -260,7 +280,7 @@ export default function Detail({ id }: DetailProps) {
               )}
             </section>
 
-            {!details?.author.isBlocked && (
+            {!details.author.isBlocked && !details.isRestricted && (
               <>
                 <div className={styles.actionBar}>
                   <div className={styles.actionLeft}>
@@ -276,9 +296,11 @@ export default function Detail({ id }: DetailProps) {
                   {renderMenu("reaction", buildMenuItems(true))}
                 </div>
 
-                <DetailLayout.HorizontalAd
-                  adSlot={CONFIG.MARKETING.AD_SLOTS.FEED_DETAIL_HORIZONTAL}
-                />
+                {!details.isAdult && (
+                  <DetailLayout.HorizontalAd
+                    adSlot={CONFIG.MARKETING.AD_SLOTS.FEED_DETAIL_HORIZONTAL}
+                  />
+                )}
 
                 <Comment
                   feedId={id}
@@ -298,7 +320,9 @@ export default function Detail({ id }: DetailProps) {
       </DetailLayout.Content>
 
       <DetailLayout.Sidebar>
-        <DetailLayout.VerticalAd adSlot={CONFIG.MARKETING.AD_SLOTS.FEED_DETAIL_VERTICAL} />
+        {details && !details.isAdult && (
+          <DetailLayout.VerticalAd adSlot={CONFIG.MARKETING.AD_SLOTS.FEED_DETAIL_VERTICAL} />
+        )}
         <LatestPosts />
       </DetailLayout.Sidebar>
     </DetailLayout>

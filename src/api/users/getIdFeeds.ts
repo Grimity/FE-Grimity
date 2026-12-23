@@ -1,6 +1,6 @@
 import axiosInstance from "@/constants/baseurl";
 import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
-import { UserFeedsResponse } from "@grimity/dto";
+import { UserFeedsResponse } from "@/api/generated/model";
 
 export interface UserFeedsRequest {
   id: string;

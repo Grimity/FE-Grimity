@@ -1,4 +1,4 @@
-import { CreateFeedRequest } from "@grimity/dto";
+import { CreateFeedRequest } from "@/api/generated/model";
 
 export interface FeedData {
   title: string;
@@ -9,6 +9,8 @@ export interface FeedData {
   thumbnailUrl: string;
   albumId: string | null;
   albumName: string;
+  isPublic: boolean;
+  isAdult: boolean;
 }
 export interface FeedFormProps {
   isEditMode: boolean;

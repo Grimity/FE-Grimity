@@ -55,3 +55,19 @@ export const Rank: Story = {
     onLikeClick: fn(),
   },
 };
+
+export const Restricted: Story = {
+  args: {
+    variant: "mainTitle",
+    isRestricted: true,
+    onLikeClick: fn(),
+  },
+};
+
+export const Private: Story = {
+  args: {
+    variant: "mainTitle",
+    isPrivate: true,
+    onLikeClick: fn(),
+  },
+};

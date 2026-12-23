@@ -59,6 +59,8 @@ export default function EditFeeds({ id }: EditFeedsProps) {
     thumbnailUrl: feedData.thumbnail,
     albumId: feedData.album?.id || null,
     albumName: feedData.album?.name || "",
+    isPublic: feedData.isPublic,
+    isAdult: feedData.isAdult,
   };
 
   const handleSubmit = (data: CreateFeedRequest) => {
@@ -72,6 +74,7 @@ export default function EditFeeds({ id }: EditFeedsProps) {
 
   return (
     <FeedForm
+      key={id}
       isEditMode
       initialValues={initialValues}
       onSubmit={handleSubmit}

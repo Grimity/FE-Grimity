@@ -11,9 +11,12 @@ import { useToast } from "@/hooks/useToast";
 import { useModal } from "@/hooks/useModal";
 import PageLoading from "@/components/common/Loading/PageLoading/PageLoading";
 
-import type { CreateFeedRequest } from "@grimity/dto";
+import { isAdultVerificationRequired } from "@/utils/identityVerification";
+
+import type { CreateFeedRequest } from "@/api/generated/model";
 
 const UPLOAD_LOADING_DELAY = 2000;
+const ADULT_REQUIRED_MESSAGE = "19금 그림은 성인 인증 후 올릴 수 있어요.";
 
 interface SubmitParams {
   isEditMode: boolean;
@@ -94,6 +97,10 @@ export function useFeedSubmit() {
         showToast("잘못된 요청입니다. 입력값을 확인해주세요.", "error");
         return;
       }
+      if (isAdultVerificationRequired(error)) {
+        showToast(ADULT_REQUIRED_MESSAGE, "error");
+        return;
+      }
       showToast("업로드 중 오류가 발생했습니다. 다시 시도해주세요.", "error");
     },
   });
@@ -114,6 +121,10 @@ export function useFeedSubmit() {
     onError: (error: AxiosError) => {
       stopLoading();
       isSubmittingRef.current = false;
+      if (isAdultVerificationRequired(error)) {
+        showToast(ADULT_REQUIRED_MESSAGE, "error");
+        return;
+      }
       showToast("수정 중 오류가 발생했습니다. 다시 시도해주세요.", "error");
       if (error.response?.status === 400) {
         showToast("잘못된 요청입니다. 입력값을 확인해주세요.", "error");

@@ -86,6 +86,10 @@
     }
   }
 
+  .privateTag {
+    align-self: flex-start;
+  }
+
   .content {
     @include typo.body-1-r;
     color: colors.$text-gray-bold;
