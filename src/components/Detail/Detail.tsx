@@ -183,11 +183,14 @@ export default function Detail({ id }: DetailProps) {
     return <Loader />;
   }
 
+  const isUnavailable = error?.message === "DELETED_FEED";
+
   return (
     <DetailLayout>
       <DetailLayout.Content>
-        {error?.message === "DELETED_FEED" && (
+        {isUnavailable && (
           <Empty
+            className={styles.unavailable}
             size="xl"
             mobileSize="md"
             iconName="illust-result-null"
@@ -195,7 +198,7 @@ export default function Detail({ id }: DetailProps) {
             content="비공개로 바뀌었거나 삭제된 그림이에요"
           />
         )}
-        {details && (
+        {details && !isUnavailable && (
           <>
             <div className={styles.header}>
               <div className={styles.headerTrigger}>

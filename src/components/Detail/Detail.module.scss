@@ -4,6 +4,10 @@
 @use "@/styles/tokens/typography" as typo;
 @use "@/styles/breakpoint" as bp;
 
+.unavailable {
+  margin: 0 auto;
+}
+
 .header {
   display: flex;
   align-items: center;
