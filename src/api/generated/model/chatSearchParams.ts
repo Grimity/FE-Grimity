@@ -6,13 +6,9 @@
  */
 
 export type ChatSearchParams = {
-/**
- * 없으면 처음부터
- */
-cursor?: string;
-size?: number;
-/**
- * 검색할 사용자 이름
- */
-keyword?: string;
+  /** 없으면 처음부터 */
+  cursor?: string;
+  size?: number;
+  /** 검색할 사용자 이름 */
+  keyword?: string;
 };

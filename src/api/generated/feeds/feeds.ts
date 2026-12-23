@@ -82,11 +82,13 @@ export const feedCreate = (
 
 
 
-export const getFeedCreateMutationOptions = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof feedCreate>>, TError,{data: CreateFeedRequest}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof feedCreate>>, TError,{data: CreateFeedRequest}, TContext> => {
+export const getFeedCreateMutationKey = () => ['feedCreate'] as const;
 
-const mutationKey = ['feedCreate'];
+export const getFeedCreateMutationOptions = <TError = ErrorResponse,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof feedCreate>>, TError,FeedCreateMutationVariables, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof feedCreate>>, TError,FeedCreateMutationVariables, TContext> => {
+
+const mutationKey = getFeedCreateMutationKey();
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -96,7 +98,7 @@ const {mutation: mutationOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof feedCreate>>, {data: CreateFeedRequest}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof feedCreate>>, FeedCreateMutationVariables> = (props) => {
           const {data} = props ?? {};
 
           return  feedCreate(data,)
@@ -112,16 +114,15 @@ const {mutation: mutationOptions} = options ?
     export type FeedCreateMutationResult = NonNullable<Awaited<ReturnType<typeof feedCreate>>>
     export type FeedCreateMutationBody = CreateFeedRequest
     export type FeedCreateMutationError = ErrorResponse
+    export type FeedCreateMutationVariables = {data: CreateFeedRequest}
 
-    /**
- * @summary 피드 생성
- */
+    /** @summary 피드 생성 */
 export const useFeedCreate = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof feedCreate>>, TError,{data: CreateFeedRequest}, TContext>, }
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof feedCreate>>, TError,FeedCreateMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof feedCreate>>,
         TError,
-        {data: CreateFeedRequest},
+        FeedCreateMutationVariables,
         TContext
       > => {
       return useMutation(getFeedCreateMutationOptions(options), queryClient);
@@ -146,11 +147,13 @@ export const feedDeleteMany = (
 
 
 
-export const getFeedDeleteManyMutationOptions = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof feedDeleteMany>>, TError,{data: DeleteFeedsRequest}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof feedDeleteMany>>, TError,{data: DeleteFeedsRequest}, TContext> => {
+export const getFeedDeleteManyMutationKey = () => ['feedDeleteMany'] as const;
 
-const mutationKey = ['feedDeleteMany'];
+export const getFeedDeleteManyMutationOptions = <TError = ErrorResponse,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof feedDeleteMany>>, TError,FeedDeleteManyMutationVariables, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof feedDeleteMany>>, TError,FeedDeleteManyMutationVariables, TContext> => {
+
+const mutationKey = getFeedDeleteManyMutationKey();
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -160,7 +163,7 @@ const {mutation: mutationOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof feedDeleteMany>>, {data: DeleteFeedsRequest}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof feedDeleteMany>>, FeedDeleteManyMutationVariables> = (props) => {
           const {data} = props ?? {};
 
           return  feedDeleteMany(data,)
@@ -176,16 +179,15 @@ const {mutation: mutationOptions} = options ?
     export type FeedDeleteManyMutationResult = NonNullable<Awaited<ReturnType<typeof feedDeleteMany>>>
     export type FeedDeleteManyMutationBody = DeleteFeedsRequest
     export type FeedDeleteManyMutationError = ErrorResponse
+    export type FeedDeleteManyMutationVariables = {data: DeleteFeedsRequest}
 
-    /**
- * @summary 피드 여러개 삭제
- */
+    /** @summary 피드 여러개 삭제 */
 export const useFeedDeleteMany = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof feedDeleteMany>>, TError,{data: DeleteFeedsRequest}, TContext>, }
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof feedDeleteMany>>, TError,FeedDeleteManyMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof feedDeleteMany>>,
         TError,
-        {data: DeleteFeedsRequest},
+        FeedDeleteManyMutationVariables,
         TContext
       > => {
       return useMutation(getFeedDeleteManyMutationOptions(options), queryClient);
@@ -238,6 +240,7 @@ export type FeedSearchQueryResult = NonNullable<Awaited<ReturnType<typeof feedSe
 export type FeedSearchQueryError = ErrorResponse
 
 
+/** @summary 피드 검색 - Optional Guard */
 export function useFeedSearch<TData = Awaited<ReturnType<typeof feedSearch>>, TError = ErrorResponse>(
  params: FeedSearchParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof feedSearch>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -248,6 +251,7 @@ export function useFeedSearch<TData = Awaited<ReturnType<typeof feedSearch>>, TE
       >, }
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary 피드 검색 - Optional Guard */
 export function useFeedSearch<TData = Awaited<ReturnType<typeof feedSearch>>, TError = ErrorResponse>(
  params: FeedSearchParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof feedSearch>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -258,14 +262,12 @@ export function useFeedSearch<TData = Awaited<ReturnType<typeof feedSearch>>, TE
       >, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary 피드 검색 - Optional Guard */
 export function useFeedSearch<TData = Awaited<ReturnType<typeof feedSearch>>, TError = ErrorResponse>(
  params: FeedSearchParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof feedSearch>>, TError, TData>>, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary 피드 검색 - Optional Guard
- */
-
+/** @summary 피드 검색 - Optional Guard */
 export function useFeedSearch<TData = Awaited<ReturnType<typeof feedSearch>>, TError = ErrorResponse>(
  params: FeedSearchParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof feedSearch>>, TError, TData>>, }
  , queryClient?: QueryClient
@@ -331,6 +333,7 @@ export type FeedGetFeedRanksQueryResult = NonNullable<Awaited<ReturnType<typeof 
 export type FeedGetFeedRanksQueryError = ErrorResponse
 
 
+/** @summary 랭킹 조회 - Optional Guard */
 export function useFeedGetFeedRanks<TData = Awaited<ReturnType<typeof feedGetFeedRanks>>, TError = ErrorResponse>(
  params: undefined |  FeedGetFeedRanksParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof feedGetFeedRanks>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -341,6 +344,7 @@ export function useFeedGetFeedRanks<TData = Awaited<ReturnType<typeof feedGetFee
       >, }
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary 랭킹 조회 - Optional Guard */
 export function useFeedGetFeedRanks<TData = Awaited<ReturnType<typeof feedGetFeedRanks>>, TError = ErrorResponse>(
  params?: FeedGetFeedRanksParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof feedGetFeedRanks>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -351,14 +355,12 @@ export function useFeedGetFeedRanks<TData = Awaited<ReturnType<typeof feedGetFee
       >, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary 랭킹 조회 - Optional Guard */
 export function useFeedGetFeedRanks<TData = Awaited<ReturnType<typeof feedGetFeedRanks>>, TError = ErrorResponse>(
  params?: FeedGetFeedRanksParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof feedGetFeedRanks>>, TError, TData>>, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary 랭킹 조회 - Optional Guard
- */
-
+/** @summary 랭킹 조회 - Optional Guard */
 export function useFeedGetFeedRanks<TData = Awaited<ReturnType<typeof feedGetFeedRanks>>, TError = ErrorResponse>(
  params?: FeedGetFeedRanksParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof feedGetFeedRanks>>, TError, TData>>, }
  , queryClient?: QueryClient
@@ -424,6 +426,7 @@ export type FeedGetFeedsQueryResult = NonNullable<Awaited<ReturnType<typeof feed
 export type FeedGetFeedsQueryError = ErrorResponse
 
 
+/** @summary 최신순 그림 목록 조회, 무한스크롤 - Optional Guard */
 export function useFeedGetFeeds<TData = Awaited<ReturnType<typeof feedGetFeeds>>, TError = ErrorResponse>(
  params: undefined |  FeedGetFeedsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof feedGetFeeds>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -434,6 +437,7 @@ export function useFeedGetFeeds<TData = Awaited<ReturnType<typeof feedGetFeeds>>
       >, }
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary 최신순 그림 목록 조회, 무한스크롤 - Optional Guard */
 export function useFeedGetFeeds<TData = Awaited<ReturnType<typeof feedGetFeeds>>, TError = ErrorResponse>(
  params?: FeedGetFeedsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof feedGetFeeds>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -444,14 +448,12 @@ export function useFeedGetFeeds<TData = Awaited<ReturnType<typeof feedGetFeeds>>
       >, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary 최신순 그림 목록 조회, 무한스크롤 - Optional Guard */
 export function useFeedGetFeeds<TData = Awaited<ReturnType<typeof feedGetFeeds>>, TError = ErrorResponse>(
  params?: FeedGetFeedsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof feedGetFeeds>>, TError, TData>>, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary 최신순 그림 목록 조회, 무한스크롤 - Optional Guard
- */
-
+/** @summary 최신순 그림 목록 조회, 무한스크롤 - Optional Guard */
 export function useFeedGetFeeds<TData = Awaited<ReturnType<typeof feedGetFeeds>>, TError = ErrorResponse>(
  params?: FeedGetFeedsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof feedGetFeeds>>, TError, TData>>, }
  , queryClient?: QueryClient
@@ -517,6 +519,7 @@ export type FeedGetFollowingFeedsQueryResult = NonNullable<Awaited<ReturnType<ty
 export type FeedGetFollowingFeedsQueryError = ErrorResponse
 
 
+/** @summary 팔로잉한 유저들의 피드 목록 조회 */
 export function useFeedGetFollowingFeeds<TData = Awaited<ReturnType<typeof feedGetFollowingFeeds>>, TError = ErrorResponse>(
  params: undefined |  FeedGetFollowingFeedsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof feedGetFollowingFeeds>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -527,6 +530,7 @@ export function useFeedGetFollowingFeeds<TData = Awaited<ReturnType<typeof feedG
       >, }
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary 팔로잉한 유저들의 피드 목록 조회 */
 export function useFeedGetFollowingFeeds<TData = Awaited<ReturnType<typeof feedGetFollowingFeeds>>, TError = ErrorResponse>(
  params?: FeedGetFollowingFeedsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof feedGetFollowingFeeds>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -537,14 +541,12 @@ export function useFeedGetFollowingFeeds<TData = Awaited<ReturnType<typeof feedG
       >, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary 팔로잉한 유저들의 피드 목록 조회 */
 export function useFeedGetFollowingFeeds<TData = Awaited<ReturnType<typeof feedGetFollowingFeeds>>, TError = ErrorResponse>(
  params?: FeedGetFollowingFeedsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof feedGetFollowingFeeds>>, TError, TData>>, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary 팔로잉한 유저들의 피드 목록 조회
- */
-
+/** @summary 팔로잉한 유저들의 피드 목록 조회 */
 export function useFeedGetFollowingFeeds<TData = Awaited<ReturnType<typeof feedGetFollowingFeeds>>, TError = ErrorResponse>(
  params?: FeedGetFollowingFeedsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof feedGetFollowingFeeds>>, TError, TData>>, }
  , queryClient?: QueryClient
@@ -609,6 +611,7 @@ export type FeedGetFeedQueryResult = NonNullable<Awaited<ReturnType<typeof feedG
 export type FeedGetFeedQueryError = ErrorResponse
 
 
+/** @summary 피드 상세 조회 - Optional Guard */
 export function useFeedGetFeed<TData = Awaited<ReturnType<typeof feedGetFeed>>, TError = ErrorResponse>(
  id: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof feedGetFeed>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -619,6 +622,7 @@ export function useFeedGetFeed<TData = Awaited<ReturnType<typeof feedGetFeed>>, 
       >, }
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary 피드 상세 조회 - Optional Guard */
 export function useFeedGetFeed<TData = Awaited<ReturnType<typeof feedGetFeed>>, TError = ErrorResponse>(
  id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof feedGetFeed>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -629,14 +633,12 @@ export function useFeedGetFeed<TData = Awaited<ReturnType<typeof feedGetFeed>>, 
       >, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary 피드 상세 조회 - Optional Guard */
 export function useFeedGetFeed<TData = Awaited<ReturnType<typeof feedGetFeed>>, TError = ErrorResponse>(
  id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof feedGetFeed>>, TError, TData>>, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary 피드 상세 조회 - Optional Guard
- */
-
+/** @summary 피드 상세 조회 - Optional Guard */
 export function useFeedGetFeed<TData = Awaited<ReturnType<typeof feedGetFeed>>, TError = ErrorResponse>(
  id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof feedGetFeed>>, TError, TData>>, }
  , queryClient?: QueryClient
@@ -675,11 +677,13 @@ export const feedUpdate = (
 
 
 
-export const getFeedUpdateMutationOptions = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof feedUpdate>>, TError,{id: string;data: UpdateFeedRequest}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof feedUpdate>>, TError,{id: string;data: UpdateFeedRequest}, TContext> => {
+export const getFeedUpdateMutationKey = () => ['feedUpdate'] as const;
 
-const mutationKey = ['feedUpdate'];
+export const getFeedUpdateMutationOptions = <TError = ErrorResponse,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof feedUpdate>>, TError,FeedUpdateMutationVariables, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof feedUpdate>>, TError,FeedUpdateMutationVariables, TContext> => {
+
+const mutationKey = getFeedUpdateMutationKey();
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -689,7 +693,7 @@ const {mutation: mutationOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof feedUpdate>>, {id: string;data: UpdateFeedRequest}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof feedUpdate>>, FeedUpdateMutationVariables> = (props) => {
           const {id,data} = props ?? {};
 
           return  feedUpdate(id,data,)
@@ -705,16 +709,15 @@ const {mutation: mutationOptions} = options ?
     export type FeedUpdateMutationResult = NonNullable<Awaited<ReturnType<typeof feedUpdate>>>
     export type FeedUpdateMutationBody = UpdateFeedRequest
     export type FeedUpdateMutationError = ErrorResponse
+    export type FeedUpdateMutationVariables = {id: string;data: UpdateFeedRequest}
 
-    /**
- * @summary 피드 수정
- */
+    /** @summary 피드 수정 */
 export const useFeedUpdate = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof feedUpdate>>, TError,{id: string;data: UpdateFeedRequest}, TContext>, }
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof feedUpdate>>, TError,FeedUpdateMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof feedUpdate>>,
         TError,
-        {id: string;data: UpdateFeedRequest},
+        FeedUpdateMutationVariables,
         TContext
       > => {
       return useMutation(getFeedUpdateMutationOptions(options), queryClient);
@@ -737,11 +740,13 @@ export const feedDelete = (
 
 
 
-export const getFeedDeleteMutationOptions = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof feedDelete>>, TError,{id: string}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof feedDelete>>, TError,{id: string}, TContext> => {
+export const getFeedDeleteMutationKey = () => ['feedDelete'] as const;
 
-const mutationKey = ['feedDelete'];
+export const getFeedDeleteMutationOptions = <TError = ErrorResponse,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof feedDelete>>, TError,FeedDeleteMutationVariables, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof feedDelete>>, TError,FeedDeleteMutationVariables, TContext> => {
+
+const mutationKey = getFeedDeleteMutationKey();
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -751,7 +756,7 @@ const {mutation: mutationOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof feedDelete>>, {id: string}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof feedDelete>>, FeedDeleteMutationVariables> = (props) => {
           const {id} = props ?? {};
 
           return  feedDelete(id,)
@@ -767,16 +772,15 @@ const {mutation: mutationOptions} = options ?
     export type FeedDeleteMutationResult = NonNullable<Awaited<ReturnType<typeof feedDelete>>>
 
     export type FeedDeleteMutationError = ErrorResponse
+    export type FeedDeleteMutationVariables = {id: string}
 
-    /**
- * @summary 피드 삭제
- */
+    /** @summary 피드 삭제 */
 export const useFeedDelete = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof feedDelete>>, TError,{id: string}, TContext>, }
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof feedDelete>>, TError,FeedDeleteMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof feedDelete>>,
         TError,
-        {id: string},
+        FeedDeleteMutationVariables,
         TContext
       > => {
       return useMutation(getFeedDeleteMutationOptions(options), queryClient);
@@ -828,6 +832,7 @@ export type FeedGetFeedMetaQueryResult = NonNullable<Awaited<ReturnType<typeof f
 export type FeedGetFeedMetaQueryError = ErrorResponse
 
 
+/** @summary 피드 메타데이터 조회 */
 export function useFeedGetFeedMeta<TData = Awaited<ReturnType<typeof feedGetFeedMeta>>, TError = ErrorResponse>(
  id: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof feedGetFeedMeta>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -838,6 +843,7 @@ export function useFeedGetFeedMeta<TData = Awaited<ReturnType<typeof feedGetFeed
       >, }
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary 피드 메타데이터 조회 */
 export function useFeedGetFeedMeta<TData = Awaited<ReturnType<typeof feedGetFeedMeta>>, TError = ErrorResponse>(
  id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof feedGetFeedMeta>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -848,14 +854,12 @@ export function useFeedGetFeedMeta<TData = Awaited<ReturnType<typeof feedGetFeed
       >, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary 피드 메타데이터 조회 */
 export function useFeedGetFeedMeta<TData = Awaited<ReturnType<typeof feedGetFeedMeta>>, TError = ErrorResponse>(
  id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof feedGetFeedMeta>>, TError, TData>>, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary 피드 메타데이터 조회
- */
-
+/** @summary 피드 메타데이터 조회 */
 export function useFeedGetFeedMeta<TData = Awaited<ReturnType<typeof feedGetFeedMeta>>, TError = ErrorResponse>(
  id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof feedGetFeedMeta>>, TError, TData>>, }
  , queryClient?: QueryClient
@@ -921,6 +925,10 @@ export type FeedGetLikeUsersQueryResult = NonNullable<Awaited<ReturnType<typeof 
 export type FeedGetLikeUsersQueryError = ErrorResponse
 
 
+/**
+ * @deprecated
+ * @summary 좋아요 누른 유저 목록 조회
+ */
 export function useFeedGetLikeUsers<TData = Awaited<ReturnType<typeof feedGetLikeUsers>>, TError = ErrorResponse>(
  id: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof feedGetLikeUsers>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -931,6 +939,10 @@ export function useFeedGetLikeUsers<TData = Awaited<ReturnType<typeof feedGetLik
       >, }
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @deprecated
+ * @summary 좋아요 누른 유저 목록 조회
+ */
 export function useFeedGetLikeUsers<TData = Awaited<ReturnType<typeof feedGetLikeUsers>>, TError = ErrorResponse>(
  id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof feedGetLikeUsers>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -941,6 +953,10 @@ export function useFeedGetLikeUsers<TData = Awaited<ReturnType<typeof feedGetLik
       >, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @deprecated
+ * @summary 좋아요 누른 유저 목록 조회
+ */
 export function useFeedGetLikeUsers<TData = Awaited<ReturnType<typeof feedGetLikeUsers>>, TError = ErrorResponse>(
  id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof feedGetLikeUsers>>, TError, TData>>, }
  , queryClient?: QueryClient
@@ -949,7 +965,6 @@ export function useFeedGetLikeUsers<TData = Awaited<ReturnType<typeof feedGetLik
  * @deprecated
  * @summary 좋아요 누른 유저 목록 조회
  */
-
 export function useFeedGetLikeUsers<TData = Awaited<ReturnType<typeof feedGetLikeUsers>>, TError = ErrorResponse>(
  id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof feedGetLikeUsers>>, TError, TData>>, }
  , queryClient?: QueryClient
@@ -985,11 +1000,13 @@ export const feedLike = (
 
 
 
-export const getFeedLikeMutationOptions = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof feedLike>>, TError,{id: string}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof feedLike>>, TError,{id: string}, TContext> => {
+export const getFeedLikeMutationKey = () => ['feedLike'] as const;
 
-const mutationKey = ['feedLike'];
+export const getFeedLikeMutationOptions = <TError = ErrorResponse,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof feedLike>>, TError,FeedLikeMutationVariables, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof feedLike>>, TError,FeedLikeMutationVariables, TContext> => {
+
+const mutationKey = getFeedLikeMutationKey();
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -999,7 +1016,7 @@ const {mutation: mutationOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof feedLike>>, {id: string}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof feedLike>>, FeedLikeMutationVariables> = (props) => {
           const {id} = props ?? {};
 
           return  feedLike(id,)
@@ -1015,16 +1032,15 @@ const {mutation: mutationOptions} = options ?
     export type FeedLikeMutationResult = NonNullable<Awaited<ReturnType<typeof feedLike>>>
 
     export type FeedLikeMutationError = ErrorResponse
+    export type FeedLikeMutationVariables = {id: string}
 
-    /**
- * @summary like
- */
+    /** @summary like */
 export const useFeedLike = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof feedLike>>, TError,{id: string}, TContext>, }
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof feedLike>>, TError,FeedLikeMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof feedLike>>,
         TError,
-        {id: string},
+        FeedLikeMutationVariables,
         TContext
       > => {
       return useMutation(getFeedLikeMutationOptions(options), queryClient);
@@ -1047,11 +1063,13 @@ export const feedUnlike = (
 
 
 
-export const getFeedUnlikeMutationOptions = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof feedUnlike>>, TError,{id: string}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof feedUnlike>>, TError,{id: string}, TContext> => {
+export const getFeedUnlikeMutationKey = () => ['feedUnlike'] as const;
 
-const mutationKey = ['feedUnlike'];
+export const getFeedUnlikeMutationOptions = <TError = ErrorResponse,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof feedUnlike>>, TError,FeedUnlikeMutationVariables, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof feedUnlike>>, TError,FeedUnlikeMutationVariables, TContext> => {
+
+const mutationKey = getFeedUnlikeMutationKey();
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -1061,7 +1079,7 @@ const {mutation: mutationOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof feedUnlike>>, {id: string}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof feedUnlike>>, FeedUnlikeMutationVariables> = (props) => {
           const {id} = props ?? {};
 
           return  feedUnlike(id,)
@@ -1077,16 +1095,15 @@ const {mutation: mutationOptions} = options ?
     export type FeedUnlikeMutationResult = NonNullable<Awaited<ReturnType<typeof feedUnlike>>>
 
     export type FeedUnlikeMutationError = ErrorResponse
+    export type FeedUnlikeMutationVariables = {id: string}
 
-    /**
- * @summary unlike
- */
+    /** @summary unlike */
 export const useFeedUnlike = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof feedUnlike>>, TError,{id: string}, TContext>, }
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof feedUnlike>>, TError,FeedUnlikeMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof feedUnlike>>,
         TError,
-        {id: string},
+        FeedUnlikeMutationVariables,
         TContext
       > => {
       return useMutation(getFeedUnlikeMutationOptions(options), queryClient);
@@ -1109,11 +1126,13 @@ export const feedSave = (
 
 
 
-export const getFeedSaveMutationOptions = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof feedSave>>, TError,{id: string}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof feedSave>>, TError,{id: string}, TContext> => {
+export const getFeedSaveMutationKey = () => ['feedSave'] as const;
 
-const mutationKey = ['feedSave'];
+export const getFeedSaveMutationOptions = <TError = ErrorResponse,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof feedSave>>, TError,FeedSaveMutationVariables, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof feedSave>>, TError,FeedSaveMutationVariables, TContext> => {
+
+const mutationKey = getFeedSaveMutationKey();
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -1123,7 +1142,7 @@ const {mutation: mutationOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof feedSave>>, {id: string}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof feedSave>>, FeedSaveMutationVariables> = (props) => {
           const {id} = props ?? {};
 
           return  feedSave(id,)
@@ -1139,16 +1158,15 @@ const {mutation: mutationOptions} = options ?
     export type FeedSaveMutationResult = NonNullable<Awaited<ReturnType<typeof feedSave>>>
 
     export type FeedSaveMutationError = ErrorResponse
+    export type FeedSaveMutationVariables = {id: string}
 
-    /**
- * @summary save
- */
+    /** @summary save */
 export const useFeedSave = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof feedSave>>, TError,{id: string}, TContext>, }
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof feedSave>>, TError,FeedSaveMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof feedSave>>,
         TError,
-        {id: string},
+        FeedSaveMutationVariables,
         TContext
       > => {
       return useMutation(getFeedSaveMutationOptions(options), queryClient);
@@ -1171,11 +1189,13 @@ export const feedUnsave = (
 
 
 
-export const getFeedUnsaveMutationOptions = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof feedUnsave>>, TError,{id: string}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof feedUnsave>>, TError,{id: string}, TContext> => {
+export const getFeedUnsaveMutationKey = () => ['feedUnsave'] as const;
 
-const mutationKey = ['feedUnsave'];
+export const getFeedUnsaveMutationOptions = <TError = ErrorResponse,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof feedUnsave>>, TError,FeedUnsaveMutationVariables, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof feedUnsave>>, TError,FeedUnsaveMutationVariables, TContext> => {
+
+const mutationKey = getFeedUnsaveMutationKey();
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -1185,7 +1205,7 @@ const {mutation: mutationOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof feedUnsave>>, {id: string}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof feedUnsave>>, FeedUnsaveMutationVariables> = (props) => {
           const {id} = props ?? {};
 
           return  feedUnsave(id,)
@@ -1201,16 +1221,15 @@ const {mutation: mutationOptions} = options ?
     export type FeedUnsaveMutationResult = NonNullable<Awaited<ReturnType<typeof feedUnsave>>>
 
     export type FeedUnsaveMutationError = ErrorResponse
+    export type FeedUnsaveMutationVariables = {id: string}
 
-    /**
- * @summary unsave
- */
+    /** @summary unsave */
 export const useFeedUnsave = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof feedUnsave>>, TError,{id: string}, TContext>, }
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof feedUnsave>>, TError,FeedUnsaveMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof feedUnsave>>,
         TError,
-        {id: string},
+        FeedUnsaveMutationVariables,
         TContext
       > => {
       return useMutation(getFeedUnsaveMutationOptions(options), queryClient);
@@ -1233,11 +1252,13 @@ export const feedView = (
 
 
 
-export const getFeedViewMutationOptions = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof feedView>>, TError,{id: string}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof feedView>>, TError,{id: string}, TContext> => {
+export const getFeedViewMutationKey = () => ['feedView'] as const;
 
-const mutationKey = ['feedView'];
+export const getFeedViewMutationOptions = <TError = ErrorResponse,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof feedView>>, TError,FeedViewMutationVariables, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof feedView>>, TError,FeedViewMutationVariables, TContext> => {
+
+const mutationKey = getFeedViewMutationKey();
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -1247,7 +1268,7 @@ const {mutation: mutationOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof feedView>>, {id: string}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof feedView>>, FeedViewMutationVariables> = (props) => {
           const {id} = props ?? {};
 
           return  feedView(id,)
@@ -1263,16 +1284,15 @@ const {mutation: mutationOptions} = options ?
     export type FeedViewMutationResult = NonNullable<Awaited<ReturnType<typeof feedView>>>
 
     export type FeedViewMutationError = ErrorResponse
+    export type FeedViewMutationVariables = {id: string}
 
-    /**
- * @summary 피드 조회수 증가용 api
- */
+    /** @summary 피드 조회수 증가용 api */
 export const useFeedView = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof feedView>>, TError,{id: string}, TContext>, }
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof feedView>>, TError,FeedViewMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof feedView>>,
         TError,
-        {id: string},
+        FeedViewMutationVariables,
         TContext
       > => {
       return useMutation(getFeedViewMutationOptions(options), queryClient);

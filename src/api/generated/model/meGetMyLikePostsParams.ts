@@ -6,6 +6,6 @@
  */
 
 export type MeGetMyLikePostsParams = {
-page?: number;
-size?: number;
+  page?: number;
+  size?: number;
 };

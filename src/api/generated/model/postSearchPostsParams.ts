@@ -8,16 +8,14 @@ import type { PostSearchBy } from './postSearchBy';
 import type { PostTypeFilter } from './postTypeFilter';
 
 export type PostSearchPostsParams = {
-page?: number;
-size?: number;
-/**
- * @minLength 2
- * @maxLength 20
- */
-keyword: string;
-searchBy: PostSearchBy;
-/**
- * 생략 시 ALL
- */
-type?: PostTypeFilter;
+  page?: number;
+  size?: number;
+  /**
+   * @minLength 2
+   * @maxLength 20
+   */
+  keyword: string;
+  searchBy: PostSearchBy;
+  /** 생략 시 ALL */
+  type?: PostTypeFilter;
 };

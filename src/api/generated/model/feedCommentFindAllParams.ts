@@ -6,5 +6,5 @@
  */
 
 export type FeedCommentFindAllParams = {
-feedId: string;
+  feedId: string;
 };

@@ -90,6 +90,7 @@ export type TagFindPopularTagsQueryResult = NonNullable<Awaited<ReturnType<typeo
 export type TagFindPopularTagsQueryError = unknown
 
 
+/** @summary 인기 태그 조회(최대 30개) */
 export function useTagFindPopularTags<TData = Awaited<ReturnType<typeof tagFindPopularTags>>, TError = unknown>(
   options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof tagFindPopularTags>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -100,6 +101,7 @@ export function useTagFindPopularTags<TData = Awaited<ReturnType<typeof tagFindP
       >, }
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary 인기 태그 조회(최대 30개) */
 export function useTagFindPopularTags<TData = Awaited<ReturnType<typeof tagFindPopularTags>>, TError = unknown>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof tagFindPopularTags>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -110,14 +112,12 @@ export function useTagFindPopularTags<TData = Awaited<ReturnType<typeof tagFindP
       >, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary 인기 태그 조회(최대 30개) */
 export function useTagFindPopularTags<TData = Awaited<ReturnType<typeof tagFindPopularTags>>, TError = unknown>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof tagFindPopularTags>>, TError, TData>>, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary 인기 태그 조회(최대 30개)
- */
-
+/** @summary 인기 태그 조회(최대 30개) */
 export function useTagFindPopularTags<TData = Awaited<ReturnType<typeof tagFindPopularTags>>, TError = unknown>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof tagFindPopularTags>>, TError, TData>>, }
  , queryClient?: QueryClient

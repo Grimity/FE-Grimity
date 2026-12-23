@@ -75,11 +75,13 @@ export const chatCreateChat = (
 
 
 
-export const getChatCreateChatMutationOptions = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof chatCreateChat>>, TError,{data: CreateChatRequest}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof chatCreateChat>>, TError,{data: CreateChatRequest}, TContext> => {
+export const getChatCreateChatMutationKey = () => ['chatCreateChat'] as const;
 
-const mutationKey = ['chatCreateChat'];
+export const getChatCreateChatMutationOptions = <TError = ErrorResponse,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof chatCreateChat>>, TError,ChatCreateChatMutationVariables, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof chatCreateChat>>, TError,ChatCreateChatMutationVariables, TContext> => {
+
+const mutationKey = getChatCreateChatMutationKey();
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -89,7 +91,7 @@ const {mutation: mutationOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof chatCreateChat>>, {data: CreateChatRequest}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof chatCreateChat>>, ChatCreateChatMutationVariables> = (props) => {
           const {data} = props ?? {};
 
           return  chatCreateChat(data,)
@@ -105,16 +107,15 @@ const {mutation: mutationOptions} = options ?
     export type ChatCreateChatMutationResult = NonNullable<Awaited<ReturnType<typeof chatCreateChat>>>
     export type ChatCreateChatMutationBody = CreateChatRequest
     export type ChatCreateChatMutationError = ErrorResponse
+    export type ChatCreateChatMutationVariables = {data: CreateChatRequest}
 
-    /**
- * @summary 채팅방 생성
- */
+    /** @summary 채팅방 생성 */
 export const useChatCreateChat = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof chatCreateChat>>, TError,{data: CreateChatRequest}, TContext>, }
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof chatCreateChat>>, TError,ChatCreateChatMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof chatCreateChat>>,
         TError,
-        {data: CreateChatRequest},
+        ChatCreateChatMutationVariables,
         TContext
       > => {
       return useMutation(getChatCreateChatMutationOptions(options), queryClient);
@@ -167,6 +168,7 @@ export type ChatSearchQueryResult = NonNullable<Awaited<ReturnType<typeof chatSe
 export type ChatSearchQueryError = ErrorResponse
 
 
+/** @summary 채팅방 목록 조회 */
 export function useChatSearch<TData = Awaited<ReturnType<typeof chatSearch>>, TError = ErrorResponse>(
  params: undefined |  ChatSearchParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof chatSearch>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -177,6 +179,7 @@ export function useChatSearch<TData = Awaited<ReturnType<typeof chatSearch>>, TE
       >, }
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary 채팅방 목록 조회 */
 export function useChatSearch<TData = Awaited<ReturnType<typeof chatSearch>>, TError = ErrorResponse>(
  params?: ChatSearchParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof chatSearch>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -187,14 +190,12 @@ export function useChatSearch<TData = Awaited<ReturnType<typeof chatSearch>>, TE
       >, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary 채팅방 목록 조회 */
 export function useChatSearch<TData = Awaited<ReturnType<typeof chatSearch>>, TError = ErrorResponse>(
  params?: ChatSearchParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof chatSearch>>, TError, TData>>, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary 채팅방 목록 조회
- */
-
+/** @summary 채팅방 목록 조회 */
 export function useChatSearch<TData = Awaited<ReturnType<typeof chatSearch>>, TError = ErrorResponse>(
  params?: ChatSearchParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof chatSearch>>, TError, TData>>, }
  , queryClient?: QueryClient
@@ -232,11 +233,13 @@ export const chatDeleteManyChat = (
 
 
 
-export const getChatDeleteManyChatMutationOptions = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof chatDeleteManyChat>>, TError,{data: BatchDeleteChatsRequest}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof chatDeleteManyChat>>, TError,{data: BatchDeleteChatsRequest}, TContext> => {
+export const getChatDeleteManyChatMutationKey = () => ['chatDeleteManyChat'] as const;
 
-const mutationKey = ['chatDeleteManyChat'];
+export const getChatDeleteManyChatMutationOptions = <TError = ErrorResponse,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof chatDeleteManyChat>>, TError,ChatDeleteManyChatMutationVariables, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof chatDeleteManyChat>>, TError,ChatDeleteManyChatMutationVariables, TContext> => {
+
+const mutationKey = getChatDeleteManyChatMutationKey();
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -246,7 +249,7 @@ const {mutation: mutationOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof chatDeleteManyChat>>, {data: BatchDeleteChatsRequest}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof chatDeleteManyChat>>, ChatDeleteManyChatMutationVariables> = (props) => {
           const {data} = props ?? {};
 
           return  chatDeleteManyChat(data,)
@@ -262,16 +265,15 @@ const {mutation: mutationOptions} = options ?
     export type ChatDeleteManyChatMutationResult = NonNullable<Awaited<ReturnType<typeof chatDeleteManyChat>>>
     export type ChatDeleteManyChatMutationBody = BatchDeleteChatsRequest
     export type ChatDeleteManyChatMutationError = ErrorResponse
+    export type ChatDeleteManyChatMutationVariables = {data: BatchDeleteChatsRequest}
 
-    /**
- * @summary 채팅방 여러개 삭제
- */
+    /** @summary 채팅방 여러개 삭제 */
 export const useChatDeleteManyChat = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof chatDeleteManyChat>>, TError,{data: BatchDeleteChatsRequest}, TContext>, }
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof chatDeleteManyChat>>, TError,ChatDeleteManyChatMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof chatDeleteManyChat>>,
         TError,
-        {data: BatchDeleteChatsRequest},
+        ChatDeleteManyChatMutationVariables,
         TContext
       > => {
       return useMutation(getChatDeleteManyChatMutationOptions(options), queryClient);
@@ -294,11 +296,13 @@ export const chatDeleteChat = (
 
 
 
-export const getChatDeleteChatMutationOptions = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof chatDeleteChat>>, TError,{id: string}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof chatDeleteChat>>, TError,{id: string}, TContext> => {
+export const getChatDeleteChatMutationKey = () => ['chatDeleteChat'] as const;
 
-const mutationKey = ['chatDeleteChat'];
+export const getChatDeleteChatMutationOptions = <TError = ErrorResponse,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof chatDeleteChat>>, TError,ChatDeleteChatMutationVariables, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof chatDeleteChat>>, TError,ChatDeleteChatMutationVariables, TContext> => {
+
+const mutationKey = getChatDeleteChatMutationKey();
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -308,7 +312,7 @@ const {mutation: mutationOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof chatDeleteChat>>, {id: string}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof chatDeleteChat>>, ChatDeleteChatMutationVariables> = (props) => {
           const {id} = props ?? {};
 
           return  chatDeleteChat(id,)
@@ -324,16 +328,15 @@ const {mutation: mutationOptions} = options ?
     export type ChatDeleteChatMutationResult = NonNullable<Awaited<ReturnType<typeof chatDeleteChat>>>
 
     export type ChatDeleteChatMutationError = ErrorResponse
+    export type ChatDeleteChatMutationVariables = {id: string}
 
-    /**
- * @summary 채팅방 삭제
- */
+    /** @summary 채팅방 삭제 */
 export const useChatDeleteChat = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof chatDeleteChat>>, TError,{id: string}, TContext>, }
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof chatDeleteChat>>, TError,ChatDeleteChatMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof chatDeleteChat>>,
         TError,
-        {id: string},
+        ChatDeleteChatMutationVariables,
         TContext
       > => {
       return useMutation(getChatDeleteChatMutationOptions(options), queryClient);
@@ -385,6 +388,7 @@ export type ChatGetOpponentUserQueryResult = NonNullable<Awaited<ReturnType<type
 export type ChatGetOpponentUserQueryError = ErrorResponse
 
 
+/** @summary 상대 유저 조회 */
 export function useChatGetOpponentUser<TData = Awaited<ReturnType<typeof chatGetOpponentUser>>, TError = ErrorResponse>(
  id: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof chatGetOpponentUser>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -395,6 +399,7 @@ export function useChatGetOpponentUser<TData = Awaited<ReturnType<typeof chatGet
       >, }
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary 상대 유저 조회 */
 export function useChatGetOpponentUser<TData = Awaited<ReturnType<typeof chatGetOpponentUser>>, TError = ErrorResponse>(
  id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof chatGetOpponentUser>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -405,14 +410,12 @@ export function useChatGetOpponentUser<TData = Awaited<ReturnType<typeof chatGet
       >, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary 상대 유저 조회 */
 export function useChatGetOpponentUser<TData = Awaited<ReturnType<typeof chatGetOpponentUser>>, TError = ErrorResponse>(
  id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof chatGetOpponentUser>>, TError, TData>>, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary 상대 유저 조회
- */
-
+/** @summary 상대 유저 조회 */
 export function useChatGetOpponentUser<TData = Awaited<ReturnType<typeof chatGetOpponentUser>>, TError = ErrorResponse>(
  id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof chatGetOpponentUser>>, TError, TData>>, }
  , queryClient?: QueryClient
@@ -451,11 +454,13 @@ export const chatJoinChat = (
 
 
 
-export const getChatJoinChatMutationOptions = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof chatJoinChat>>, TError,{id: string;data: JoinChatRequest}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof chatJoinChat>>, TError,{id: string;data: JoinChatRequest}, TContext> => {
+export const getChatJoinChatMutationKey = () => ['chatJoinChat'] as const;
 
-const mutationKey = ['chatJoinChat'];
+export const getChatJoinChatMutationOptions = <TError = ErrorResponse,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof chatJoinChat>>, TError,ChatJoinChatMutationVariables, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof chatJoinChat>>, TError,ChatJoinChatMutationVariables, TContext> => {
+
+const mutationKey = getChatJoinChatMutationKey();
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -465,7 +470,7 @@ const {mutation: mutationOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof chatJoinChat>>, {id: string;data: JoinChatRequest}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof chatJoinChat>>, ChatJoinChatMutationVariables> = (props) => {
           const {id,data} = props ?? {};
 
           return  chatJoinChat(id,data,)
@@ -481,16 +486,15 @@ const {mutation: mutationOptions} = options ?
     export type ChatJoinChatMutationResult = NonNullable<Awaited<ReturnType<typeof chatJoinChat>>>
     export type ChatJoinChatMutationBody = JoinChatRequest
     export type ChatJoinChatMutationError = ErrorResponse
+    export type ChatJoinChatMutationVariables = {id: string;data: JoinChatRequest}
 
-    /**
- * @summary 채팅방 입장
- */
+    /** @summary 채팅방 입장 */
 export const useChatJoinChat = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof chatJoinChat>>, TError,{id: string;data: JoinChatRequest}, TContext>, }
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof chatJoinChat>>, TError,ChatJoinChatMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof chatJoinChat>>,
         TError,
-        {id: string;data: JoinChatRequest},
+        ChatJoinChatMutationVariables,
         TContext
       > => {
       return useMutation(getChatJoinChatMutationOptions(options), queryClient);
@@ -516,11 +520,13 @@ export const chatLeaveChat = (
 
 
 
-export const getChatLeaveChatMutationOptions = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof chatLeaveChat>>, TError,{id: string;data: LeaveChatRequest}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof chatLeaveChat>>, TError,{id: string;data: LeaveChatRequest}, TContext> => {
+export const getChatLeaveChatMutationKey = () => ['chatLeaveChat'] as const;
 
-const mutationKey = ['chatLeaveChat'];
+export const getChatLeaveChatMutationOptions = <TError = ErrorResponse,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof chatLeaveChat>>, TError,ChatLeaveChatMutationVariables, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof chatLeaveChat>>, TError,ChatLeaveChatMutationVariables, TContext> => {
+
+const mutationKey = getChatLeaveChatMutationKey();
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -530,7 +536,7 @@ const {mutation: mutationOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof chatLeaveChat>>, {id: string;data: LeaveChatRequest}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof chatLeaveChat>>, ChatLeaveChatMutationVariables> = (props) => {
           const {id,data} = props ?? {};
 
           return  chatLeaveChat(id,data,)
@@ -546,16 +552,15 @@ const {mutation: mutationOptions} = options ?
     export type ChatLeaveChatMutationResult = NonNullable<Awaited<ReturnType<typeof chatLeaveChat>>>
     export type ChatLeaveChatMutationBody = LeaveChatRequest
     export type ChatLeaveChatMutationError = ErrorResponse
+    export type ChatLeaveChatMutationVariables = {id: string;data: LeaveChatRequest}
 
-    /**
- * @summary 채팅방 나가기
- */
+    /** @summary 채팅방 나가기 */
 export const useChatLeaveChat = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof chatLeaveChat>>, TError,{id: string;data: LeaveChatRequest}, TContext>, }
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof chatLeaveChat>>, TError,ChatLeaveChatMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof chatLeaveChat>>,
         TError,
-        {id: string;data: LeaveChatRequest},
+        ChatLeaveChatMutationVariables,
         TContext
       > => {
       return useMutation(getChatLeaveChatMutationOptions(options), queryClient);

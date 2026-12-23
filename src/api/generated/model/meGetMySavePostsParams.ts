@@ -6,6 +6,6 @@
  */
 
 export type MeGetMySavePostsParams = {
-page?: number;
-size?: number;
+  page?: number;
+  size?: number;
 };

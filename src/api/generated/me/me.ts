@@ -126,6 +126,7 @@ export type MeGetMeQueryResult = NonNullable<Awaited<ReturnType<typeof meGetMe>>
 export type MeGetMeQueryError = ErrorResponse
 
 
+/** @summary 내 정보 조회 */
 export function useMeGetMe<TData = Awaited<ReturnType<typeof meGetMe>>, TError = ErrorResponse>(
   options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof meGetMe>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -136,6 +137,7 @@ export function useMeGetMe<TData = Awaited<ReturnType<typeof meGetMe>>, TError =
       >, }
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary 내 정보 조회 */
 export function useMeGetMe<TData = Awaited<ReturnType<typeof meGetMe>>, TError = ErrorResponse>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof meGetMe>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -146,14 +148,12 @@ export function useMeGetMe<TData = Awaited<ReturnType<typeof meGetMe>>, TError =
       >, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary 내 정보 조회 */
 export function useMeGetMe<TData = Awaited<ReturnType<typeof meGetMe>>, TError = ErrorResponse>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof meGetMe>>, TError, TData>>, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary 내 정보 조회
- */
-
+/** @summary 내 정보 조회 */
 export function useMeGetMe<TData = Awaited<ReturnType<typeof meGetMe>>, TError = ErrorResponse>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof meGetMe>>, TError, TData>>, }
  , queryClient?: QueryClient
@@ -191,11 +191,13 @@ export const meUpdateProfile = (
 
 
 
-export const getMeUpdateProfileMutationOptions = <TError = ErrorResponse | UpdateProfileConflictResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof meUpdateProfile>>, TError,{data: UpdateUserRequest}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof meUpdateProfile>>, TError,{data: UpdateUserRequest}, TContext> => {
+export const getMeUpdateProfileMutationKey = () => ['meUpdateProfile'] as const;
 
-const mutationKey = ['meUpdateProfile'];
+export const getMeUpdateProfileMutationOptions = <TError = ErrorResponse | UpdateProfileConflictResponse,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof meUpdateProfile>>, TError,MeUpdateProfileMutationVariables, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof meUpdateProfile>>, TError,MeUpdateProfileMutationVariables, TContext> => {
+
+const mutationKey = getMeUpdateProfileMutationKey();
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -205,7 +207,7 @@ const {mutation: mutationOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof meUpdateProfile>>, {data: UpdateUserRequest}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof meUpdateProfile>>, MeUpdateProfileMutationVariables> = (props) => {
           const {data} = props ?? {};
 
           return  meUpdateProfile(data,)
@@ -221,16 +223,15 @@ const {mutation: mutationOptions} = options ?
     export type MeUpdateProfileMutationResult = NonNullable<Awaited<ReturnType<typeof meUpdateProfile>>>
     export type MeUpdateProfileMutationBody = UpdateUserRequest
     export type MeUpdateProfileMutationError = ErrorResponse | UpdateProfileConflictResponse
+    export type MeUpdateProfileMutationVariables = {data: UpdateUserRequest}
 
-    /**
- * @summary 내 정보 변경
- */
+    /** @summary 내 정보 변경 */
 export const useMeUpdateProfile = <TError = ErrorResponse | UpdateProfileConflictResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof meUpdateProfile>>, TError,{data: UpdateUserRequest}, TContext>, }
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof meUpdateProfile>>, TError,MeUpdateProfileMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof meUpdateProfile>>,
         TError,
-        {data: UpdateUserRequest},
+        MeUpdateProfileMutationVariables,
         TContext
       > => {
       return useMutation(getMeUpdateProfileMutationOptions(options), queryClient);
@@ -253,11 +254,13 @@ export const meDeleteUser = (
 
 
 
+export const getMeDeleteUserMutationKey = () => ['meDeleteUser'] as const;
+
 export const getMeDeleteUserMutationOptions = <TError = ErrorResponse,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof meDeleteUser>>, TError,void, TContext>, }
 ): UseMutationOptions<Awaited<ReturnType<typeof meDeleteUser>>, TError,void, TContext> => {
 
-const mutationKey = ['meDeleteUser'];
+const mutationKey = getMeDeleteUserMutationKey();
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -284,9 +287,8 @@ const {mutation: mutationOptions} = options ?
 
     export type MeDeleteUserMutationError = ErrorResponse
 
-    /**
- * @summary 회원 탈퇴
- */
+
+    /** @summary 회원 탈퇴 */
 export const useMeDeleteUser = <TError = ErrorResponse,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof meDeleteUser>>, TError,void, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
@@ -317,11 +319,13 @@ export const meUpdateProfileImage = (
 
 
 
-export const getMeUpdateProfileImageMutationOptions = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof meUpdateProfileImage>>, TError,{data: UpdateProfileImageRequest}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof meUpdateProfileImage>>, TError,{data: UpdateProfileImageRequest}, TContext> => {
+export const getMeUpdateProfileImageMutationKey = () => ['meUpdateProfileImage'] as const;
 
-const mutationKey = ['meUpdateProfileImage'];
+export const getMeUpdateProfileImageMutationOptions = <TError = ErrorResponse,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof meUpdateProfileImage>>, TError,MeUpdateProfileImageMutationVariables, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof meUpdateProfileImage>>, TError,MeUpdateProfileImageMutationVariables, TContext> => {
+
+const mutationKey = getMeUpdateProfileImageMutationKey();
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -331,7 +335,7 @@ const {mutation: mutationOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof meUpdateProfileImage>>, {data: UpdateProfileImageRequest}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof meUpdateProfileImage>>, MeUpdateProfileImageMutationVariables> = (props) => {
           const {data} = props ?? {};
 
           return  meUpdateProfileImage(data,)
@@ -347,16 +351,15 @@ const {mutation: mutationOptions} = options ?
     export type MeUpdateProfileImageMutationResult = NonNullable<Awaited<ReturnType<typeof meUpdateProfileImage>>>
     export type MeUpdateProfileImageMutationBody = UpdateProfileImageRequest
     export type MeUpdateProfileImageMutationError = ErrorResponse
+    export type MeUpdateProfileImageMutationVariables = {data: UpdateProfileImageRequest}
 
-    /**
- * @summary 프로필 이미지 변경
- */
+    /** @summary 프로필 이미지 변경 */
 export const useMeUpdateProfileImage = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof meUpdateProfileImage>>, TError,{data: UpdateProfileImageRequest}, TContext>, }
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof meUpdateProfileImage>>, TError,MeUpdateProfileImageMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof meUpdateProfileImage>>,
         TError,
-        {data: UpdateProfileImageRequest},
+        MeUpdateProfileImageMutationVariables,
         TContext
       > => {
       return useMutation(getMeUpdateProfileImageMutationOptions(options), queryClient);
@@ -379,11 +382,13 @@ export const meDeleteProfileImage = (
 
 
 
+export const getMeDeleteProfileImageMutationKey = () => ['meDeleteProfileImage'] as const;
+
 export const getMeDeleteProfileImageMutationOptions = <TError = ErrorResponse,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof meDeleteProfileImage>>, TError,void, TContext>, }
 ): UseMutationOptions<Awaited<ReturnType<typeof meDeleteProfileImage>>, TError,void, TContext> => {
 
-const mutationKey = ['meDeleteProfileImage'];
+const mutationKey = getMeDeleteProfileImageMutationKey();
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -410,9 +415,8 @@ const {mutation: mutationOptions} = options ?
 
     export type MeDeleteProfileImageMutationError = ErrorResponse
 
-    /**
- * @summary 프로필 이미지 삭제
- */
+
+    /** @summary 프로필 이미지 삭제 */
 export const useMeDeleteProfileImage = <TError = ErrorResponse,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof meDeleteProfileImage>>, TError,void, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
@@ -443,11 +447,13 @@ export const meRegisterPushToken = (
 
 
 
-export const getMeRegisterPushTokenMutationOptions = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof meRegisterPushToken>>, TError,{data: RegisterPushTokenRequest}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof meRegisterPushToken>>, TError,{data: RegisterPushTokenRequest}, TContext> => {
+export const getMeRegisterPushTokenMutationKey = () => ['meRegisterPushToken'] as const;
 
-const mutationKey = ['meRegisterPushToken'];
+export const getMeRegisterPushTokenMutationOptions = <TError = ErrorResponse,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof meRegisterPushToken>>, TError,MeRegisterPushTokenMutationVariables, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof meRegisterPushToken>>, TError,MeRegisterPushTokenMutationVariables, TContext> => {
+
+const mutationKey = getMeRegisterPushTokenMutationKey();
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -457,7 +463,7 @@ const {mutation: mutationOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof meRegisterPushToken>>, {data: RegisterPushTokenRequest}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof meRegisterPushToken>>, MeRegisterPushTokenMutationVariables> = (props) => {
           const {data} = props ?? {};
 
           return  meRegisterPushToken(data,)
@@ -473,16 +479,15 @@ const {mutation: mutationOptions} = options ?
     export type MeRegisterPushTokenMutationResult = NonNullable<Awaited<ReturnType<typeof meRegisterPushToken>>>
     export type MeRegisterPushTokenMutationBody = RegisterPushTokenRequest
     export type MeRegisterPushTokenMutationError = ErrorResponse
+    export type MeRegisterPushTokenMutationVariables = {data: RegisterPushTokenRequest}
 
-    /**
- * @summary 푸시토큰 등록
- */
+    /** @summary 푸시토큰 등록 */
 export const useMeRegisterPushToken = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof meRegisterPushToken>>, TError,{data: RegisterPushTokenRequest}, TContext>, }
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof meRegisterPushToken>>, TError,MeRegisterPushTokenMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof meRegisterPushToken>>,
         TError,
-        {data: RegisterPushTokenRequest},
+        MeRegisterPushTokenMutationVariables,
         TContext
       > => {
       return useMutation(getMeRegisterPushTokenMutationOptions(options), queryClient);
@@ -507,11 +512,13 @@ export const meUpdateBackgroundImage = (
 
 
 
-export const getMeUpdateBackgroundImageMutationOptions = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof meUpdateBackgroundImage>>, TError,{data: UpdateBackgroundImageRequest}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof meUpdateBackgroundImage>>, TError,{data: UpdateBackgroundImageRequest}, TContext> => {
+export const getMeUpdateBackgroundImageMutationKey = () => ['meUpdateBackgroundImage'] as const;
 
-const mutationKey = ['meUpdateBackgroundImage'];
+export const getMeUpdateBackgroundImageMutationOptions = <TError = ErrorResponse,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof meUpdateBackgroundImage>>, TError,MeUpdateBackgroundImageMutationVariables, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof meUpdateBackgroundImage>>, TError,MeUpdateBackgroundImageMutationVariables, TContext> => {
+
+const mutationKey = getMeUpdateBackgroundImageMutationKey();
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -521,7 +528,7 @@ const {mutation: mutationOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof meUpdateBackgroundImage>>, {data: UpdateBackgroundImageRequest}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof meUpdateBackgroundImage>>, MeUpdateBackgroundImageMutationVariables> = (props) => {
           const {data} = props ?? {};
 
           return  meUpdateBackgroundImage(data,)
@@ -537,16 +544,15 @@ const {mutation: mutationOptions} = options ?
     export type MeUpdateBackgroundImageMutationResult = NonNullable<Awaited<ReturnType<typeof meUpdateBackgroundImage>>>
     export type MeUpdateBackgroundImageMutationBody = UpdateBackgroundImageRequest
     export type MeUpdateBackgroundImageMutationError = ErrorResponse
+    export type MeUpdateBackgroundImageMutationVariables = {data: UpdateBackgroundImageRequest}
 
-    /**
- * @summary 배경사진 변경
- */
+    /** @summary 배경사진 변경 */
 export const useMeUpdateBackgroundImage = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof meUpdateBackgroundImage>>, TError,{data: UpdateBackgroundImageRequest}, TContext>, }
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof meUpdateBackgroundImage>>, TError,MeUpdateBackgroundImageMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof meUpdateBackgroundImage>>,
         TError,
-        {data: UpdateBackgroundImageRequest},
+        MeUpdateBackgroundImageMutationVariables,
         TContext
       > => {
       return useMutation(getMeUpdateBackgroundImageMutationOptions(options), queryClient);
@@ -569,11 +575,13 @@ export const meDeleteBackgroundImage = (
 
 
 
+export const getMeDeleteBackgroundImageMutationKey = () => ['meDeleteBackgroundImage'] as const;
+
 export const getMeDeleteBackgroundImageMutationOptions = <TError = ErrorResponse,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof meDeleteBackgroundImage>>, TError,void, TContext>, }
 ): UseMutationOptions<Awaited<ReturnType<typeof meDeleteBackgroundImage>>, TError,void, TContext> => {
 
-const mutationKey = ['meDeleteBackgroundImage'];
+const mutationKey = getMeDeleteBackgroundImageMutationKey();
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -600,9 +608,8 @@ const {mutation: mutationOptions} = options ?
 
     export type MeDeleteBackgroundImageMutationError = ErrorResponse
 
-    /**
- * @summary 배경사진 삭제
- */
+
+    /** @summary 배경사진 삭제 */
 export const useMeDeleteBackgroundImage = <TError = ErrorResponse,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof meDeleteBackgroundImage>>, TError,void, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
@@ -660,6 +667,7 @@ export type MeGetSubscriptionsQueryResult = NonNullable<Awaited<ReturnType<typeo
 export type MeGetSubscriptionsQueryError = ErrorResponse
 
 
+/** @summary 알림 구독 여부 조회 */
 export function useMeGetSubscriptions<TData = Awaited<ReturnType<typeof meGetSubscriptions>>, TError = ErrorResponse>(
   options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof meGetSubscriptions>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -670,6 +678,7 @@ export function useMeGetSubscriptions<TData = Awaited<ReturnType<typeof meGetSub
       >, }
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary 알림 구독 여부 조회 */
 export function useMeGetSubscriptions<TData = Awaited<ReturnType<typeof meGetSubscriptions>>, TError = ErrorResponse>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof meGetSubscriptions>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -680,14 +689,12 @@ export function useMeGetSubscriptions<TData = Awaited<ReturnType<typeof meGetSub
       >, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary 알림 구독 여부 조회 */
 export function useMeGetSubscriptions<TData = Awaited<ReturnType<typeof meGetSubscriptions>>, TError = ErrorResponse>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof meGetSubscriptions>>, TError, TData>>, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary 알림 구독 여부 조회
- */
-
+/** @summary 알림 구독 여부 조회 */
 export function useMeGetSubscriptions<TData = Awaited<ReturnType<typeof meGetSubscriptions>>, TError = ErrorResponse>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof meGetSubscriptions>>, TError, TData>>, }
  , queryClient?: QueryClient
@@ -725,11 +732,13 @@ export const meUpdateSubscriptions = (
 
 
 
-export const getMeUpdateSubscriptionsMutationOptions = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof meUpdateSubscriptions>>, TError,{data: UpdateSubscriptionRequest}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof meUpdateSubscriptions>>, TError,{data: UpdateSubscriptionRequest}, TContext> => {
+export const getMeUpdateSubscriptionsMutationKey = () => ['meUpdateSubscriptions'] as const;
 
-const mutationKey = ['meUpdateSubscriptions'];
+export const getMeUpdateSubscriptionsMutationOptions = <TError = ErrorResponse,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof meUpdateSubscriptions>>, TError,MeUpdateSubscriptionsMutationVariables, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof meUpdateSubscriptions>>, TError,MeUpdateSubscriptionsMutationVariables, TContext> => {
+
+const mutationKey = getMeUpdateSubscriptionsMutationKey();
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -739,7 +748,7 @@ const {mutation: mutationOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof meUpdateSubscriptions>>, {data: UpdateSubscriptionRequest}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof meUpdateSubscriptions>>, MeUpdateSubscriptionsMutationVariables> = (props) => {
           const {data} = props ?? {};
 
           return  meUpdateSubscriptions(data,)
@@ -755,16 +764,15 @@ const {mutation: mutationOptions} = options ?
     export type MeUpdateSubscriptionsMutationResult = NonNullable<Awaited<ReturnType<typeof meUpdateSubscriptions>>>
     export type MeUpdateSubscriptionsMutationBody = UpdateSubscriptionRequest
     export type MeUpdateSubscriptionsMutationError = ErrorResponse
+    export type MeUpdateSubscriptionsMutationVariables = {data: UpdateSubscriptionRequest}
 
-    /**
- * @summary 알림 구독 여부 수정
- */
+    /** @summary 알림 구독 여부 수정 */
 export const useMeUpdateSubscriptions = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof meUpdateSubscriptions>>, TError,{data: UpdateSubscriptionRequest}, TContext>, }
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof meUpdateSubscriptions>>, TError,MeUpdateSubscriptionsMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof meUpdateSubscriptions>>,
         TError,
-        {data: UpdateSubscriptionRequest},
+        MeUpdateSubscriptionsMutationVariables,
         TContext
       > => {
       return useMutation(getMeUpdateSubscriptionsMutationOptions(options), queryClient);
@@ -823,6 +831,7 @@ export type MeGetMyFollowersInfiniteQueryResult = NonNullable<Awaited<ReturnType
 export type MeGetMyFollowersInfiniteQueryError = ErrorResponse
 
 
+/** @summary 내 팔로워 조회 */
 export function useMeGetMyFollowersInfinite<TData = InfiniteData<Awaited<ReturnType<typeof meGetMyFollowers>>, MeGetMyFollowersParams['cursor']>, TError = ErrorResponse>(
  params: undefined |  MeGetMyFollowersParams, options: { query:Partial<UseInfiniteQueryOptions<Awaited<ReturnType<typeof meGetMyFollowers>>, TError, TData, QueryKey, MeGetMyFollowersParams['cursor']>> & Pick<
         DefinedInitialDataOptions<
@@ -833,6 +842,7 @@ export function useMeGetMyFollowersInfinite<TData = InfiniteData<Awaited<ReturnT
       >, }
  , queryClient?: QueryClient
   ):  DefinedUseInfiniteQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary 내 팔로워 조회 */
 export function useMeGetMyFollowersInfinite<TData = InfiniteData<Awaited<ReturnType<typeof meGetMyFollowers>>, MeGetMyFollowersParams['cursor']>, TError = ErrorResponse>(
  params?: MeGetMyFollowersParams, options?: { query?:Partial<UseInfiniteQueryOptions<Awaited<ReturnType<typeof meGetMyFollowers>>, TError, TData, QueryKey, MeGetMyFollowersParams['cursor']>> & Pick<
         UndefinedInitialDataOptions<
@@ -843,14 +853,12 @@ export function useMeGetMyFollowersInfinite<TData = InfiniteData<Awaited<ReturnT
       >, }
  , queryClient?: QueryClient
   ):  UseInfiniteQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary 내 팔로워 조회 */
 export function useMeGetMyFollowersInfinite<TData = InfiniteData<Awaited<ReturnType<typeof meGetMyFollowers>>, MeGetMyFollowersParams['cursor']>, TError = ErrorResponse>(
  params?: MeGetMyFollowersParams, options?: { query?:Partial<UseInfiniteQueryOptions<Awaited<ReturnType<typeof meGetMyFollowers>>, TError, TData, QueryKey, MeGetMyFollowersParams['cursor']>>, }
  , queryClient?: QueryClient
   ):  UseInfiniteQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary 내 팔로워 조회
- */
-
+/** @summary 내 팔로워 조회 */
 export function useMeGetMyFollowersInfinite<TData = InfiniteData<Awaited<ReturnType<typeof meGetMyFollowers>>, MeGetMyFollowersParams['cursor']>, TError = ErrorResponse>(
  params?: MeGetMyFollowersParams, options?: { query?:Partial<UseInfiniteQueryOptions<Awaited<ReturnType<typeof meGetMyFollowers>>, TError, TData, QueryKey, MeGetMyFollowersParams['cursor']>>, }
  , queryClient?: QueryClient
@@ -890,6 +898,7 @@ export type MeGetMyFollowersQueryResult = NonNullable<Awaited<ReturnType<typeof 
 export type MeGetMyFollowersQueryError = ErrorResponse
 
 
+/** @summary 내 팔로워 조회 */
 export function useMeGetMyFollowers<TData = Awaited<ReturnType<typeof meGetMyFollowers>>, TError = ErrorResponse>(
  params: undefined |  MeGetMyFollowersParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof meGetMyFollowers>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -900,6 +909,7 @@ export function useMeGetMyFollowers<TData = Awaited<ReturnType<typeof meGetMyFol
       >, }
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary 내 팔로워 조회 */
 export function useMeGetMyFollowers<TData = Awaited<ReturnType<typeof meGetMyFollowers>>, TError = ErrorResponse>(
  params?: MeGetMyFollowersParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof meGetMyFollowers>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -910,14 +920,12 @@ export function useMeGetMyFollowers<TData = Awaited<ReturnType<typeof meGetMyFol
       >, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary 내 팔로워 조회 */
 export function useMeGetMyFollowers<TData = Awaited<ReturnType<typeof meGetMyFollowers>>, TError = ErrorResponse>(
  params?: MeGetMyFollowersParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof meGetMyFollowers>>, TError, TData>>, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary 내 팔로워 조회
- */
-
+/** @summary 내 팔로워 조회 */
 export function useMeGetMyFollowers<TData = Awaited<ReturnType<typeof meGetMyFollowers>>, TError = ErrorResponse>(
  params?: MeGetMyFollowersParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof meGetMyFollowers>>, TError, TData>>, }
  , queryClient?: QueryClient
@@ -989,6 +997,7 @@ export type MeGetMyFollowingsInfiniteQueryResult = NonNullable<Awaited<ReturnTyp
 export type MeGetMyFollowingsInfiniteQueryError = ErrorResponse
 
 
+/** @summary 내 팔로잉 조회 */
 export function useMeGetMyFollowingsInfinite<TData = InfiniteData<Awaited<ReturnType<typeof meGetMyFollowings>>, MeGetMyFollowingsParams['cursor']>, TError = ErrorResponse>(
  params: undefined |  MeGetMyFollowingsParams, options: { query:Partial<UseInfiniteQueryOptions<Awaited<ReturnType<typeof meGetMyFollowings>>, TError, TData, QueryKey, MeGetMyFollowingsParams['cursor']>> & Pick<
         DefinedInitialDataOptions<
@@ -999,6 +1008,7 @@ export function useMeGetMyFollowingsInfinite<TData = InfiniteData<Awaited<Return
       >, }
  , queryClient?: QueryClient
   ):  DefinedUseInfiniteQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary 내 팔로잉 조회 */
 export function useMeGetMyFollowingsInfinite<TData = InfiniteData<Awaited<ReturnType<typeof meGetMyFollowings>>, MeGetMyFollowingsParams['cursor']>, TError = ErrorResponse>(
  params?: MeGetMyFollowingsParams, options?: { query?:Partial<UseInfiniteQueryOptions<Awaited<ReturnType<typeof meGetMyFollowings>>, TError, TData, QueryKey, MeGetMyFollowingsParams['cursor']>> & Pick<
         UndefinedInitialDataOptions<
@@ -1009,14 +1019,12 @@ export function useMeGetMyFollowingsInfinite<TData = InfiniteData<Awaited<Return
       >, }
  , queryClient?: QueryClient
   ):  UseInfiniteQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary 내 팔로잉 조회 */
 export function useMeGetMyFollowingsInfinite<TData = InfiniteData<Awaited<ReturnType<typeof meGetMyFollowings>>, MeGetMyFollowingsParams['cursor']>, TError = ErrorResponse>(
  params?: MeGetMyFollowingsParams, options?: { query?:Partial<UseInfiniteQueryOptions<Awaited<ReturnType<typeof meGetMyFollowings>>, TError, TData, QueryKey, MeGetMyFollowingsParams['cursor']>>, }
  , queryClient?: QueryClient
   ):  UseInfiniteQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary 내 팔로잉 조회
- */
-
+/** @summary 내 팔로잉 조회 */
 export function useMeGetMyFollowingsInfinite<TData = InfiniteData<Awaited<ReturnType<typeof meGetMyFollowings>>, MeGetMyFollowingsParams['cursor']>, TError = ErrorResponse>(
  params?: MeGetMyFollowingsParams, options?: { query?:Partial<UseInfiniteQueryOptions<Awaited<ReturnType<typeof meGetMyFollowings>>, TError, TData, QueryKey, MeGetMyFollowingsParams['cursor']>>, }
  , queryClient?: QueryClient
@@ -1056,6 +1064,7 @@ export type MeGetMyFollowingsQueryResult = NonNullable<Awaited<ReturnType<typeof
 export type MeGetMyFollowingsQueryError = ErrorResponse
 
 
+/** @summary 내 팔로잉 조회 */
 export function useMeGetMyFollowings<TData = Awaited<ReturnType<typeof meGetMyFollowings>>, TError = ErrorResponse>(
  params: undefined |  MeGetMyFollowingsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof meGetMyFollowings>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -1066,6 +1075,7 @@ export function useMeGetMyFollowings<TData = Awaited<ReturnType<typeof meGetMyFo
       >, }
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary 내 팔로잉 조회 */
 export function useMeGetMyFollowings<TData = Awaited<ReturnType<typeof meGetMyFollowings>>, TError = ErrorResponse>(
  params?: MeGetMyFollowingsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof meGetMyFollowings>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -1076,14 +1086,12 @@ export function useMeGetMyFollowings<TData = Awaited<ReturnType<typeof meGetMyFo
       >, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary 내 팔로잉 조회 */
 export function useMeGetMyFollowings<TData = Awaited<ReturnType<typeof meGetMyFollowings>>, TError = ErrorResponse>(
  params?: MeGetMyFollowingsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof meGetMyFollowings>>, TError, TData>>, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary 내 팔로잉 조회
- */
-
+/** @summary 내 팔로잉 조회 */
 export function useMeGetMyFollowings<TData = Awaited<ReturnType<typeof meGetMyFollowings>>, TError = ErrorResponse>(
  params?: MeGetMyFollowingsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof meGetMyFollowings>>, TError, TData>>, }
  , queryClient?: QueryClient
@@ -1148,6 +1156,7 @@ export type MeGetMyBlockingsQueryResult = NonNullable<Awaited<ReturnType<typeof 
 export type MeGetMyBlockingsQueryError = ErrorResponse
 
 
+/** @summary 내가 블락한 유저 조회 */
 export function useMeGetMyBlockings<TData = Awaited<ReturnType<typeof meGetMyBlockings>>, TError = ErrorResponse>(
   options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof meGetMyBlockings>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -1158,6 +1167,7 @@ export function useMeGetMyBlockings<TData = Awaited<ReturnType<typeof meGetMyBlo
       >, }
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary 내가 블락한 유저 조회 */
 export function useMeGetMyBlockings<TData = Awaited<ReturnType<typeof meGetMyBlockings>>, TError = ErrorResponse>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof meGetMyBlockings>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -1168,14 +1178,12 @@ export function useMeGetMyBlockings<TData = Awaited<ReturnType<typeof meGetMyBlo
       >, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary 내가 블락한 유저 조회 */
 export function useMeGetMyBlockings<TData = Awaited<ReturnType<typeof meGetMyBlockings>>, TError = ErrorResponse>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof meGetMyBlockings>>, TError, TData>>, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary 내가 블락한 유저 조회
- */
-
+/** @summary 내가 블락한 유저 조회 */
 export function useMeGetMyBlockings<TData = Awaited<ReturnType<typeof meGetMyBlockings>>, TError = ErrorResponse>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof meGetMyBlockings>>, TError, TData>>, }
  , queryClient?: QueryClient
@@ -1211,11 +1219,13 @@ export const meDeleteMyFollower = (
 
 
 
-export const getMeDeleteMyFollowerMutationOptions = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof meDeleteMyFollower>>, TError,{id: string}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof meDeleteMyFollower>>, TError,{id: string}, TContext> => {
+export const getMeDeleteMyFollowerMutationKey = () => ['meDeleteMyFollower'] as const;
 
-const mutationKey = ['meDeleteMyFollower'];
+export const getMeDeleteMyFollowerMutationOptions = <TError = ErrorResponse,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof meDeleteMyFollower>>, TError,MeDeleteMyFollowerMutationVariables, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof meDeleteMyFollower>>, TError,MeDeleteMyFollowerMutationVariables, TContext> => {
+
+const mutationKey = getMeDeleteMyFollowerMutationKey();
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -1225,7 +1235,7 @@ const {mutation: mutationOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof meDeleteMyFollower>>, {id: string}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof meDeleteMyFollower>>, MeDeleteMyFollowerMutationVariables> = (props) => {
           const {id} = props ?? {};
 
           return  meDeleteMyFollower(id,)
@@ -1241,16 +1251,15 @@ const {mutation: mutationOptions} = options ?
     export type MeDeleteMyFollowerMutationResult = NonNullable<Awaited<ReturnType<typeof meDeleteMyFollower>>>
 
     export type MeDeleteMyFollowerMutationError = ErrorResponse
+    export type MeDeleteMyFollowerMutationVariables = {id: string}
 
-    /**
- * @summary 내 팔로워 삭제
- */
+    /** @summary 내 팔로워 삭제 */
 export const useMeDeleteMyFollower = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof meDeleteMyFollower>>, TError,{id: string}, TContext>, }
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof meDeleteMyFollower>>, TError,MeDeleteMyFollowerMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof meDeleteMyFollower>>,
         TError,
-        {id: string},
+        MeDeleteMyFollowerMutationVariables,
         TContext
       > => {
       return useMutation(getMeDeleteMyFollowerMutationOptions(options), queryClient);
@@ -1303,6 +1312,7 @@ export type MeGetMyLikeFeedsQueryResult = NonNullable<Awaited<ReturnType<typeof 
 export type MeGetMyLikeFeedsQueryError = ErrorResponse
 
 
+/** @summary 내 좋아요한 피드 조회 */
 export function useMeGetMyLikeFeeds<TData = Awaited<ReturnType<typeof meGetMyLikeFeeds>>, TError = ErrorResponse>(
  params: undefined |  MeGetMyLikeFeedsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof meGetMyLikeFeeds>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -1313,6 +1323,7 @@ export function useMeGetMyLikeFeeds<TData = Awaited<ReturnType<typeof meGetMyLik
       >, }
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary 내 좋아요한 피드 조회 */
 export function useMeGetMyLikeFeeds<TData = Awaited<ReturnType<typeof meGetMyLikeFeeds>>, TError = ErrorResponse>(
  params?: MeGetMyLikeFeedsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof meGetMyLikeFeeds>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -1323,14 +1334,12 @@ export function useMeGetMyLikeFeeds<TData = Awaited<ReturnType<typeof meGetMyLik
       >, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary 내 좋아요한 피드 조회 */
 export function useMeGetMyLikeFeeds<TData = Awaited<ReturnType<typeof meGetMyLikeFeeds>>, TError = ErrorResponse>(
  params?: MeGetMyLikeFeedsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof meGetMyLikeFeeds>>, TError, TData>>, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary 내 좋아요한 피드 조회
- */
-
+/** @summary 내 좋아요한 피드 조회 */
 export function useMeGetMyLikeFeeds<TData = Awaited<ReturnType<typeof meGetMyLikeFeeds>>, TError = ErrorResponse>(
  params?: MeGetMyLikeFeedsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof meGetMyLikeFeeds>>, TError, TData>>, }
  , queryClient?: QueryClient
@@ -1396,6 +1405,7 @@ export type MeGetMySaveFeedsQueryResult = NonNullable<Awaited<ReturnType<typeof 
 export type MeGetMySaveFeedsQueryError = ErrorResponse
 
 
+/** @summary 내가 저장한 피드 조회 */
 export function useMeGetMySaveFeeds<TData = Awaited<ReturnType<typeof meGetMySaveFeeds>>, TError = ErrorResponse>(
  params: undefined |  MeGetMySaveFeedsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof meGetMySaveFeeds>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -1406,6 +1416,7 @@ export function useMeGetMySaveFeeds<TData = Awaited<ReturnType<typeof meGetMySav
       >, }
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary 내가 저장한 피드 조회 */
 export function useMeGetMySaveFeeds<TData = Awaited<ReturnType<typeof meGetMySaveFeeds>>, TError = ErrorResponse>(
  params?: MeGetMySaveFeedsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof meGetMySaveFeeds>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -1416,14 +1427,12 @@ export function useMeGetMySaveFeeds<TData = Awaited<ReturnType<typeof meGetMySav
       >, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary 내가 저장한 피드 조회 */
 export function useMeGetMySaveFeeds<TData = Awaited<ReturnType<typeof meGetMySaveFeeds>>, TError = ErrorResponse>(
  params?: MeGetMySaveFeedsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof meGetMySaveFeeds>>, TError, TData>>, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary 내가 저장한 피드 조회
- */
-
+/** @summary 내가 저장한 피드 조회 */
 export function useMeGetMySaveFeeds<TData = Awaited<ReturnType<typeof meGetMySaveFeeds>>, TError = ErrorResponse>(
  params?: MeGetMySaveFeedsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof meGetMySaveFeeds>>, TError, TData>>, }
  , queryClient?: QueryClient
@@ -1489,6 +1498,7 @@ export type MeGetMySavePostsQueryResult = NonNullable<Awaited<ReturnType<typeof 
 export type MeGetMySavePostsQueryError = ErrorResponse
 
 
+/** @summary 내가 저장한 게시글 조회 */
 export function useMeGetMySavePosts<TData = Awaited<ReturnType<typeof meGetMySavePosts>>, TError = ErrorResponse>(
  params: undefined |  MeGetMySavePostsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof meGetMySavePosts>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -1499,6 +1509,7 @@ export function useMeGetMySavePosts<TData = Awaited<ReturnType<typeof meGetMySav
       >, }
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary 내가 저장한 게시글 조회 */
 export function useMeGetMySavePosts<TData = Awaited<ReturnType<typeof meGetMySavePosts>>, TError = ErrorResponse>(
  params?: MeGetMySavePostsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof meGetMySavePosts>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -1509,14 +1520,12 @@ export function useMeGetMySavePosts<TData = Awaited<ReturnType<typeof meGetMySav
       >, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary 내가 저장한 게시글 조회 */
 export function useMeGetMySavePosts<TData = Awaited<ReturnType<typeof meGetMySavePosts>>, TError = ErrorResponse>(
  params?: MeGetMySavePostsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof meGetMySavePosts>>, TError, TData>>, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary 내가 저장한 게시글 조회
- */
-
+/** @summary 내가 저장한 게시글 조회 */
 export function useMeGetMySavePosts<TData = Awaited<ReturnType<typeof meGetMySavePosts>>, TError = ErrorResponse>(
  params?: MeGetMySavePostsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof meGetMySavePosts>>, TError, TData>>, }
  , queryClient?: QueryClient
@@ -1583,6 +1592,10 @@ export type MeGetMyLikePostsQueryResult = NonNullable<Awaited<ReturnType<typeof 
 export type MeGetMyLikePostsQueryError = ErrorResponse
 
 
+/**
+ * 좋아요한 시각 기준 최신순으로 정렬된다.
+ * @summary 내가 좋아요한 게시글 조회
+ */
 export function useMeGetMyLikePosts<TData = Awaited<ReturnType<typeof meGetMyLikePosts>>, TError = ErrorResponse>(
  params: undefined |  MeGetMyLikePostsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof meGetMyLikePosts>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -1593,6 +1606,10 @@ export function useMeGetMyLikePosts<TData = Awaited<ReturnType<typeof meGetMyLik
       >, }
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * 좋아요한 시각 기준 최신순으로 정렬된다.
+ * @summary 내가 좋아요한 게시글 조회
+ */
 export function useMeGetMyLikePosts<TData = Awaited<ReturnType<typeof meGetMyLikePosts>>, TError = ErrorResponse>(
  params?: MeGetMyLikePostsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof meGetMyLikePosts>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -1603,14 +1620,18 @@ export function useMeGetMyLikePosts<TData = Awaited<ReturnType<typeof meGetMyLik
       >, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * 좋아요한 시각 기준 최신순으로 정렬된다.
+ * @summary 내가 좋아요한 게시글 조회
+ */
 export function useMeGetMyLikePosts<TData = Awaited<ReturnType<typeof meGetMyLikePosts>>, TError = ErrorResponse>(
  params?: MeGetMyLikePostsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof meGetMyLikePosts>>, TError, TData>>, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
+ * 좋아요한 시각 기준 최신순으로 정렬된다.
  * @summary 내가 좋아요한 게시글 조회
  */
-
 export function useMeGetMyLikePosts<TData = Awaited<ReturnType<typeof meGetMyLikePosts>>, TError = ErrorResponse>(
  params?: MeGetMyLikePostsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof meGetMyLikePosts>>, TError, TData>>, }
  , queryClient?: QueryClient
@@ -1675,6 +1696,7 @@ export type MeGetMyAlbumsQueryResult = NonNullable<Awaited<ReturnType<typeof meG
 export type MeGetMyAlbumsQueryError = ErrorResponse
 
 
+/** @summary 내 앨범 목록 조회 */
 export function useMeGetMyAlbums<TData = Awaited<ReturnType<typeof meGetMyAlbums>>, TError = ErrorResponse>(
   options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof meGetMyAlbums>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -1685,6 +1707,7 @@ export function useMeGetMyAlbums<TData = Awaited<ReturnType<typeof meGetMyAlbums
       >, }
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary 내 앨범 목록 조회 */
 export function useMeGetMyAlbums<TData = Awaited<ReturnType<typeof meGetMyAlbums>>, TError = ErrorResponse>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof meGetMyAlbums>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -1695,14 +1718,12 @@ export function useMeGetMyAlbums<TData = Awaited<ReturnType<typeof meGetMyAlbums
       >, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary 내 앨범 목록 조회 */
 export function useMeGetMyAlbums<TData = Awaited<ReturnType<typeof meGetMyAlbums>>, TError = ErrorResponse>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof meGetMyAlbums>>, TError, TData>>, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary 내 앨범 목록 조회
- */
-
+/** @summary 내 앨범 목록 조회 */
 export function useMeGetMyAlbums<TData = Awaited<ReturnType<typeof meGetMyAlbums>>, TError = ErrorResponse>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof meGetMyAlbums>>, TError, TData>>, }
  , queryClient?: QueryClient
@@ -1741,11 +1762,13 @@ export const meVerifyIdentity = (
 
 
 
-export const getMeVerifyIdentityMutationOptions = <TError = ErrorResponse | VerifyIdentity409Response | VerifyIdentity422Response,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof meVerifyIdentity>>, TError,{data: VerifyIdentityRequest}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof meVerifyIdentity>>, TError,{data: VerifyIdentityRequest}, TContext> => {
+export const getMeVerifyIdentityMutationKey = () => ['meVerifyIdentity'] as const;
 
-const mutationKey = ['meVerifyIdentity'];
+export const getMeVerifyIdentityMutationOptions = <TError = ErrorResponse | VerifyIdentity409Response | VerifyIdentity422Response,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof meVerifyIdentity>>, TError,MeVerifyIdentityMutationVariables, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof meVerifyIdentity>>, TError,MeVerifyIdentityMutationVariables, TContext> => {
+
+const mutationKey = getMeVerifyIdentityMutationKey();
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -1755,7 +1778,7 @@ const {mutation: mutationOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof meVerifyIdentity>>, {data: VerifyIdentityRequest}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof meVerifyIdentity>>, MeVerifyIdentityMutationVariables> = (props) => {
           const {data} = props ?? {};
 
           return  meVerifyIdentity(data,)
@@ -1771,16 +1794,18 @@ const {mutation: mutationOptions} = options ?
     export type MeVerifyIdentityMutationResult = NonNullable<Awaited<ReturnType<typeof meVerifyIdentity>>>
     export type MeVerifyIdentityMutationBody = VerifyIdentityRequest
     export type MeVerifyIdentityMutationError = ErrorResponse | VerifyIdentity409Response | VerifyIdentity422Response
+    export type MeVerifyIdentityMutationVariables = {data: VerifyIdentityRequest}
 
     /**
+ * 프론트에서 포트원 SDK로 본인인증을 완료한 후 받은 identityVerificationId를 전달하면, 서버가 포트원 API로 검증/저장한다.
  * @summary 본인인증 완료 처리
  */
 export const useMeVerifyIdentity = <TError = ErrorResponse | VerifyIdentity409Response | VerifyIdentity422Response,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof meVerifyIdentity>>, TError,{data: VerifyIdentityRequest}, TContext>, }
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof meVerifyIdentity>>, TError,MeVerifyIdentityMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof meVerifyIdentity>>,
         TError,
-        {data: VerifyIdentityRequest},
+        MeVerifyIdentityMutationVariables,
         TContext
       > => {
       return useMutation(getMeVerifyIdentityMutationOptions(options), queryClient);
@@ -1832,6 +1857,7 @@ export type MeGetMyIdentityVerificationQueryResult = NonNullable<Awaited<ReturnT
 export type MeGetMyIdentityVerificationQueryError = ErrorResponse
 
 
+/** @summary 내 본인인증 상태 조회 */
 export function useMeGetMyIdentityVerification<TData = Awaited<ReturnType<typeof meGetMyIdentityVerification>>, TError = ErrorResponse>(
   options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof meGetMyIdentityVerification>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -1842,6 +1868,7 @@ export function useMeGetMyIdentityVerification<TData = Awaited<ReturnType<typeof
       >, }
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary 내 본인인증 상태 조회 */
 export function useMeGetMyIdentityVerification<TData = Awaited<ReturnType<typeof meGetMyIdentityVerification>>, TError = ErrorResponse>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof meGetMyIdentityVerification>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -1852,14 +1879,12 @@ export function useMeGetMyIdentityVerification<TData = Awaited<ReturnType<typeof
       >, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary 내 본인인증 상태 조회 */
 export function useMeGetMyIdentityVerification<TData = Awaited<ReturnType<typeof meGetMyIdentityVerification>>, TError = ErrorResponse>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof meGetMyIdentityVerification>>, TError, TData>>, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary 내 본인인증 상태 조회
- */
-
+/** @summary 내 본인인증 상태 조회 */
 export function useMeGetMyIdentityVerification<TData = Awaited<ReturnType<typeof meGetMyIdentityVerification>>, TError = ErrorResponse>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof meGetMyIdentityVerification>>, TError, TData>>, }
  , queryClient?: QueryClient
@@ -1924,6 +1949,7 @@ export type MeGetMyCommissionNoticeQueryResult = NonNullable<Awaited<ReturnType<
 export type MeGetMyCommissionNoticeQueryError = ErrorResponse
 
 
+/** @summary 내 커미션 공지 조회 */
 export function useMeGetMyCommissionNotice<TData = Awaited<ReturnType<typeof meGetMyCommissionNotice>>, TError = ErrorResponse>(
   options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof meGetMyCommissionNotice>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -1934,6 +1960,7 @@ export function useMeGetMyCommissionNotice<TData = Awaited<ReturnType<typeof meG
       >, }
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary 내 커미션 공지 조회 */
 export function useMeGetMyCommissionNotice<TData = Awaited<ReturnType<typeof meGetMyCommissionNotice>>, TError = ErrorResponse>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof meGetMyCommissionNotice>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -1944,14 +1971,12 @@ export function useMeGetMyCommissionNotice<TData = Awaited<ReturnType<typeof meG
       >, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary 내 커미션 공지 조회 */
 export function useMeGetMyCommissionNotice<TData = Awaited<ReturnType<typeof meGetMyCommissionNotice>>, TError = ErrorResponse>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof meGetMyCommissionNotice>>, TError, TData>>, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary 내 커미션 공지 조회
- */
-
+/** @summary 내 커미션 공지 조회 */
 export function useMeGetMyCommissionNotice<TData = Awaited<ReturnType<typeof meGetMyCommissionNotice>>, TError = ErrorResponse>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof meGetMyCommissionNotice>>, TError, TData>>, }
  , queryClient?: QueryClient
@@ -1990,11 +2015,13 @@ export const meUpsertMyCommissionNotice = (
 
 
 
-export const getMeUpsertMyCommissionNoticeMutationOptions = <TError = ErrorResponse | VerifyIdentity422Response,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof meUpsertMyCommissionNotice>>, TError,{data: UpsertCommissionNoticeRequest}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof meUpsertMyCommissionNotice>>, TError,{data: UpsertCommissionNoticeRequest}, TContext> => {
+export const getMeUpsertMyCommissionNoticeMutationKey = () => ['meUpsertMyCommissionNotice'] as const;
 
-const mutationKey = ['meUpsertMyCommissionNotice'];
+export const getMeUpsertMyCommissionNoticeMutationOptions = <TError = ErrorResponse | VerifyIdentity422Response,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof meUpsertMyCommissionNotice>>, TError,MeUpsertMyCommissionNoticeMutationVariables, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof meUpsertMyCommissionNotice>>, TError,MeUpsertMyCommissionNoticeMutationVariables, TContext> => {
+
+const mutationKey = getMeUpsertMyCommissionNoticeMutationKey();
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -2004,7 +2031,7 @@ const {mutation: mutationOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof meUpsertMyCommissionNotice>>, {data: UpsertCommissionNoticeRequest}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof meUpsertMyCommissionNotice>>, MeUpsertMyCommissionNoticeMutationVariables> = (props) => {
           const {data} = props ?? {};
 
           return  meUpsertMyCommissionNotice(data,)
@@ -2020,16 +2047,18 @@ const {mutation: mutationOptions} = options ?
     export type MeUpsertMyCommissionNoticeMutationResult = NonNullable<Awaited<ReturnType<typeof meUpsertMyCommissionNotice>>>
     export type MeUpsertMyCommissionNoticeMutationBody = UpsertCommissionNoticeRequest
     export type MeUpsertMyCommissionNoticeMutationError = ErrorResponse | VerifyIdentity422Response
+    export type MeUpsertMyCommissionNoticeMutationVariables = {data: UpsertCommissionNoticeRequest}
 
     /**
+ * 본인인증이 완료된 유저만 가능. 1인 1공지로 동일 유저가 다시 호출하면 덮어쓴다.
  * @summary 내 커미션 공지 등록/수정 (본인인증 필요)
  */
 export const useMeUpsertMyCommissionNotice = <TError = ErrorResponse | VerifyIdentity422Response,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof meUpsertMyCommissionNotice>>, TError,{data: UpsertCommissionNoticeRequest}, TContext>, }
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof meUpsertMyCommissionNotice>>, TError,MeUpsertMyCommissionNoticeMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof meUpsertMyCommissionNotice>>,
         TError,
-        {data: UpsertCommissionNoticeRequest},
+        MeUpsertMyCommissionNoticeMutationVariables,
         TContext
       > => {
       return useMutation(getMeUpsertMyCommissionNoticeMutationOptions(options), queryClient);
@@ -2052,11 +2081,13 @@ export const meDeleteMyCommissionNotice = (
 
 
 
+export const getMeDeleteMyCommissionNoticeMutationKey = () => ['meDeleteMyCommissionNotice'] as const;
+
 export const getMeDeleteMyCommissionNoticeMutationOptions = <TError = ErrorResponse,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof meDeleteMyCommissionNotice>>, TError,void, TContext>, }
 ): UseMutationOptions<Awaited<ReturnType<typeof meDeleteMyCommissionNotice>>, TError,void, TContext> => {
 
-const mutationKey = ['meDeleteMyCommissionNotice'];
+const mutationKey = getMeDeleteMyCommissionNoticeMutationKey();
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -2083,9 +2114,8 @@ const {mutation: mutationOptions} = options ?
 
     export type MeDeleteMyCommissionNoticeMutationError = ErrorResponse
 
-    /**
- * @summary 내 커미션 공지 삭제
- */
+
+    /** @summary 내 커미션 공지 삭제 */
 export const useMeDeleteMyCommissionNotice = <TError = ErrorResponse,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof meDeleteMyCommissionNotice>>, TError,void, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<

@@ -90,6 +90,7 @@ export type AppHealthCheckQueryResult = NonNullable<Awaited<ReturnType<typeof ap
 export type AppHealthCheckQueryError = unknown
 
 
+/** @summary 헬스체크 */
 export function useAppHealthCheck<TData = Awaited<ReturnType<typeof appHealthCheck>>, TError = unknown>(
   options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof appHealthCheck>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -100,6 +101,7 @@ export function useAppHealthCheck<TData = Awaited<ReturnType<typeof appHealthChe
       >, }
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary 헬스체크 */
 export function useAppHealthCheck<TData = Awaited<ReturnType<typeof appHealthCheck>>, TError = unknown>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof appHealthCheck>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -110,14 +112,12 @@ export function useAppHealthCheck<TData = Awaited<ReturnType<typeof appHealthChe
       >, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary 헬스체크 */
 export function useAppHealthCheck<TData = Awaited<ReturnType<typeof appHealthCheck>>, TError = unknown>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof appHealthCheck>>, TError, TData>>, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary 헬스체크
- */
-
+/** @summary 헬스체크 */
 export function useAppHealthCheck<TData = Awaited<ReturnType<typeof appHealthCheck>>, TError = unknown>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof appHealthCheck>>, TError, TData>>, }
  , queryClient?: QueryClient
@@ -182,6 +182,7 @@ export type AppGetAppversionQueryResult = NonNullable<Awaited<ReturnType<typeof 
 export type AppGetAppversionQueryError = unknown
 
 
+/** @summary 앱용 버전 확인 */
 export function useAppGetAppversion<TData = Awaited<ReturnType<typeof appGetAppversion>>, TError = unknown>(
   options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof appGetAppversion>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -192,6 +193,7 @@ export function useAppGetAppversion<TData = Awaited<ReturnType<typeof appGetAppv
       >, }
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary 앱용 버전 확인 */
 export function useAppGetAppversion<TData = Awaited<ReturnType<typeof appGetAppversion>>, TError = unknown>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof appGetAppversion>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -202,14 +204,12 @@ export function useAppGetAppversion<TData = Awaited<ReturnType<typeof appGetAppv
       >, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary 앱용 버전 확인 */
 export function useAppGetAppversion<TData = Awaited<ReturnType<typeof appGetAppversion>>, TError = unknown>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof appGetAppversion>>, TError, TData>>, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary 앱용 버전 확인
- */
-
+/** @summary 앱용 버전 확인 */
 export function useAppGetAppversion<TData = Awaited<ReturnType<typeof appGetAppversion>>, TError = unknown>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof appGetAppversion>>, TError, TData>>, }
  , queryClient?: QueryClient
