@@ -26,6 +26,7 @@ import type {
 import type {
   CreateFeedCommentRequest,
   ErrorResponse,
+  FeedAdultOnly403Response,
   FeedCommentFindAllParams,
   ParentFeedCommentResponse
 } from '../model';
@@ -72,7 +73,7 @@ export const feedCommentCreate = (
 
 export const getFeedCommentCreateMutationKey = () => ['feedCommentCreate'] as const;
 
-export const getFeedCommentCreateMutationOptions = <TError = ErrorResponse,
+export const getFeedCommentCreateMutationOptions = <TError = ErrorResponse | FeedAdultOnly403Response,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof feedCommentCreate>>, TError,FeedCommentCreateMutationVariables, TContext>, }
 ): UseMutationOptions<Awaited<ReturnType<typeof feedCommentCreate>>, TError,FeedCommentCreateMutationVariables, TContext> => {
 
@@ -101,11 +102,11 @@ const {mutation: mutationOptions} = options ?
 
     export type FeedCommentCreateMutationResult = NonNullable<Awaited<ReturnType<typeof feedCommentCreate>>>
     export type FeedCommentCreateMutationBody = CreateFeedCommentRequest
-    export type FeedCommentCreateMutationError = ErrorResponse
+    export type FeedCommentCreateMutationError = ErrorResponse | FeedAdultOnly403Response
     export type FeedCommentCreateMutationVariables = {data: CreateFeedCommentRequest}
 
     /** @summary 피드 댓글 생성 */
-export const useFeedCommentCreate = <TError = ErrorResponse,
+export const useFeedCommentCreate = <TError = ErrorResponse | FeedAdultOnly403Response,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof feedCommentCreate>>, TError,FeedCommentCreateMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof feedCommentCreate>>,

@@ -27,6 +27,7 @@ import type {
   CreateFeedRequest,
   DeleteFeedsRequest,
   ErrorResponse,
+  FeedAdultOnly403Response,
   FeedDetailResponse,
   FeedGetFeedRanksParams,
   FeedGetFeedsParams,
@@ -84,7 +85,7 @@ export const feedCreate = (
 
 export const getFeedCreateMutationKey = () => ['feedCreate'] as const;
 
-export const getFeedCreateMutationOptions = <TError = ErrorResponse,
+export const getFeedCreateMutationOptions = <TError = ErrorResponse | FeedAdultOnly403Response,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof feedCreate>>, TError,FeedCreateMutationVariables, TContext>, }
 ): UseMutationOptions<Awaited<ReturnType<typeof feedCreate>>, TError,FeedCreateMutationVariables, TContext> => {
 
@@ -113,11 +114,11 @@ const {mutation: mutationOptions} = options ?
 
     export type FeedCreateMutationResult = NonNullable<Awaited<ReturnType<typeof feedCreate>>>
     export type FeedCreateMutationBody = CreateFeedRequest
-    export type FeedCreateMutationError = ErrorResponse
+    export type FeedCreateMutationError = ErrorResponse | FeedAdultOnly403Response
     export type FeedCreateMutationVariables = {data: CreateFeedRequest}
 
     /** @summary 피드 생성 */
-export const useFeedCreate = <TError = ErrorResponse,
+export const useFeedCreate = <TError = ErrorResponse | FeedAdultOnly403Response,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof feedCreate>>, TError,FeedCreateMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof feedCreate>>,
@@ -679,7 +680,7 @@ export const feedUpdate = (
 
 export const getFeedUpdateMutationKey = () => ['feedUpdate'] as const;
 
-export const getFeedUpdateMutationOptions = <TError = ErrorResponse,
+export const getFeedUpdateMutationOptions = <TError = ErrorResponse | FeedAdultOnly403Response,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof feedUpdate>>, TError,FeedUpdateMutationVariables, TContext>, }
 ): UseMutationOptions<Awaited<ReturnType<typeof feedUpdate>>, TError,FeedUpdateMutationVariables, TContext> => {
 
@@ -708,11 +709,11 @@ const {mutation: mutationOptions} = options ?
 
     export type FeedUpdateMutationResult = NonNullable<Awaited<ReturnType<typeof feedUpdate>>>
     export type FeedUpdateMutationBody = UpdateFeedRequest
-    export type FeedUpdateMutationError = ErrorResponse
+    export type FeedUpdateMutationError = ErrorResponse | FeedAdultOnly403Response
     export type FeedUpdateMutationVariables = {id: string;data: UpdateFeedRequest}
 
     /** @summary 피드 수정 */
-export const useFeedUpdate = <TError = ErrorResponse,
+export const useFeedUpdate = <TError = ErrorResponse | FeedAdultOnly403Response,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof feedUpdate>>, TError,FeedUpdateMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof feedUpdate>>,
@@ -1002,7 +1003,7 @@ export const feedLike = (
 
 export const getFeedLikeMutationKey = () => ['feedLike'] as const;
 
-export const getFeedLikeMutationOptions = <TError = ErrorResponse,
+export const getFeedLikeMutationOptions = <TError = ErrorResponse | FeedAdultOnly403Response,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof feedLike>>, TError,FeedLikeMutationVariables, TContext>, }
 ): UseMutationOptions<Awaited<ReturnType<typeof feedLike>>, TError,FeedLikeMutationVariables, TContext> => {
 
@@ -1031,11 +1032,11 @@ const {mutation: mutationOptions} = options ?
 
     export type FeedLikeMutationResult = NonNullable<Awaited<ReturnType<typeof feedLike>>>
 
-    export type FeedLikeMutationError = ErrorResponse
+    export type FeedLikeMutationError = ErrorResponse | FeedAdultOnly403Response
     export type FeedLikeMutationVariables = {id: string}
 
     /** @summary like */
-export const useFeedLike = <TError = ErrorResponse,
+export const useFeedLike = <TError = ErrorResponse | FeedAdultOnly403Response,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof feedLike>>, TError,FeedLikeMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof feedLike>>,
@@ -1128,7 +1129,7 @@ export const feedSave = (
 
 export const getFeedSaveMutationKey = () => ['feedSave'] as const;
 
-export const getFeedSaveMutationOptions = <TError = ErrorResponse,
+export const getFeedSaveMutationOptions = <TError = ErrorResponse | FeedAdultOnly403Response,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof feedSave>>, TError,FeedSaveMutationVariables, TContext>, }
 ): UseMutationOptions<Awaited<ReturnType<typeof feedSave>>, TError,FeedSaveMutationVariables, TContext> => {
 
@@ -1157,11 +1158,11 @@ const {mutation: mutationOptions} = options ?
 
     export type FeedSaveMutationResult = NonNullable<Awaited<ReturnType<typeof feedSave>>>
 
-    export type FeedSaveMutationError = ErrorResponse
+    export type FeedSaveMutationError = ErrorResponse | FeedAdultOnly403Response
     export type FeedSaveMutationVariables = {id: string}
 
     /** @summary save */
-export const useFeedSave = <TError = ErrorResponse,
+export const useFeedSave = <TError = ErrorResponse | FeedAdultOnly403Response,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof feedSave>>, TError,FeedSaveMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof feedSave>>,
