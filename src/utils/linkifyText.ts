@@ -4,7 +4,7 @@ export function linkifyText(text: string): string {
   if (!text) return "";
 
   // http://, https://, www. 패턴 지원
-  const urlRegex = /(https?:\/\/[^\s<]+|www\.[^\s<]+)/gi;
+  const urlRegex = /(https?:\/\/[^\s<]+|\bwww\.[^\s<]+)/gi;
 
   const linkedText = text.replace(urlRegex, (match) => {
     const href = /^www\./i.test(match) ? `https://${match}` : match;
