@@ -114,7 +114,13 @@ export default function Detail({ id }: DetailProps) {
 
   const handleOpenShareModal = () => {
     if (details) {
-      shareFeed({ feedId: id, title: details.title, image: details.thumbnail });
+      shareFeed({
+        feedId: id,
+        title: details.title,
+        image: details.thumbnail,
+        isPublic: details.isPublic,
+        isAdult: details.isAdult,
+      });
     }
   };
 
@@ -214,7 +220,13 @@ export default function Detail({ id }: DetailProps) {
               </div>
               <div className={styles.headerActions}>
                 {isLoggedIn && renderMenu("header", buildMenuItems(false))}
-                <ShareBtn feedId={id} title={details.title} image={details.cards[0]} />
+                <ShareBtn
+                  feedId={id}
+                  title={details.title}
+                  image={details.cards[0]}
+                  isPublic={details.isPublic}
+                  isAdult={details.isAdult}
+                />
               </div>
             </div>
             {isOpen && <ProfileCardPopover {...popoverProps} authorUrl={details.author.url} />}

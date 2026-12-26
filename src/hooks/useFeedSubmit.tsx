@@ -112,7 +112,7 @@ export function useFeedSubmit() {
       // 성공 시 상세로 이동하며 언마운트되므로 가드는 그대로 둔다(이동 중 재클릭 방지)
       showToast("수정이 완료되었습니다!", "success");
       // 상세 페이지 쿼리 키는 ["details", id] (getFeedsId.ts)
-      queryClient.invalidateQueries({ queryKey: ["details", variables.id] });
+      queryClient.resetQueries({ queryKey: ["details", variables.id] });
       queryClient.invalidateQueries({ queryKey: ["feeds"] });
 
       onSuccessRef.current?.();
