@@ -1,6 +1,6 @@
 import axiosInstance from "@/constants/baseurl";
 import axios from "axios";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, type UseQueryOptions } from "@tanstack/react-query";
 import { baseUrl } from "@/constants/baseurl";
 import type { FeedDetailResponse, FeedMetaResponse } from "@/api/generated/model";
 export type { FeedMetaResponse };
@@ -37,12 +37,15 @@ export async function getSSRDetails(id: string): Promise<FeedMetaResponse> {
   }
 }
 
-export function useDetails(id?: string) {
+export function useDetails(
+  id?: string,
+  { refetchOnMount = false }: Pick<UseQueryOptions<FeedDetailResponse>, "refetchOnMount"> = {},
+) {
   return useQuery<FeedDetailResponse>({
     queryKey: ["details", id],
     queryFn: () => getDetails(id!),
     enabled: !!id,
-    refetchOnMount: false,
+    refetchOnMount,
     refetchOnReconnect: false,
     refetchOnWindowFocus: false,
     staleTime: 5 * 60 * 1000,
