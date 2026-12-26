@@ -6,6 +6,7 @@ import Alert from "@/components/common/PopUp/Alert/Alert";
 interface ConfirmDialogProps {
   title: string;
   description?: string;
+  showFullDescription?: boolean;
   confirmLabel: string;
   cancelLabel?: string;
   onConfirm: () => void | Promise<void>;
@@ -15,6 +16,7 @@ interface ConfirmDialogProps {
 export default function ConfirmDialog({
   title,
   description = "",
+  showFullDescription,
   confirmLabel,
   cancelLabel = "취소",
   onConfirm,
@@ -39,6 +41,7 @@ export default function ConfirmDialog({
         variant="content"
         title={title}
         contentText={description}
+        showFullContentText={showFullDescription}
         secondaryLabel={cancelLabel}
         onSecondary={onClose}
         secondaryDisabled={isConfirming}

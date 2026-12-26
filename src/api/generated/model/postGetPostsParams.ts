@@ -7,7 +7,7 @@
 import type { PostTypeFilter } from './postTypeFilter';
 
 export type PostGetPostsParams = {
-page?: number;
-size?: number;
-type: PostTypeFilter;
+  page?: number;
+  size?: number;
+  type: PostTypeFilter;
 };

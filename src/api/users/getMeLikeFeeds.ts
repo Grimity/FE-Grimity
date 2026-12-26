@@ -1,7 +1,7 @@
 import axiosInstance from "@/constants/baseurl";
 import { useAuthStore } from "@/states/authStore";
 import { useInfiniteQuery } from "@tanstack/react-query";
-import { MyLikeFeedsResponse } from "@grimity/dto";
+import { MyLikeFeedsResponse } from "@/api/generated/model";
 
 export interface MyLikeListRequest {
   size?: number;

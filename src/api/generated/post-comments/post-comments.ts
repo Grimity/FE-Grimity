@@ -71,11 +71,13 @@ export const postCommentCreatePostComment = (
 
 
 
-export const getPostCommentCreatePostCommentMutationOptions = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postCommentCreatePostComment>>, TError,{data: CreatePostCommentRequest}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof postCommentCreatePostComment>>, TError,{data: CreatePostCommentRequest}, TContext> => {
+export const getPostCommentCreatePostCommentMutationKey = () => ['postCommentCreatePostComment'] as const;
 
-const mutationKey = ['postCommentCreatePostComment'];
+export const getPostCommentCreatePostCommentMutationOptions = <TError = ErrorResponse,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postCommentCreatePostComment>>, TError,PostCommentCreatePostCommentMutationVariables, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof postCommentCreatePostComment>>, TError,PostCommentCreatePostCommentMutationVariables, TContext> => {
+
+const mutationKey = getPostCommentCreatePostCommentMutationKey();
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -85,7 +87,7 @@ const {mutation: mutationOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof postCommentCreatePostComment>>, {data: CreatePostCommentRequest}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof postCommentCreatePostComment>>, PostCommentCreatePostCommentMutationVariables> = (props) => {
           const {data} = props ?? {};
 
           return  postCommentCreatePostComment(data,)
@@ -101,16 +103,15 @@ const {mutation: mutationOptions} = options ?
     export type PostCommentCreatePostCommentMutationResult = NonNullable<Awaited<ReturnType<typeof postCommentCreatePostComment>>>
     export type PostCommentCreatePostCommentMutationBody = CreatePostCommentRequest
     export type PostCommentCreatePostCommentMutationError = ErrorResponse
+    export type PostCommentCreatePostCommentMutationVariables = {data: CreatePostCommentRequest}
 
-    /**
- * @summary 댓글 생성
- */
+    /** @summary 댓글 생성 */
 export const usePostCommentCreatePostComment = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postCommentCreatePostComment>>, TError,{data: CreatePostCommentRequest}, TContext>, }
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postCommentCreatePostComment>>, TError,PostCommentCreatePostCommentMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof postCommentCreatePostComment>>,
         TError,
-        {data: CreatePostCommentRequest},
+        PostCommentCreatePostCommentMutationVariables,
         TContext
       > => {
       return useMutation(getPostCommentCreatePostCommentMutationOptions(options), queryClient);
@@ -163,6 +164,7 @@ export type PostCommentGetPostCommentsQueryResult = NonNullable<Awaited<ReturnTy
 export type PostCommentGetPostCommentsQueryError = ErrorResponse
 
 
+/** @summary 댓글 조회 - Optional Guard */
 export function usePostCommentGetPostComments<TData = Awaited<ReturnType<typeof postCommentGetPostComments>>, TError = ErrorResponse>(
  params: PostCommentGetPostCommentsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof postCommentGetPostComments>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -173,6 +175,7 @@ export function usePostCommentGetPostComments<TData = Awaited<ReturnType<typeof 
       >, }
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary 댓글 조회 - Optional Guard */
 export function usePostCommentGetPostComments<TData = Awaited<ReturnType<typeof postCommentGetPostComments>>, TError = ErrorResponse>(
  params: PostCommentGetPostCommentsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof postCommentGetPostComments>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -183,14 +186,12 @@ export function usePostCommentGetPostComments<TData = Awaited<ReturnType<typeof 
       >, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary 댓글 조회 - Optional Guard */
 export function usePostCommentGetPostComments<TData = Awaited<ReturnType<typeof postCommentGetPostComments>>, TError = ErrorResponse>(
  params: PostCommentGetPostCommentsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof postCommentGetPostComments>>, TError, TData>>, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary 댓글 조회 - Optional Guard
- */
-
+/** @summary 댓글 조회 - Optional Guard */
 export function usePostCommentGetPostComments<TData = Awaited<ReturnType<typeof postCommentGetPostComments>>, TError = ErrorResponse>(
  params: PostCommentGetPostCommentsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof postCommentGetPostComments>>, TError, TData>>, }
  , queryClient?: QueryClient
@@ -226,11 +227,13 @@ export const postCommentDeletePostComment = (
 
 
 
-export const getPostCommentDeletePostCommentMutationOptions = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postCommentDeletePostComment>>, TError,{id: string}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof postCommentDeletePostComment>>, TError,{id: string}, TContext> => {
+export const getPostCommentDeletePostCommentMutationKey = () => ['postCommentDeletePostComment'] as const;
 
-const mutationKey = ['postCommentDeletePostComment'];
+export const getPostCommentDeletePostCommentMutationOptions = <TError = ErrorResponse,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postCommentDeletePostComment>>, TError,PostCommentDeletePostCommentMutationVariables, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof postCommentDeletePostComment>>, TError,PostCommentDeletePostCommentMutationVariables, TContext> => {
+
+const mutationKey = getPostCommentDeletePostCommentMutationKey();
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -240,7 +243,7 @@ const {mutation: mutationOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof postCommentDeletePostComment>>, {id: string}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof postCommentDeletePostComment>>, PostCommentDeletePostCommentMutationVariables> = (props) => {
           const {id} = props ?? {};
 
           return  postCommentDeletePostComment(id,)
@@ -256,16 +259,15 @@ const {mutation: mutationOptions} = options ?
     export type PostCommentDeletePostCommentMutationResult = NonNullable<Awaited<ReturnType<typeof postCommentDeletePostComment>>>
 
     export type PostCommentDeletePostCommentMutationError = ErrorResponse
+    export type PostCommentDeletePostCommentMutationVariables = {id: string}
 
-    /**
- * @summary 댓글 삭제
- */
+    /** @summary 댓글 삭제 */
 export const usePostCommentDeletePostComment = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postCommentDeletePostComment>>, TError,{id: string}, TContext>, }
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postCommentDeletePostComment>>, TError,PostCommentDeletePostCommentMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof postCommentDeletePostComment>>,
         TError,
-        {id: string},
+        PostCommentDeletePostCommentMutationVariables,
         TContext
       > => {
       return useMutation(getPostCommentDeletePostCommentMutationOptions(options), queryClient);
@@ -288,11 +290,13 @@ export const postCommentLikePostComment = (
 
 
 
-export const getPostCommentLikePostCommentMutationOptions = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postCommentLikePostComment>>, TError,{id: string}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof postCommentLikePostComment>>, TError,{id: string}, TContext> => {
+export const getPostCommentLikePostCommentMutationKey = () => ['postCommentLikePostComment'] as const;
 
-const mutationKey = ['postCommentLikePostComment'];
+export const getPostCommentLikePostCommentMutationOptions = <TError = ErrorResponse,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postCommentLikePostComment>>, TError,PostCommentLikePostCommentMutationVariables, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof postCommentLikePostComment>>, TError,PostCommentLikePostCommentMutationVariables, TContext> => {
+
+const mutationKey = getPostCommentLikePostCommentMutationKey();
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -302,7 +306,7 @@ const {mutation: mutationOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof postCommentLikePostComment>>, {id: string}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof postCommentLikePostComment>>, PostCommentLikePostCommentMutationVariables> = (props) => {
           const {id} = props ?? {};
 
           return  postCommentLikePostComment(id,)
@@ -318,16 +322,15 @@ const {mutation: mutationOptions} = options ?
     export type PostCommentLikePostCommentMutationResult = NonNullable<Awaited<ReturnType<typeof postCommentLikePostComment>>>
 
     export type PostCommentLikePostCommentMutationError = ErrorResponse
+    export type PostCommentLikePostCommentMutationVariables = {id: string}
 
-    /**
- * @summary 댓글 좋아요
- */
+    /** @summary 댓글 좋아요 */
 export const usePostCommentLikePostComment = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postCommentLikePostComment>>, TError,{id: string}, TContext>, }
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postCommentLikePostComment>>, TError,PostCommentLikePostCommentMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof postCommentLikePostComment>>,
         TError,
-        {id: string},
+        PostCommentLikePostCommentMutationVariables,
         TContext
       > => {
       return useMutation(getPostCommentLikePostCommentMutationOptions(options), queryClient);
@@ -350,11 +353,13 @@ export const postCommentUnlikePostComment = (
 
 
 
-export const getPostCommentUnlikePostCommentMutationOptions = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postCommentUnlikePostComment>>, TError,{id: string}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof postCommentUnlikePostComment>>, TError,{id: string}, TContext> => {
+export const getPostCommentUnlikePostCommentMutationKey = () => ['postCommentUnlikePostComment'] as const;
 
-const mutationKey = ['postCommentUnlikePostComment'];
+export const getPostCommentUnlikePostCommentMutationOptions = <TError = ErrorResponse,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postCommentUnlikePostComment>>, TError,PostCommentUnlikePostCommentMutationVariables, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof postCommentUnlikePostComment>>, TError,PostCommentUnlikePostCommentMutationVariables, TContext> => {
+
+const mutationKey = getPostCommentUnlikePostCommentMutationKey();
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -364,7 +369,7 @@ const {mutation: mutationOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof postCommentUnlikePostComment>>, {id: string}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof postCommentUnlikePostComment>>, PostCommentUnlikePostCommentMutationVariables> = (props) => {
           const {id} = props ?? {};
 
           return  postCommentUnlikePostComment(id,)
@@ -380,16 +385,15 @@ const {mutation: mutationOptions} = options ?
     export type PostCommentUnlikePostCommentMutationResult = NonNullable<Awaited<ReturnType<typeof postCommentUnlikePostComment>>>
 
     export type PostCommentUnlikePostCommentMutationError = ErrorResponse
+    export type PostCommentUnlikePostCommentMutationVariables = {id: string}
 
-    /**
- * @summary 댓글 좋아요 취소
- */
+    /** @summary 댓글 좋아요 취소 */
 export const usePostCommentUnlikePostComment = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postCommentUnlikePostComment>>, TError,{id: string}, TContext>, }
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postCommentUnlikePostComment>>, TError,PostCommentUnlikePostCommentMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof postCommentUnlikePostComment>>,
         TError,
-        {id: string},
+        PostCommentUnlikePostCommentMutationVariables,
         TContext
       > => {
       return useMutation(getPostCommentUnlikePostCommentMutationOptions(options), queryClient);

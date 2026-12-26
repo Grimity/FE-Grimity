@@ -6,13 +6,9 @@
  */
 
 export type ChatMessageGetMessagesParams = {
-/**
- * 없으면 처음부터
- */
-cursor?: string;
-size?: number;
-/**
- * 채팅방 ID
- */
-chatId: string;
+  /** 없으면 처음부터 */
+  cursor?: string;
+  size?: number;
+  /** 채팅방 ID */
+  chatId: string;
 };

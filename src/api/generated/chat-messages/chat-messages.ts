@@ -70,11 +70,13 @@ export const chatMessageCreate = (
 
 
 
-export const getChatMessageCreateMutationOptions = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof chatMessageCreate>>, TError,{data: CreateChatMessageRequest}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof chatMessageCreate>>, TError,{data: CreateChatMessageRequest}, TContext> => {
+export const getChatMessageCreateMutationKey = () => ['chatMessageCreate'] as const;
 
-const mutationKey = ['chatMessageCreate'];
+export const getChatMessageCreateMutationOptions = <TError = ErrorResponse,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof chatMessageCreate>>, TError,ChatMessageCreateMutationVariables, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof chatMessageCreate>>, TError,ChatMessageCreateMutationVariables, TContext> => {
+
+const mutationKey = getChatMessageCreateMutationKey();
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -84,7 +86,7 @@ const {mutation: mutationOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof chatMessageCreate>>, {data: CreateChatMessageRequest}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof chatMessageCreate>>, ChatMessageCreateMutationVariables> = (props) => {
           const {data} = props ?? {};
 
           return  chatMessageCreate(data,)
@@ -100,16 +102,15 @@ const {mutation: mutationOptions} = options ?
     export type ChatMessageCreateMutationResult = NonNullable<Awaited<ReturnType<typeof chatMessageCreate>>>
     export type ChatMessageCreateMutationBody = CreateChatMessageRequest
     export type ChatMessageCreateMutationError = ErrorResponse
+    export type ChatMessageCreateMutationVariables = {data: CreateChatMessageRequest}
 
-    /**
- * @summary 채팅 보내기
- */
+    /** @summary 채팅 보내기 */
 export const useChatMessageCreate = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof chatMessageCreate>>, TError,{data: CreateChatMessageRequest}, TContext>, }
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof chatMessageCreate>>, TError,ChatMessageCreateMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof chatMessageCreate>>,
         TError,
-        {data: CreateChatMessageRequest},
+        ChatMessageCreateMutationVariables,
         TContext
       > => {
       return useMutation(getChatMessageCreateMutationOptions(options), queryClient);
@@ -162,6 +163,7 @@ export type ChatMessageGetMessagesQueryResult = NonNullable<Awaited<ReturnType<t
 export type ChatMessageGetMessagesQueryError = ErrorResponse
 
 
+/** @summary 채팅방 메세지 조회 */
 export function useChatMessageGetMessages<TData = Awaited<ReturnType<typeof chatMessageGetMessages>>, TError = ErrorResponse>(
  params: ChatMessageGetMessagesParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof chatMessageGetMessages>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -172,6 +174,7 @@ export function useChatMessageGetMessages<TData = Awaited<ReturnType<typeof chat
       >, }
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary 채팅방 메세지 조회 */
 export function useChatMessageGetMessages<TData = Awaited<ReturnType<typeof chatMessageGetMessages>>, TError = ErrorResponse>(
  params: ChatMessageGetMessagesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof chatMessageGetMessages>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -182,14 +185,12 @@ export function useChatMessageGetMessages<TData = Awaited<ReturnType<typeof chat
       >, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary 채팅방 메세지 조회 */
 export function useChatMessageGetMessages<TData = Awaited<ReturnType<typeof chatMessageGetMessages>>, TError = ErrorResponse>(
  params: ChatMessageGetMessagesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof chatMessageGetMessages>>, TError, TData>>, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary 채팅방 메세지 조회
- */
-
+/** @summary 채팅방 메세지 조회 */
 export function useChatMessageGetMessages<TData = Awaited<ReturnType<typeof chatMessageGetMessages>>, TError = ErrorResponse>(
  params: ChatMessageGetMessagesParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof chatMessageGetMessages>>, TError, TData>>, }
  , queryClient?: QueryClient
@@ -225,11 +226,13 @@ export const chatMessageLikeMessage = (
 
 
 
-export const getChatMessageLikeMessageMutationOptions = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof chatMessageLikeMessage>>, TError,{id: string}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof chatMessageLikeMessage>>, TError,{id: string}, TContext> => {
+export const getChatMessageLikeMessageMutationKey = () => ['chatMessageLikeMessage'] as const;
 
-const mutationKey = ['chatMessageLikeMessage'];
+export const getChatMessageLikeMessageMutationOptions = <TError = ErrorResponse,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof chatMessageLikeMessage>>, TError,ChatMessageLikeMessageMutationVariables, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof chatMessageLikeMessage>>, TError,ChatMessageLikeMessageMutationVariables, TContext> => {
+
+const mutationKey = getChatMessageLikeMessageMutationKey();
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -239,7 +242,7 @@ const {mutation: mutationOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof chatMessageLikeMessage>>, {id: string}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof chatMessageLikeMessage>>, ChatMessageLikeMessageMutationVariables> = (props) => {
           const {id} = props ?? {};
 
           return  chatMessageLikeMessage(id,)
@@ -255,16 +258,15 @@ const {mutation: mutationOptions} = options ?
     export type ChatMessageLikeMessageMutationResult = NonNullable<Awaited<ReturnType<typeof chatMessageLikeMessage>>>
 
     export type ChatMessageLikeMessageMutationError = ErrorResponse
+    export type ChatMessageLikeMessageMutationVariables = {id: string}
 
-    /**
- * @summary 채팅 좋아요
- */
+    /** @summary 채팅 좋아요 */
 export const useChatMessageLikeMessage = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof chatMessageLikeMessage>>, TError,{id: string}, TContext>, }
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof chatMessageLikeMessage>>, TError,ChatMessageLikeMessageMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof chatMessageLikeMessage>>,
         TError,
-        {id: string},
+        ChatMessageLikeMessageMutationVariables,
         TContext
       > => {
       return useMutation(getChatMessageLikeMessageMutationOptions(options), queryClient);
@@ -287,11 +289,13 @@ export const chatMessageUnlikeMessage = (
 
 
 
-export const getChatMessageUnlikeMessageMutationOptions = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof chatMessageUnlikeMessage>>, TError,{id: string}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof chatMessageUnlikeMessage>>, TError,{id: string}, TContext> => {
+export const getChatMessageUnlikeMessageMutationKey = () => ['chatMessageUnlikeMessage'] as const;
 
-const mutationKey = ['chatMessageUnlikeMessage'];
+export const getChatMessageUnlikeMessageMutationOptions = <TError = ErrorResponse,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof chatMessageUnlikeMessage>>, TError,ChatMessageUnlikeMessageMutationVariables, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof chatMessageUnlikeMessage>>, TError,ChatMessageUnlikeMessageMutationVariables, TContext> => {
+
+const mutationKey = getChatMessageUnlikeMessageMutationKey();
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -301,7 +305,7 @@ const {mutation: mutationOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof chatMessageUnlikeMessage>>, {id: string}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof chatMessageUnlikeMessage>>, ChatMessageUnlikeMessageMutationVariables> = (props) => {
           const {id} = props ?? {};
 
           return  chatMessageUnlikeMessage(id,)
@@ -317,16 +321,15 @@ const {mutation: mutationOptions} = options ?
     export type ChatMessageUnlikeMessageMutationResult = NonNullable<Awaited<ReturnType<typeof chatMessageUnlikeMessage>>>
 
     export type ChatMessageUnlikeMessageMutationError = ErrorResponse
+    export type ChatMessageUnlikeMessageMutationVariables = {id: string}
 
-    /**
- * @summary 채팅 좋아요 취소
- */
+    /** @summary 채팅 좋아요 취소 */
 export const useChatMessageUnlikeMessage = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof chatMessageUnlikeMessage>>, TError,{id: string}, TContext>, }
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof chatMessageUnlikeMessage>>, TError,ChatMessageUnlikeMessageMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof chatMessageUnlikeMessage>>,
         TError,
-        {id: string},
+        ChatMessageUnlikeMessageMutationVariables,
         TContext
       > => {
       return useMutation(getChatMessageUnlikeMessageMutationOptions(options), queryClient);

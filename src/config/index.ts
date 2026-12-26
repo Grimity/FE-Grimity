@@ -14,6 +14,11 @@ export const CONFIG = {
     APPLE_REDIRECT_URI: process.env.NEXT_PUBLIC_APPLE_REDIRECT_URI || "",
   },
 
+  PORTONE: {
+    STORE_ID: process.env.NEXT_PUBLIC_PORTONE_STORE_ID || "",
+    CHANNEL_KEY: process.env.NEXT_PUBLIC_PORTONE_CHANNEL_KEY || "",
+  },
+
   // 분석 및 광고 (Marketing)
   MARKETING: {
     GA_TRACKING_ID: process.env.NEXT_PUBLIC_GA_TRACKING_ID || "",

@@ -61,6 +61,12 @@
   overflow: hidden;
 }
 
+.description.fullDescription {
+  display: block;
+  -webkit-line-clamp: unset;
+  line-clamp: unset;
+}
+
 .buttonContainer {
   min-width: 0;
   display: flex;

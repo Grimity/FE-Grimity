@@ -8,6 +8,8 @@ export interface AlbumProps {
   checked?: boolean;
   rank?: AlbumRank;
   imageUrl?: string;
+  isRestricted?: boolean;
+  isPrivate?: boolean;
   title: ReactNode;
   nickname: ReactNode;
   likeCount: number;

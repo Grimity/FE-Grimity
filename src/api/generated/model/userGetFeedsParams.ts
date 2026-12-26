@@ -7,14 +7,10 @@
 import type { UserFeedsSort } from './userFeedsSort';
 
 export type UserGetFeedsParams = {
-/**
- * 없으면 처음부터
- */
-cursor?: string;
-size?: number;
-sort?: UserFeedsSort;
-/**
- * 없으면 전체
- */
-albumId?: string;
+  /** 없으면 처음부터 */
+  cursor?: string;
+  size?: number;
+  sort?: UserFeedsSort;
+  /** 없으면 전체 */
+  albumId?: string;
 };

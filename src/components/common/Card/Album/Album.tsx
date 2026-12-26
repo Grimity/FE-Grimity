@@ -4,6 +4,7 @@ import clsx from "clsx";
 
 import Icon from "@/components/common/Icon/Icon";
 import ResponsiveImage from "@/components/ResponsiveImage/ResponsiveImage";
+import Tag from "@/components/common/Tag/Tag/Tag";
 import UserInfo from "@/components/common/Cell/UserInfo/UserInfo";
 import {
   useKeyDownActivate,
@@ -11,7 +12,7 @@ import {
   useToggleWithCallback,
 } from "@/hooks/useCardInteraction";
 
-import { THUMBNAIL_PATH } from "@/constants/imageUrl";
+import { ADULT_ONLY_IMAGE_PATH, THUMBNAIL_PATH } from "@/constants/imageUrl";
 
 import styles from "./Album.module.scss";
 import type { AlbumProps, AlbumRank } from "./Album.types";
@@ -34,6 +35,8 @@ export default function Album({
   checked: checkedProp,
   rank,
   imageUrl,
+  isRestricted = false,
+  isPrivate = false,
   title,
   nickname,
   likeCount,
@@ -67,7 +70,7 @@ export default function Album({
   const isMainOrRank = variant === "mainTitle" || variant === "rank";
   const isRank = variant === "rank" && rank != null && rank in RANK_ICON_MAP;
   const canCheck = isCheck && Boolean(onCheckClick);
-  const canLike = isMainOrRank && Boolean(onLikeClick);
+  const canLike = isMainOrRank && !isRestricted && Boolean(onLikeClick);
   const articleOnClick = useFeedLink || useSimpleLink ? undefined : onClick;
 
   const keyDownOnArticle = useKeyDownActivate(articleOnClick);
@@ -93,8 +96,8 @@ export default function Album({
       onKeyDown={keyDownOnCheckWrap}
     >
       <ResponsiveImage
-        src={imageUrl ?? THUMBNAIL_PATH}
-        alt=""
+        src={isRestricted ? ADULT_ONLY_IMAGE_PATH : (imageUrl ?? THUMBNAIL_PATH)}
+        alt={isRestricted ? "19세 이상만 볼 수 있는 그림" : ""}
         className={styles.image}
         mobileSize={600}
         desktopSize={600}
@@ -104,6 +107,12 @@ export default function Album({
         <span className={styles.iconTopLeft} aria-hidden>
           <Icon name={RANK_ICON_MAP[rank!]} size={24} />
         </span>
+      )}
+
+      {isPrivate && !isRank && (
+        <Tag size="xs" className={styles.iconTopLeft}>
+          비공개
+        </Tag>
       )}
 
       {isCheck && (

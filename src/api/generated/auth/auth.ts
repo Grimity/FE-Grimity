@@ -72,11 +72,13 @@ export const authLogin = (
 
 
 
-export const getAuthLoginMutationOptions = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof authLogin>>, TError,{data: LoginRequest}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof authLogin>>, TError,{data: LoginRequest}, TContext> => {
+export const getAuthLoginMutationKey = () => ['authLogin'] as const;
 
-const mutationKey = ['authLogin'];
+export const getAuthLoginMutationOptions = <TError = ErrorResponse,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof authLogin>>, TError,AuthLoginMutationVariables, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof authLogin>>, TError,AuthLoginMutationVariables, TContext> => {
+
+const mutationKey = getAuthLoginMutationKey();
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -86,7 +88,7 @@ const {mutation: mutationOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof authLogin>>, {data: LoginRequest}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof authLogin>>, AuthLoginMutationVariables> = (props) => {
           const {data} = props ?? {};
 
           return  authLogin(data,)
@@ -102,16 +104,15 @@ const {mutation: mutationOptions} = options ?
     export type AuthLoginMutationResult = NonNullable<Awaited<ReturnType<typeof authLogin>>>
     export type AuthLoginMutationBody = LoginRequest
     export type AuthLoginMutationError = ErrorResponse
+    export type AuthLoginMutationVariables = {data: LoginRequest}
 
-    /**
- * @summary 로그인
- */
+    /** @summary 로그인 */
 export const useAuthLogin = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof authLogin>>, TError,{data: LoginRequest}, TContext>, }
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof authLogin>>, TError,AuthLoginMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof authLogin>>,
         TError,
-        {data: LoginRequest},
+        AuthLoginMutationVariables,
         TContext
       > => {
       return useMutation(getAuthLoginMutationOptions(options), queryClient);
@@ -136,11 +137,13 @@ export const authRegister = (
 
 
 
-export const getAuthRegisterMutationOptions = <TError = ErrorResponse | Register409Response,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof authRegister>>, TError,{data: RegisterRequest}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof authRegister>>, TError,{data: RegisterRequest}, TContext> => {
+export const getAuthRegisterMutationKey = () => ['authRegister'] as const;
 
-const mutationKey = ['authRegister'];
+export const getAuthRegisterMutationOptions = <TError = ErrorResponse | Register409Response,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof authRegister>>, TError,AuthRegisterMutationVariables, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof authRegister>>, TError,AuthRegisterMutationVariables, TContext> => {
+
+const mutationKey = getAuthRegisterMutationKey();
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -150,7 +153,7 @@ const {mutation: mutationOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof authRegister>>, {data: RegisterRequest}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof authRegister>>, AuthRegisterMutationVariables> = (props) => {
           const {data} = props ?? {};
 
           return  authRegister(data,)
@@ -166,22 +169,22 @@ const {mutation: mutationOptions} = options ?
     export type AuthRegisterMutationResult = NonNullable<Awaited<ReturnType<typeof authRegister>>>
     export type AuthRegisterMutationBody = RegisterRequest
     export type AuthRegisterMutationError = ErrorResponse | Register409Response
+    export type AuthRegisterMutationVariables = {data: RegisterRequest}
 
-    /**
- * @summary 회원가입
- */
+    /** @summary 회원가입 */
 export const useAuthRegister = <TError = ErrorResponse | Register409Response,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof authRegister>>, TError,{data: RegisterRequest}, TContext>, }
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof authRegister>>, TError,AuthRegisterMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof authRegister>>,
         TError,
-        {data: RegisterRequest},
+        AuthRegisterMutationVariables,
         TContext
       > => {
       return useMutation(getAuthRegisterMutationOptions(options), queryClient);
     }
     /**
- * @summary 토큰 재발급 - refT를 담아야함
+ * Authorization 헤더의 refreshToken을 우선 사용합니다. 헤더가 없을 때만 공유 쿠키를 사용하며, 잘못된 헤더는 쿠키로 우회하지 않습니다.
+ * @summary 토큰 재발급
  */
 export const authRefresh = (
 
@@ -227,6 +230,10 @@ export type AuthRefreshQueryResult = NonNullable<Awaited<ReturnType<typeof authR
 export type AuthRefreshQueryError = ErrorResponse
 
 
+/**
+ * Authorization 헤더의 refreshToken을 우선 사용합니다. 헤더가 없을 때만 공유 쿠키를 사용하며, 잘못된 헤더는 쿠키로 우회하지 않습니다.
+ * @summary 토큰 재발급
+ */
 export function useAuthRefresh<TData = Awaited<ReturnType<typeof authRefresh>>, TError = ErrorResponse>(
   options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof authRefresh>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -237,6 +244,10 @@ export function useAuthRefresh<TData = Awaited<ReturnType<typeof authRefresh>>, 
       >, }
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Authorization 헤더의 refreshToken을 우선 사용합니다. 헤더가 없을 때만 공유 쿠키를 사용하며, 잘못된 헤더는 쿠키로 우회하지 않습니다.
+ * @summary 토큰 재발급
+ */
 export function useAuthRefresh<TData = Awaited<ReturnType<typeof authRefresh>>, TError = ErrorResponse>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof authRefresh>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -247,14 +258,18 @@ export function useAuthRefresh<TData = Awaited<ReturnType<typeof authRefresh>>, 
       >, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Authorization 헤더의 refreshToken을 우선 사용합니다. 헤더가 없을 때만 공유 쿠키를 사용하며, 잘못된 헤더는 쿠키로 우회하지 않습니다.
+ * @summary 토큰 재발급
+ */
 export function useAuthRefresh<TData = Awaited<ReturnType<typeof authRefresh>>, TError = ErrorResponse>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof authRefresh>>, TError, TData>>, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
- * @summary 토큰 재발급 - refT를 담아야함
+ * Authorization 헤더의 refreshToken을 우선 사용합니다. 헤더가 없을 때만 공유 쿠키를 사용하며, 잘못된 헤더는 쿠키로 우회하지 않습니다.
+ * @summary 토큰 재발급
  */
-
 export function useAuthRefresh<TData = Awaited<ReturnType<typeof authRefresh>>, TError = ErrorResponse>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof authRefresh>>, TError, TData>>, }
  , queryClient?: QueryClient
@@ -273,7 +288,8 @@ export function useAuthRefresh<TData = Awaited<ReturnType<typeof authRefresh>>, 
 
 
 /**
- * @summary 로그아웃 - refT를 담아야함
+ * 헤더 refreshToken을 우선 사용하고, 헤더가 없으면 공유 쿠키를 사용합니다. 다른 계정의 쿠키는 헤더 인증 결과나 로그아웃에 영향을 주지 않습니다.
+ * @summary 로그아웃
  */
 export const authLogout = (
 
@@ -290,11 +306,13 @@ export const authLogout = (
 
 
 
+export const getAuthLogoutMutationKey = () => ['authLogout'] as const;
+
 export const getAuthLogoutMutationOptions = <TError = ErrorResponse,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof authLogout>>, TError,void, TContext>, }
 ): UseMutationOptions<Awaited<ReturnType<typeof authLogout>>, TError,void, TContext> => {
 
-const mutationKey = ['authLogout'];
+const mutationKey = getAuthLogoutMutationKey();
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -321,8 +339,10 @@ const {mutation: mutationOptions} = options ?
 
     export type AuthLogoutMutationError = ErrorResponse
 
+
     /**
- * @summary 로그아웃 - refT를 담아야함
+ * 헤더 refreshToken을 우선 사용하고, 헤더가 없으면 공유 쿠키를 사용합니다. 다른 계정의 쿠키는 헤더 인증 결과나 로그아웃에 영향을 주지 않습니다.
+ * @summary 로그아웃
  */
 export const useAuthLogout = <TError = ErrorResponse,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof authLogout>>, TError,void, TContext>, }

@@ -45,11 +45,13 @@ export const imageGetImageUploadUrl = (
 
 
 
-export const getImageGetImageUploadUrlMutationOptions = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof imageGetImageUploadUrl>>, TError,{data: GetImageUploadUrlRequest}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof imageGetImageUploadUrl>>, TError,{data: GetImageUploadUrlRequest}, TContext> => {
+export const getImageGetImageUploadUrlMutationKey = () => ['imageGetImageUploadUrl'] as const;
 
-const mutationKey = ['imageGetImageUploadUrl'];
+export const getImageGetImageUploadUrlMutationOptions = <TError = ErrorResponse,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof imageGetImageUploadUrl>>, TError,ImageGetImageUploadUrlMutationVariables, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof imageGetImageUploadUrl>>, TError,ImageGetImageUploadUrlMutationVariables, TContext> => {
+
+const mutationKey = getImageGetImageUploadUrlMutationKey();
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -59,7 +61,7 @@ const {mutation: mutationOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof imageGetImageUploadUrl>>, {data: GetImageUploadUrlRequest}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof imageGetImageUploadUrl>>, ImageGetImageUploadUrlMutationVariables> = (props) => {
           const {data} = props ?? {};
 
           return  imageGetImageUploadUrl(data,)
@@ -75,16 +77,15 @@ const {mutation: mutationOptions} = options ?
     export type ImageGetImageUploadUrlMutationResult = NonNullable<Awaited<ReturnType<typeof imageGetImageUploadUrl>>>
     export type ImageGetImageUploadUrlMutationBody = GetImageUploadUrlRequest
     export type ImageGetImageUploadUrlMutationError = ErrorResponse
+    export type ImageGetImageUploadUrlMutationVariables = {data: GetImageUploadUrlRequest}
 
-    /**
- * @summary 이미지 업로드용 presignedURL 발급
- */
+    /** @summary 이미지 업로드용 presignedURL 발급 */
 export const useImageGetImageUploadUrl = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof imageGetImageUploadUrl>>, TError,{data: GetImageUploadUrlRequest}, TContext>, }
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof imageGetImageUploadUrl>>, TError,ImageGetImageUploadUrlMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof imageGetImageUploadUrl>>,
         TError,
-        {data: GetImageUploadUrlRequest},
+        ImageGetImageUploadUrlMutationVariables,
         TContext
       > => {
       return useMutation(getImageGetImageUploadUrlMutationOptions(options), queryClient);
@@ -109,11 +110,13 @@ export const imageGetImageUploadUrls = (
 
 
 
-export const getImageGetImageUploadUrlsMutationOptions = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof imageGetImageUploadUrls>>, TError,{data: GetImageUploadUrlRequest[]}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof imageGetImageUploadUrls>>, TError,{data: GetImageUploadUrlRequest[]}, TContext> => {
+export const getImageGetImageUploadUrlsMutationKey = () => ['imageGetImageUploadUrls'] as const;
 
-const mutationKey = ['imageGetImageUploadUrls'];
+export const getImageGetImageUploadUrlsMutationOptions = <TError = ErrorResponse,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof imageGetImageUploadUrls>>, TError,ImageGetImageUploadUrlsMutationVariables, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof imageGetImageUploadUrls>>, TError,ImageGetImageUploadUrlsMutationVariables, TContext> => {
+
+const mutationKey = getImageGetImageUploadUrlsMutationKey();
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -123,7 +126,7 @@ const {mutation: mutationOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof imageGetImageUploadUrls>>, {data: GetImageUploadUrlRequest[]}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof imageGetImageUploadUrls>>, ImageGetImageUploadUrlsMutationVariables> = (props) => {
           const {data} = props ?? {};
 
           return  imageGetImageUploadUrls(data,)
@@ -139,16 +142,15 @@ const {mutation: mutationOptions} = options ?
     export type ImageGetImageUploadUrlsMutationResult = NonNullable<Awaited<ReturnType<typeof imageGetImageUploadUrls>>>
     export type ImageGetImageUploadUrlsMutationBody = GetImageUploadUrlRequest[]
     export type ImageGetImageUploadUrlsMutationError = ErrorResponse
+    export type ImageGetImageUploadUrlsMutationVariables = {data: GetImageUploadUrlRequest[]}
 
-    /**
- * @summary 이미지 업로드용 presignedURL 여러개 발급
- */
+    /** @summary 이미지 업로드용 presignedURL 여러개 발급 */
 export const useImageGetImageUploadUrls = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof imageGetImageUploadUrls>>, TError,{data: GetImageUploadUrlRequest[]}, TContext>, }
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof imageGetImageUploadUrls>>, TError,ImageGetImageUploadUrlsMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof imageGetImageUploadUrls>>,
         TError,
-        {data: GetImageUploadUrlRequest[]},
+        ImageGetImageUploadUrlsMutationVariables,
         TContext
       > => {
       return useMutation(getImageGetImageUploadUrlsMutationOptions(options), queryClient);

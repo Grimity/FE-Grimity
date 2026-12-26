@@ -3,7 +3,7 @@ import FeedForm from "@/components/Upload/FeedForm/FeedForm";
 
 import { useFeedSubmit } from "@/hooks/useFeedSubmit";
 
-import type { CreateFeedRequest } from "@grimity/dto";
+import type { CreateFeedRequest } from "@/api/generated/model";
 
 export default function Upload() {
   const { submitFeed, isSubmitting } = useFeedSubmit();

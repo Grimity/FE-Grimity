@@ -1,6 +1,7 @@
 import axiosInstance from "@/constants/baseurl";
 import { useQuery } from "@tanstack/react-query";
-import { FeedRankingsResponse, GetRankingsRequest } from "@grimity/dto";
+import type { GetRankingsRequest } from "@grimity/dto";
+import type { FeedRankingsResponse } from "@/api/generated/model";
 
 export async function getRankings(params: GetRankingsRequest): Promise<FeedRankingsResponse> {
   try {

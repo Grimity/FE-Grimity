@@ -44,11 +44,13 @@ export const reportCreate = (
 
 
 
-export const getReportCreateMutationOptions = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof reportCreate>>, TError,{data: CreateReportRequest}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof reportCreate>>, TError,{data: CreateReportRequest}, TContext> => {
+export const getReportCreateMutationKey = () => ['reportCreate'] as const;
 
-const mutationKey = ['reportCreate'];
+export const getReportCreateMutationOptions = <TError = ErrorResponse,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof reportCreate>>, TError,ReportCreateMutationVariables, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof reportCreate>>, TError,ReportCreateMutationVariables, TContext> => {
+
+const mutationKey = getReportCreateMutationKey();
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -58,7 +60,7 @@ const {mutation: mutationOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof reportCreate>>, {data: CreateReportRequest}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof reportCreate>>, ReportCreateMutationVariables> = (props) => {
           const {data} = props ?? {};
 
           return  reportCreate(data,)
@@ -74,16 +76,15 @@ const {mutation: mutationOptions} = options ?
     export type ReportCreateMutationResult = NonNullable<Awaited<ReturnType<typeof reportCreate>>>
     export type ReportCreateMutationBody = CreateReportRequest
     export type ReportCreateMutationError = ErrorResponse
+    export type ReportCreateMutationVariables = {data: CreateReportRequest}
 
-    /**
- * @summary 신고하기
- */
+    /** @summary 신고하기 */
 export const useReportCreate = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof reportCreate>>, TError,{data: CreateReportRequest}, TContext>, }
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof reportCreate>>, TError,ReportCreateMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof reportCreate>>,
         TError,
-        {data: CreateReportRequest},
+        ReportCreateMutationVariables,
         TContext
       > => {
       return useMutation(getReportCreateMutationOptions(options), queryClient);

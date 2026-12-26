@@ -95,6 +95,7 @@ export type NotificationGetAllQueryResult = NonNullable<Awaited<ReturnType<typeo
 export type NotificationGetAllQueryError = ErrorResponse
 
 
+/** @summary 알림 목록 조회 */
 export function useNotificationGetAll<TData = Awaited<ReturnType<typeof notificationGetAll>>, TError = ErrorResponse>(
   options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof notificationGetAll>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -105,6 +106,7 @@ export function useNotificationGetAll<TData = Awaited<ReturnType<typeof notifica
       >, }
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary 알림 목록 조회 */
 export function useNotificationGetAll<TData = Awaited<ReturnType<typeof notificationGetAll>>, TError = ErrorResponse>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof notificationGetAll>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -115,14 +117,12 @@ export function useNotificationGetAll<TData = Awaited<ReturnType<typeof notifica
       >, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary 알림 목록 조회 */
 export function useNotificationGetAll<TData = Awaited<ReturnType<typeof notificationGetAll>>, TError = ErrorResponse>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof notificationGetAll>>, TError, TData>>, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary 알림 목록 조회
- */
-
+/** @summary 알림 목록 조회 */
 export function useNotificationGetAll<TData = Awaited<ReturnType<typeof notificationGetAll>>, TError = ErrorResponse>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof notificationGetAll>>, TError, TData>>, }
  , queryClient?: QueryClient
@@ -158,11 +158,13 @@ export const notificationReadAll = (
 
 
 
+export const getNotificationReadAllMutationKey = () => ['notificationReadAll'] as const;
+
 export const getNotificationReadAllMutationOptions = <TError = ErrorResponse,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof notificationReadAll>>, TError,void, TContext>, }
 ): UseMutationOptions<Awaited<ReturnType<typeof notificationReadAll>>, TError,void, TContext> => {
 
-const mutationKey = ['notificationReadAll'];
+const mutationKey = getNotificationReadAllMutationKey();
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -189,9 +191,8 @@ const {mutation: mutationOptions} = options ?
 
     export type NotificationReadAllMutationError = ErrorResponse
 
-    /**
- * @summary 전체 알림 읽음 처리
- */
+
+    /** @summary 전체 알림 읽음 처리 */
 export const useNotificationReadAll = <TError = ErrorResponse,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof notificationReadAll>>, TError,void, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
@@ -220,11 +221,13 @@ export const notificationDeleteAll = (
 
 
 
+export const getNotificationDeleteAllMutationKey = () => ['notificationDeleteAll'] as const;
+
 export const getNotificationDeleteAllMutationOptions = <TError = ErrorResponse,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof notificationDeleteAll>>, TError,void, TContext>, }
 ): UseMutationOptions<Awaited<ReturnType<typeof notificationDeleteAll>>, TError,void, TContext> => {
 
-const mutationKey = ['notificationDeleteAll'];
+const mutationKey = getNotificationDeleteAllMutationKey();
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -251,9 +254,8 @@ const {mutation: mutationOptions} = options ?
 
     export type NotificationDeleteAllMutationError = ErrorResponse
 
-    /**
- * @summary 전체 알림 삭제
- */
+
+    /** @summary 전체 알림 삭제 */
 export const useNotificationDeleteAll = <TError = ErrorResponse,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof notificationDeleteAll>>, TError,void, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
@@ -282,11 +284,13 @@ export const notificationRead = (
 
 
 
-export const getNotificationReadMutationOptions = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof notificationRead>>, TError,{id: string}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof notificationRead>>, TError,{id: string}, TContext> => {
+export const getNotificationReadMutationKey = () => ['notificationRead'] as const;
 
-const mutationKey = ['notificationRead'];
+export const getNotificationReadMutationOptions = <TError = ErrorResponse,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof notificationRead>>, TError,NotificationReadMutationVariables, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof notificationRead>>, TError,NotificationReadMutationVariables, TContext> => {
+
+const mutationKey = getNotificationReadMutationKey();
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -296,7 +300,7 @@ const {mutation: mutationOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof notificationRead>>, {id: string}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof notificationRead>>, NotificationReadMutationVariables> = (props) => {
           const {id} = props ?? {};
 
           return  notificationRead(id,)
@@ -312,16 +316,15 @@ const {mutation: mutationOptions} = options ?
     export type NotificationReadMutationResult = NonNullable<Awaited<ReturnType<typeof notificationRead>>>
 
     export type NotificationReadMutationError = ErrorResponse
+    export type NotificationReadMutationVariables = {id: string}
 
-    /**
- * @summary 개별 알림 읽음 처리
- */
+    /** @summary 개별 알림 읽음 처리 */
 export const useNotificationRead = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof notificationRead>>, TError,{id: string}, TContext>, }
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof notificationRead>>, TError,NotificationReadMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof notificationRead>>,
         TError,
-        {id: string},
+        NotificationReadMutationVariables,
         TContext
       > => {
       return useMutation(getNotificationReadMutationOptions(options), queryClient);
@@ -344,11 +347,13 @@ export const notificationDelete = (
 
 
 
-export const getNotificationDeleteMutationOptions = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof notificationDelete>>, TError,{id: string}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof notificationDelete>>, TError,{id: string}, TContext> => {
+export const getNotificationDeleteMutationKey = () => ['notificationDelete'] as const;
 
-const mutationKey = ['notificationDelete'];
+export const getNotificationDeleteMutationOptions = <TError = ErrorResponse,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof notificationDelete>>, TError,NotificationDeleteMutationVariables, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof notificationDelete>>, TError,NotificationDeleteMutationVariables, TContext> => {
+
+const mutationKey = getNotificationDeleteMutationKey();
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -358,7 +363,7 @@ const {mutation: mutationOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof notificationDelete>>, {id: string}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof notificationDelete>>, NotificationDeleteMutationVariables> = (props) => {
           const {id} = props ?? {};
 
           return  notificationDelete(id,)
@@ -374,16 +379,15 @@ const {mutation: mutationOptions} = options ?
     export type NotificationDeleteMutationResult = NonNullable<Awaited<ReturnType<typeof notificationDelete>>>
 
     export type NotificationDeleteMutationError = ErrorResponse
+    export type NotificationDeleteMutationVariables = {id: string}
 
-    /**
- * @summary 개별 알림 삭제
- */
+    /** @summary 개별 알림 삭제 */
 export const useNotificationDelete = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof notificationDelete>>, TError,{id: string}, TContext>, }
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof notificationDelete>>, TError,NotificationDeleteMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof notificationDelete>>,
         TError,
-        {id: string},
+        NotificationDeleteMutationVariables,
         TContext
       > => {
       return useMutation(getNotificationDeleteMutationOptions(options), queryClient);

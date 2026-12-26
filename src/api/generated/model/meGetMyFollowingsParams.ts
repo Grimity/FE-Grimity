@@ -6,10 +6,8 @@
  */
 
 export type MeGetMyFollowingsParams = {
-/**
- * 없으면 처음부터
- */
-cursor?: string;
-size?: number;
-keyword?: string;
+  /** 없으면 처음부터 */
+  cursor?: string;
+  size?: number;
+  keyword?: string;
 };

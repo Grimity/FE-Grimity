@@ -12,12 +12,18 @@ import TextButton from "@/components/common/Button/TextButton/TextButton";
 import TextField from "@/components/common/Input/TextField/TextField";
 import type { TextFieldHandle } from "@/components/common/Input/TextField/TextField.types";
 import TextArea from "@/components/common/Input/TextArea/TextArea";
+import RadioButton from "@/components/common/Control/RadioButton/RadioButton";
+import CheckBox from "@/components/common/Control/CheckBox/CheckBox";
+import HelperText from "@/components/common/Input/HelperText/HelperText";
 import TagSelect from "@/components/common/Tag/TagSelect/TagSelect";
 import ImgUpload from "@/components/common/Card/ImgUpload/ImgUpload";
 import Alert from "@/components/common/PopUp/Alert/Alert";
 import DraggableImage from "@/components/Upload/DraggableImage/DraggableImage";
 import AlbumSelectModal from "@/components/Modal/AlbumSelect/AlbumSelectModal";
 
+import { useMyData } from "@/api/users/getMe";
+
+import { useIdentityVerification } from "@/hooks/useIdentityVerification";
 import { useModal } from "@/hooks/useModal";
 import { useDeviceStore } from "@/states/deviceStore";
 import { useUploadHeaderStore } from "@/states/uploadHeaderStore";
@@ -36,6 +42,7 @@ import styles from "@/components/Upload/FeedForm/FeedForm.module.scss";
 
 const MAX_IMAGES = 10;
 const MAX_TAGS = 10;
+const ADULT_ONLY_MESSAGE = "본인 인증한 생년월일 기준으로 19세 이상만 선택할 수 있어요.";
 const UPLOAD_DESCRIPTION = ["JPG/PNG", "1장 당 10MB 이내", "최대 10장까지 업로드"];
 
 export default function FeedForm({
@@ -54,10 +61,14 @@ export default function FeedForm({
   const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
   const [selectedAlbumId, setSelectedAlbumId] = useState<string | null>(null);
   const [selectedAlbumName, setSelectedAlbumName] = useState("");
+  const [isPublic, setIsPublic] = useState(true);
+  const [isAdult, setIsAdult] = useState(false);
 
   const { openModal: openDsModal } = useModal();
   const { showToast } = useToast();
   const { isMobile } = useDeviceStore();
+  const { data: myData, refetch: refetchMyData } = useMyData();
+  const { openVerification, isVerifying } = useIdentityVerification();
 
   const cardSize = isMobile ? "md" : "lg";
 
@@ -66,6 +77,7 @@ export default function FeedForm({
   const fileInputRef = useRef<HTMLInputElement>(null);
   const titleInputRef = useRef<TextFieldHandle>(null);
   const imagesRef = useRef(images);
+  const isInitializedRef = useRef(false);
 
   useEffect(() => {
     imagesRef.current = images;
@@ -111,7 +123,8 @@ export default function FeedForm({
   }, [isEditMode]);
 
   useEffect(() => {
-    if (initialValues) {
+    if (initialValues && !isInitializedRef.current) {
+      isInitializedRef.current = true;
       setTitle(initialValues.title || "");
       setContent(initialValues.content || "");
       setTags(initialValues.tags || []);
@@ -120,6 +133,8 @@ export default function FeedForm({
       setThumbnailName(initialValues.thumbnailName || "");
       setSelectedAlbumId(initialValues.albumId || null);
       setSelectedAlbumName(initialValues.albumName || "");
+      setIsPublic(initialValues.isPublic ?? true);
+      setIsAdult(initialValues.isAdult ?? false);
     }
   }, [initialValues]);
 
@@ -152,14 +167,27 @@ export default function FeedForm({
           JSON.stringify(tags) !== JSON.stringify(initialValues.tags || []) ||
           JSON.stringify(images.map((img) => removeUrlPrefix(img.name))) !==
             JSON.stringify((initialValues.images || []).map((img) => removeUrlPrefix(img.name))) ||
-          selectedAlbumId !== (initialValues.albumId || null),
+          selectedAlbumId !== (initialValues.albumId || null) ||
+          isPublic !== (initialValues.isPublic ?? true) ||
+          isAdult !== (initialValues.isAdult ?? false),
       );
     } else {
       setHasUnsavedChanges(
         images.length > 0 || title.trim() !== "" || content.trim() !== "" || tags.length > 0,
       );
     }
-  }, [images, title, content, tags, thumbnailName, selectedAlbumId, initialValues, isEditMode]);
+  }, [
+    images,
+    title,
+    content,
+    tags,
+    thumbnailName,
+    selectedAlbumId,
+    isPublic,
+    isAdult,
+    initialValues,
+    isEditMode,
+  ]);
 
   // 브라우저 이벤트 핸들러
   useEffect(() => {
@@ -358,10 +386,44 @@ export default function FeedForm({
       tags,
       thumbnail: removeUrlPrefix(thumbnailName),
       albumId: selectedAlbumId && selectedAlbumId.trim() !== "" ? selectedAlbumId : null,
+      isPublic,
+      isAdult,
     };
 
     onSubmit(data);
-  }, [title, content, images, tags, thumbnailName, selectedAlbumId, onSubmit, showToast]);
+  }, [
+    title,
+    content,
+    images,
+    tags,
+    thumbnailName,
+    selectedAlbumId,
+    isPublic,
+    isAdult,
+    onSubmit,
+    showToast,
+  ]);
+
+  const handleAdultToggle = () => {
+    if (isAdult || myData?.isAdult) {
+      setIsAdult(!isAdult);
+      return;
+    }
+    if (myData?.isVerified) {
+      showToast(ADULT_ONLY_MESSAGE, "error");
+      return;
+    }
+    openVerification({
+      description: isMobile
+        ? "19금 그림은 본인 인증 후 올릴 수 있어요. 인증 화면으로 이동하면 작성 중인 내용이 사라져요."
+        : "19금 그림은 본인 인증 후 올릴 수 있어요.",
+      onVerified: async () => {
+        const { data: me } = await refetchMyData();
+        if (me?.isAdult) setIsAdult(true);
+        else showToast(ADULT_ONLY_MESSAGE, "error");
+      },
+    });
+  };
 
   const handleAddTag = (rawTag: string) => {
     const newTag = rawTag.replace(/#/g, "").trim();
@@ -420,11 +482,13 @@ export default function FeedForm({
       useUploadHeaderStore.getState().clear();
       return;
     }
-    useUploadHeaderStore
-      .getState()
-      .setHeader({ label: buttonText, disabled: isDisabled || isSubmitting, submit: handleSubmit });
+    useUploadHeaderStore.getState().setHeader({
+      label: buttonText,
+      disabled: isDisabled || isSubmitting || isVerifying,
+      submit: handleSubmit,
+    });
     return () => useUploadHeaderStore.getState().clear();
-  }, [isMobile, isDisabled, isSubmitting, buttonText, handleSubmit]);
+  }, [isMobile, isDisabled, isSubmitting, isVerifying, buttonText, handleSubmit]);
 
   const handleImageUpload = () => {
     fileInputRef.current?.click();
@@ -535,6 +599,42 @@ export default function FeedForm({
               {selectedAlbumName?.trim() || "전체 앨범"}
             </TextButton>
           </div>
+
+          <div className={styles.field}>
+            <span className={styles.label} id="feed-visibility-label">
+              공개
+            </span>
+            <div
+              className={styles.options}
+              role="radiogroup"
+              aria-labelledby="feed-visibility-label"
+            >
+              <label className={styles.option}>
+                <RadioButton selected={isPublic} onClick={() => setIsPublic(true)} />
+                전체 공개
+              </label>
+              <label className={styles.option}>
+                <RadioButton selected={!isPublic} onClick={() => setIsPublic(false)} />
+                비공개
+              </label>
+              {!isPublic && (
+                <HelperText message="목록에 뜨지 않고 내 프로필에서 나만 볼 수 있어요." />
+              )}
+            </div>
+          </div>
+
+          <div className={styles.field}>
+            <span className={styles.label}>19금</span>
+            <label className={styles.option}>
+              <CheckBox
+                role="checkbox"
+                active={isAdult}
+                disabled={isVerifying}
+                onClick={handleAdultToggle}
+              />
+              19세 이상만 볼 수 있어요
+            </label>
+          </div>
         </section>
 
         {!isMobile && (
@@ -542,7 +642,7 @@ export default function FeedForm({
             <SolidButton
               size="large"
               className={styles.submitButton}
-              disabled={isDisabled || isSubmitting}
+              disabled={isDisabled || isSubmitting || isVerifying}
               loading={isSubmitting}
               onClick={handleSubmit}
             >

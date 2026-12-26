@@ -30,6 +30,8 @@ interface Feed {
   viewCount: number;
   createdAt: string | Date;
   albumId?: string;
+  isRestricted: boolean;
+  isPublic: boolean;
 }
 
 interface AlbumItem {
@@ -188,6 +190,8 @@ export default function FeedAlbumEditor({
                 key={feed.id}
                 variant="check"
                 imageUrl={feed.thumbnail}
+                isRestricted={feed.isRestricted}
+                isPrivate={!feed.isPublic}
                 title={feed.title}
                 nickname=""
                 likeCount={feed.likeCount}
