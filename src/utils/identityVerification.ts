@@ -14,6 +14,9 @@ const PENDING_KEY = "identity_verification_pending";
 
 export const IDENTITY_VERIFICATION_CALLBACK_PATH = "/identity-verification";
 
+export const KAKAO_UNSUPPORTED_DESCRIPTION =
+  "카카오 인증은 사용할 수 없어요. 다른 인증 수단을 선택해주세요.";
+
 interface PendingVerification {
   identityVerificationId: string;
   returnTo: string;
@@ -23,8 +26,7 @@ const ERROR_DESCRIPTIONS: Record<string, string> = {
   [VerifyIdentity409ResponseErrorCode.CI_TAKEN]: "이미 다른 계정에서 본인 인증한 정보예요.",
   [VerifyIdentity409ResponseErrorCode.CI_MISMATCH]:
     "처음 인증한 사람의 정보로만 다시 인증할 수 있어요.",
-  [VerifyIdentity422ResponseErrorCode.CI_NOT_PROVIDED]:
-    "카카오 인증은 사용할 수 없어요. 다른 인증 수단을 선택해주세요.",
+  [VerifyIdentity422ResponseErrorCode.CI_NOT_PROVIDED]: KAKAO_UNSUPPORTED_DESCRIPTION,
 };
 
 const DEFAULT_ERROR_DESCRIPTION = "인증 과정 중 오류가 발생했어요. 다시 시도해주세요.";

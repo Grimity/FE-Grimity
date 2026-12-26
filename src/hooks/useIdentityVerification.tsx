@@ -12,6 +12,7 @@ import ConfirmDialog from "@/components/common/PopUp/ConfirmDialog/ConfirmDialog
 
 import {
   getVerificationErrorDescription,
+  KAKAO_UNSUPPORTED_DESCRIPTION,
   requestIdentityVerification,
 } from "@/utils/identityVerification";
 
@@ -62,12 +63,16 @@ export function useIdentityVerification() {
     }
   };
 
-  const openVerification = ({ description, onVerified }: OpenVerificationOptions = {}) => {
+  const openVerification = ({
+    description = "정보가 변경될 경우 다시 인증할 수 있어요.",
+    onVerified,
+  }: OpenVerificationOptions = {}) => {
     openModal(
       (close) => (
         <ConfirmDialog
           title="본인 인증을 진행하시겠어요?"
-          description={description ?? "정보가 변경될 경우 다시 인증할 수 있어요."}
+          description={`${description}\n${KAKAO_UNSUPPORTED_DESCRIPTION}`}
+          showFullDescription
           confirmLabel="인증하기"
           cancelLabel="아니요"
           onConfirm={() => {
