@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useRouter } from "next/router";
 import { useQueryClient } from "@tanstack/react-query";
 
@@ -26,6 +27,7 @@ export function useIdentityVerification() {
   const queryClient = useQueryClient();
   const { openModal } = useModal();
   const { showToast } = useToast();
+  const [isVerifying, setIsVerifying] = useState(false);
 
   const showVerificationError = (error?: unknown) => {
     openModal(
@@ -53,13 +55,19 @@ export function useIdentityVerification() {
   };
 
   const startVerification = async (onVerified?: () => void | Promise<void>) => {
+    setIsVerifying(true);
     try {
-      const identityVerificationId = await requestIdentityVerification(router.asPath);
+      const identityVerificationId = await requestIdentityVerification(router.asPath, () =>
+        setIsVerifying(false),
+      );
       if (!identityVerificationId) return;
+      setIsVerifying(true);
       await completeVerification(identityVerificationId);
       await onVerified?.();
     } catch (error) {
       showVerificationError(error);
+    } finally {
+      setIsVerifying(false);
     }
   };
 
@@ -86,5 +94,5 @@ export function useIdentityVerification() {
     );
   };
 
-  return { openVerification, completeVerification, showVerificationError };
+  return { openVerification, completeVerification, showVerificationError, isVerifying };
 }

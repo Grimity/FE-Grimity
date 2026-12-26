@@ -11,6 +11,7 @@ import {
 import { CONFIG } from "@/config";
 
 const PENDING_KEY = "identity_verification_pending";
+const PAGE_LEAVE_GRACE_MS = 3000;
 
 export const IDENTITY_VERIFICATION_CALLBACK_PATH = "/identity-verification";
 
@@ -51,18 +52,52 @@ export function takePendingVerification(): PendingVerification | null {
   return stored ? (JSON.parse(stored) as PendingVerification) : null;
 }
 
-export async function requestIdentityVerification(returnTo: string): Promise<string | null> {
+function leavesPageToVerify() {
+  return window.matchMedia("(pointer: coarse)").matches;
+}
+
+function watchForStayOnPage(onStayedOnPage: () => void) {
+  const controller = new AbortController();
+  const notifyOnce = () => {
+    if (controller.signal.aborted) return;
+    controller.abort();
+    onStayedOnPage();
+  };
+  const startPageLeaveGracePeriod = () => setTimeout(notifyOnce, PAGE_LEAVE_GRACE_MS);
+  const startGracePeriodAfterLeavePromptCloses = () => setTimeout(startPageLeaveGracePeriod);
+
+  if (leavesPageToVerify()) {
+    window.addEventListener("beforeunload", startGracePeriodAfterLeavePromptCloses, {
+      signal: controller.signal,
+    });
+    window.addEventListener(
+      "pageshow",
+      (event) => {
+        if (event.persisted) notifyOnce();
+      },
+      { signal: controller.signal },
+    );
+  }
+
+  return () => controller.abort();
+}
+
+export async function requestIdentityVerification(
+  returnTo: string,
+  onStayedOnPage: () => void,
+): Promise<string | null> {
   const identityVerificationId = `identity-verification-${uuidv4()}`;
   const pending: PendingVerification = { identityVerificationId, returnTo };
   sessionStorage.setItem(PENDING_KEY, JSON.stringify(pending));
 
+  const stopWatching = watchForStayOnPage(onStayedOnPage);
   const response = await PortOne.requestIdentityVerification({
     storeId: CONFIG.PORTONE.STORE_ID,
     channelKey: CONFIG.PORTONE.CHANNEL_KEY,
     identityVerificationId,
     redirectUrl: `${window.location.origin}${IDENTITY_VERIFICATION_CALLBACK_PATH}`,
     bypass: { inicisUnified: { flgFixedUser: "N" } },
-  });
+  }).finally(stopWatching);
   if (!response) return null;
 
   sessionStorage.removeItem(PENDING_KEY);

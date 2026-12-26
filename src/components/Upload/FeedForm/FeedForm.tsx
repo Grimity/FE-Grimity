@@ -68,7 +68,7 @@ export default function FeedForm({
   const { showToast } = useToast();
   const { isMobile } = useDeviceStore();
   const { data: myData, refetch: refetchMyData } = useMyData();
-  const { openVerification } = useIdentityVerification();
+  const { openVerification, isVerifying } = useIdentityVerification();
 
   const cardSize = isMobile ? "md" : "lg";
 
@@ -482,11 +482,13 @@ export default function FeedForm({
       useUploadHeaderStore.getState().clear();
       return;
     }
-    useUploadHeaderStore
-      .getState()
-      .setHeader({ label: buttonText, disabled: isDisabled || isSubmitting, submit: handleSubmit });
+    useUploadHeaderStore.getState().setHeader({
+      label: buttonText,
+      disabled: isDisabled || isSubmitting || isVerifying,
+      submit: handleSubmit,
+    });
     return () => useUploadHeaderStore.getState().clear();
-  }, [isMobile, isDisabled, isSubmitting, buttonText, handleSubmit]);
+  }, [isMobile, isDisabled, isSubmitting, isVerifying, buttonText, handleSubmit]);
 
   const handleImageUpload = () => {
     fileInputRef.current?.click();
@@ -624,7 +626,12 @@ export default function FeedForm({
           <div className={styles.field}>
             <span className={styles.label}>19금</span>
             <label className={styles.option}>
-              <CheckBox role="checkbox" active={isAdult} onClick={handleAdultToggle} />
+              <CheckBox
+                role="checkbox"
+                active={isAdult}
+                disabled={isVerifying}
+                onClick={handleAdultToggle}
+              />
               19세 이상만 볼 수 있어요
             </label>
           </div>
@@ -635,7 +642,7 @@ export default function FeedForm({
             <SolidButton
               size="large"
               className={styles.submitButton}
-              disabled={isDisabled || isSubmitting}
+              disabled={isDisabled || isSubmitting || isVerifying}
               loading={isSubmitting}
               onClick={handleSubmit}
             >
