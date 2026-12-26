@@ -28,11 +28,12 @@ export function linkifyText(text: string): string {
   const linkedText = text.replace(URL_REGEX, (match) => {
     const url = trimTrailingPunctuation(match);
     const href = /^www\./i.test(url) ? `https://${url}` : url;
-    return `<a href="${href}" target="_blank" rel="noopener noreferrer" class="comment-link">${url}</a>${match.slice(url.length)}`;
+    return `<a href="${href}" target="_blank" rel="noopener noreferrer">${url}</a>${match.slice(url.length)}`;
   });
 
   return DOMPurify.sanitize(linkedText, {
     ALLOWED_TAGS: ["a"],
-    ALLOWED_ATTR: ["href", "target", "rel", "class"],
+    ALLOWED_ATTR: ["href", "target", "rel"],
+    ALLOW_DATA_ATTR: false,
   });
 }
