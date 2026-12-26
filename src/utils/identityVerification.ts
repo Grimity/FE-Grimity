@@ -59,6 +59,7 @@ export async function requestIdentityVerification(returnTo: string): Promise<str
     channelKey: CONFIG.PORTONE.CHANNEL_KEY,
     identityVerificationId,
     redirectUrl: `${window.location.origin}${IDENTITY_VERIFICATION_CALLBACK_PATH}`,
+    bypass: { inicisUnified: { flgFixedUser: "N" } },
   });
   if (!response) return null;
 
