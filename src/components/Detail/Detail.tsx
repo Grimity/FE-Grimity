@@ -284,7 +284,7 @@ export default function Detail({ id }: DetailProps) {
               {details.tags.length > 0 && (
                 <div className={styles.tags}>
                   {details.tags.map((tag, index) => (
-                    <Link href={`/search?tab=feed&keyword=${tag}`} key={index}>
+                    <Link href={`/search?tab=feed&keyword=${encodeURIComponent(tag)}`} key={index}>
                       <Tag size="md">{tag}</Tag>
                     </Link>
                   ))}
