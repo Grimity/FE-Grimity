@@ -3,6 +3,7 @@ import { useRouter } from "next/router";
 import { useQueryClient } from "@tanstack/react-query";
 
 import { meVerifyIdentity } from "@/api/generated/me/me";
+import { MY_INFO_QUERY_KEY } from "@/api/users/getMe";
 
 import { useModal } from "@/hooks/useModal";
 import { useToast } from "@/hooks/useToast";
@@ -29,7 +30,7 @@ export function useIdentityVerification() {
   const { showToast } = useToast();
   const [isVerifying, setIsVerifying] = useState(false);
 
-  const showVerificationError = (error?: unknown) => {
+  const showVerificationError = (error: unknown) => {
     openModal(
       (close) => (
         <Backdrop>
@@ -50,7 +51,8 @@ export function useIdentityVerification() {
   const completeVerification = async (identityVerificationId: string) => {
     await meVerifyIdentity({ identityVerificationId });
     queryClient.removeQueries({ type: "inactive" });
-    await queryClient.invalidateQueries();
+    void queryClient.invalidateQueries();
+    await queryClient.refetchQueries({ queryKey: MY_INFO_QUERY_KEY }, { cancelRefetch: false });
     showToast("본인 인증이 완료되었어요.", "success");
   };
 
