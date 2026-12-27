@@ -1,5 +1,5 @@
 import axiosInstance from "@/constants/baseurl";
-import type { CreateFeedRequest, IdResponse } from "@grimity/dto";
+import type { CreateFeedRequest, IdResponse } from "@/api/generated/model";
 export type { CreateFeedRequest, IdResponse };
 
 export async function postFeeds(data: CreateFeedRequest): Promise<IdResponse> {

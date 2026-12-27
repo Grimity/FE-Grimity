@@ -1,6 +1,6 @@
 import axiosInstance from "@/constants/baseurl";
 import { useInfiniteQuery } from "@tanstack/react-query";
-import { LatestFeedsResponse } from "@grimity/dto";
+import { LatestFeedsResponse } from "@/api/generated/model";
 
 export interface FeedsLatestRequest {
   size?: number;

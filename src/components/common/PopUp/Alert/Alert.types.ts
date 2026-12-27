@@ -6,6 +6,7 @@ export interface AlertProps {
   size?: AlertSize;
   title: string;
   contentText: string;
+  showFullContentText?: boolean;
   primaryLabel: string;
   onPrimary: () => void;
   primaryLoading?: boolean;

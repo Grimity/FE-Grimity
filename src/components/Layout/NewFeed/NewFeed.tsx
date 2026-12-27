@@ -64,6 +64,7 @@ export default function NewFeed({ isDetail = false }: NewFeedProps) {
                 key={feed.id}
                 variant="mainTitle"
                 imageUrl={feed.thumbnail}
+                isRestricted={feed.isRestricted}
                 title={feed.title}
                 nickname={
                   <AlbumAuthorNickname nickname={feed.author?.name ?? ""} authorUrl={authorUrl} />

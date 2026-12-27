@@ -11,4 +11,5 @@ export type SocialProvider = typeof SocialProvider[keyof typeof SocialProvider];
 export const SocialProvider = {
   KAKAO: 'KAKAO',
   GOOGLE: 'GOOGLE',
+  APPLE: 'APPLE',
 } as const;

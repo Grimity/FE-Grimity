@@ -105,6 +105,8 @@ Required in `.env.local`:
 - `NEXT_PUBLIC_IMAGE_URL` - Image CDN URL
 - `NEXT_PUBLIC_SERVICE_URL` - Frontend service URL
 - `NEXT_PUBLIC_GOOGLE_CLIENT_ID` - Google OAuth client ID
+- `NEXT_PUBLIC_PORTONE_STORE_ID` - PortOne store ID (identity verification)
+- `NEXT_PUBLIC_PORTONE_CHANNEL_KEY` - PortOne identity verification channel key
 
 ### Path Alias
 

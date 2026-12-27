@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { useAuthStore } from "@/states/authStore";
 import axiosInstance from "@/constants/baseurl";
-import { MyProfileResponse } from "@grimity/dto";
+import type { MyProfileResponse } from "@/api/generated/model";
 
 export const MY_INFO_QUERY_KEY = ["myInfo"];
 

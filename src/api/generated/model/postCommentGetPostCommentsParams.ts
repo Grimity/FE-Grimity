@@ -6,5 +6,5 @@
  */
 
 export type PostCommentGetPostCommentsParams = {
-postId: string;
+  postId: string;
 };

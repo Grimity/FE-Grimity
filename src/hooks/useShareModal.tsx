@@ -5,7 +5,9 @@ import { useNewModalStore } from "@/states/modalStore";
 import ShareModal from "@/components/ShareModal/ShareModal";
 import { ShareModalProps } from "@/components/ShareModal/ShareModal.types";
 import { serviceUrl } from "@/constants/serviceurl";
-import { DEFAULT_THUMBNAIL } from "@/constants/imageUrl";
+import { ADULT_ONLY_SHARE_IMAGE_URL, DEFAULT_THUMBNAIL } from "@/constants/imageUrl";
+
+const PRIVATE_FEED_SHARE_TITLE = "비공개 그림";
 
 type ShareConfig = Omit<ShareModalProps, "onClose">;
 
@@ -34,12 +36,25 @@ export function useShareModal() {
   );
 
   const shareFeed = useCallback(
-    ({ feedId, title, image }: { feedId: string; title: string; image?: string | null }) =>
+    ({
+      feedId,
+      title,
+      image,
+      isPublic,
+      isAdult,
+    }: {
+      feedId: string;
+      title: string;
+      image?: string | null;
+      isPublic: boolean;
+      isAdult: boolean;
+    }) =>
       openShare({
         shareTitle: "그림 공유",
         url: `${serviceUrl}/feeds/${feedId}`,
-        kakaoDescription: title,
-        kakaoImageUrl: image ?? DEFAULT_THUMBNAIL,
+        kakaoDescription: isPublic ? title : PRIVATE_FEED_SHARE_TITLE,
+        kakaoImageUrl:
+          !isPublic || isAdult ? ADULT_ONLY_SHARE_IMAGE_URL : (image ?? DEFAULT_THUMBNAIL),
         twitterText: "이 그림 어때요?",
       }),
     [openShare],

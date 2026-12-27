@@ -11,6 +11,12 @@ export interface FeedMetaResponse {
   thumbnail: string;
   likeCount: number;
   viewCount: number;
+  /** 19금 여부 */
+  isAdult: boolean;
+  /** 성인 인증이 필요해 가려진 상태. true면 이미지는 대체 이미지, 본문·태그는 빈 값 */
+  isRestricted: boolean;
+  /** 공개 여부. false면 제목 등 내용은 가려서 내려감 */
+  isPublic: boolean;
   content: string;
   createdAt: string;
   tags: string[];

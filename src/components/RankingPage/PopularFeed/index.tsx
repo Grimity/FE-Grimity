@@ -88,6 +88,7 @@ export default function PopularFeed() {
               key={feed.id}
               variant="mainTitle"
               imageUrl={feed.thumbnail}
+              isRestricted={feed.isRestricted}
               title={feed.title}
               nickname={
                 <AlbumAuthorNickname nickname={feed.author?.name ?? ""} authorUrl={authorUrl} />

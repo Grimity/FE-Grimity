@@ -120,6 +120,22 @@
   @include typo.label-1;
 }
 
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: spacing.$spacing-8 spacing.$spacing-20;
+}
+
+.option {
+  display: inline-flex;
+  align-items: center;
+  gap: spacing.$spacing-6;
+  cursor: pointer;
+  @include typo.label-1;
+  color: colors.$text-gray-bold;
+}
+
 .submitRow {
   display: flex;
   justify-content: center;

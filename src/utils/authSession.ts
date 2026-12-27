@@ -1,6 +1,6 @@
 import axios from "axios";
 import type { QueryClient } from "@tanstack/react-query";
-import type { MyProfileResponse } from "@grimity/dto";
+import type { MyProfileResponse } from "@/api/generated/model";
 
 import postLogout from "@/api/auth/postLogout";
 import { MY_INFO_QUERY_KEY } from "@/api/users/getMe";
@@ -166,6 +166,7 @@ export function verifySession(): Promise<void> {
 }
 
 export function startSession(queryClient: QueryClient, me: MyProfileResponse) {
+  queryClient.removeQueries({ type: "inactive" });
   queryClient.setQueryData(MY_INFO_QUERY_KEY, me);
   useChatStore.getState().setHasUnreadMessages(me.hasUnreadChatMessage);
   useAuthStore.getState().setUserId(me.id.toString());

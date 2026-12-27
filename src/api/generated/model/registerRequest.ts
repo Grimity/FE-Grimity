@@ -18,7 +18,7 @@ export interface RegisterRequest {
      */
   name: string;
   /**
-     * id필드말고 url 필드를 써주세요
+     * 보내지 않으면 서버가 `user_` + 영문 소문자·숫자 8자로 만듭니다(가입 후 변경 가능)
      * @minLength 2
      * @maxLength 20
      */

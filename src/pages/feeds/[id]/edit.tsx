@@ -22,7 +22,7 @@ export default function FeedEditPage() {
   return (
     <>
       <InitialPageMeta title={OGTitle} url={OGUrl} />
-      <EditFeeds id={id as string} />
+      <EditFeeds key={id as string} id={id as string} />
     </>
   );
 }

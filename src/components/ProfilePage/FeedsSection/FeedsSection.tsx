@@ -179,6 +179,8 @@ export default function FeedsSection({
                 key={`${feed.id}-${index}`}
                 variant="mainTitle"
                 imageUrl={feed.thumbnail}
+                isRestricted={feed.isRestricted}
+                isPrivate={!feed.isPublic}
                 title={feed.title}
                 nickname={authorName}
                 likeCount={feed.likeCount}

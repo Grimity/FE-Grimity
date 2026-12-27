@@ -23,6 +23,7 @@ import UserItem from "@/components/common/Cell/UserItem/UserItem";
 import Menu from "@/components/common/Navigation/Menu/Menu";
 import Counter from "@/components/common/Pagination/Counter/Counter";
 import ResponsiveImage from "@/components/ResponsiveImage/ResponsiveImage";
+import AdultOnlyNotice from "@/components/AdultOnlyNotice/AdultOnlyNotice";
 import ProfileCardPopover from "@/components/Layout/ProfileCardPopover/ProfileCardPopover";
 
 import { PATH_ROUTES } from "@/constants/routes";
@@ -181,7 +182,9 @@ export default function FollowingFeed({ feed }: FollowingFeedProps) {
               </div>
 
               <div className={styles.media} ref={mediaRef}>
-                {isMultiImage ? (
+                {feed.isRestricted ? (
+                  <AdultOnlyNotice />
+                ) : isMultiImage ? (
                   <div className={styles.imgView} style={{ aspectRatio }}>
                     <Swiper slidesPerView={1} spaceBetween={20} className={styles.swiper}>
                       {feed.cards.map((card, index) => (
@@ -217,32 +220,34 @@ export default function FollowingFeed({ feed }: FollowingFeedProps) {
               </div>
             </div>
 
-            <div className={styles.reaction}>
-              <TextButton
-                variant="assistive"
-                size="large"
-                onClick={handleLikeClick}
-                aria-label={isLiked ? "좋아요 취소" : "좋아요"}
-                iconLeft={
-                  <Icon
-                    name={isLiked ? "heart-fill" : "heart"}
-                    size={20}
-                    className={clsx(isLiked && styles.heartOn)}
-                  />
-                }
-              >
-                {likeCount}
-              </TextButton>
-              <TextButton
-                variant="assistive"
-                size="large"
-                href={detailHref}
-                aria-label="댓글 보기"
-                iconLeft={<Icon name="chat-round" size={20} />}
-              >
-                {feed.commentCount}
-              </TextButton>
-            </div>
+            {!feed.isRestricted && (
+              <div className={styles.reaction}>
+                <TextButton
+                  variant="assistive"
+                  size="large"
+                  onClick={handleLikeClick}
+                  aria-label={isLiked ? "좋아요 취소" : "좋아요"}
+                  iconLeft={
+                    <Icon
+                      name={isLiked ? "heart-fill" : "heart"}
+                      size={20}
+                      className={clsx(isLiked && styles.heartOn)}
+                    />
+                  }
+                >
+                  {likeCount}
+                </TextButton>
+                <TextButton
+                  variant="assistive"
+                  size="large"
+                  href={detailHref}
+                  aria-label="댓글 보기"
+                  iconLeft={<Icon name="chat-round" size={20} />}
+                >
+                  {feed.commentCount}
+                </TextButton>
+              </div>
+            )}
           </div>
         </div>
 

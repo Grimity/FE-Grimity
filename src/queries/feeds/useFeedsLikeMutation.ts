@@ -5,7 +5,7 @@ import type {
   FeedDetailResponse,
   FeedRankingsResponse,
   SearchedFeedsResponse,
-} from "@grimity/dto";
+} from "@/api/generated/model";
 
 interface LikeMutationParams {
   id: string;

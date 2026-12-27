@@ -92,6 +92,7 @@ export default function Ranking() {
                     variant={rank ? "rank" : "mainTitle"}
                     rank={rank}
                     imageUrl={feed.thumbnail}
+                    isRestricted={feed.isRestricted}
                     title={feed.title}
                     nickname={
                       <AlbumAuthorNickname

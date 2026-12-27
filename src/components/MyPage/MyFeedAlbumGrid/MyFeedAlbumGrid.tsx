@@ -1,6 +1,6 @@
 import { useRouter } from "next/router";
 import type { InfiniteData, UseInfiniteQueryResult } from "@tanstack/react-query";
-import { MyLikeFeedsResponse } from "@grimity/dto";
+import { MyLikeFeedsResponse } from "@/api/generated/model";
 
 import { useAuthStore } from "@/states/authStore";
 import { useFeedsLikeMutation } from "@/queries/feeds/useFeedsLikeMutation";
@@ -71,6 +71,7 @@ export default function MyFeedAlbumGrid({
             variant="mainTitle"
             linkHref={`${PATH_ROUTES.FEEDS}/${feed.id}`}
             imageUrl={feed.thumbnail}
+            isRestricted={feed.isRestricted}
             title={feed.title}
             nickname={feed.author?.name ?? ""}
             likeCount={feed.likeCount}

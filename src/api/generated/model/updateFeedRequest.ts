@@ -30,4 +30,8 @@ export interface UpdateFeedRequest {
   thumbnail: string;
   /** @nullable */
   albumId?: string | null;
+  /** 공개 여부. 생략하면 생성 시 공개, 수정 시 기존 값 유지 */
+  isPublic?: boolean;
+  /** 19금 여부. 성인 인증한 유저만 true 가능. 생략하면 생성 시 false, 수정 시 기존 값 유지 */
+  isAdult?: boolean;
 }

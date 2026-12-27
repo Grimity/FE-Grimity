@@ -12,6 +12,7 @@ export default function Alert({
   size = "md",
   title,
   contentText,
+  showFullContentText = false,
   primaryLabel,
   onPrimary,
   primaryLoading,
@@ -41,7 +42,10 @@ export default function Alert({
       <h2 id="alert-main" className={styles.mainText}>
         {title}
       </h2>
-      <p id="alert-desc" className={styles.description}>
+      <p
+        id="alert-desc"
+        className={clsx(styles.description, showFullContentText && styles.fullDescription)}
+      >
         {contentText}
       </p>
       <div className={styles.buttonContainer}>

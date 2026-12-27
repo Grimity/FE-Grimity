@@ -47,11 +47,13 @@ export const commissionCreate = (
 
 
 
-export const getCommissionCreateMutationOptions = <TError = ErrorResponse | VerifyIdentity422Response,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof commissionCreate>>, TError,{data: CreateCommissionRequest}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof commissionCreate>>, TError,{data: CreateCommissionRequest}, TContext> => {
+export const getCommissionCreateMutationKey = () => ['commissionCreate'] as const;
 
-const mutationKey = ['commissionCreate'];
+export const getCommissionCreateMutationOptions = <TError = ErrorResponse | VerifyIdentity422Response,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof commissionCreate>>, TError,CommissionCreateMutationVariables, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof commissionCreate>>, TError,CommissionCreateMutationVariables, TContext> => {
+
+const mutationKey = getCommissionCreateMutationKey();
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -61,7 +63,7 @@ const {mutation: mutationOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof commissionCreate>>, {data: CreateCommissionRequest}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof commissionCreate>>, CommissionCreateMutationVariables> = (props) => {
           const {data} = props ?? {};
 
           return  commissionCreate(data,)
@@ -77,16 +79,18 @@ const {mutation: mutationOptions} = options ?
     export type CommissionCreateMutationResult = NonNullable<Awaited<ReturnType<typeof commissionCreate>>>
     export type CommissionCreateMutationBody = CreateCommissionRequest
     export type CommissionCreateMutationError = ErrorResponse | VerifyIdentity422Response
+    export type CommissionCreateMutationVariables = {data: CreateCommissionRequest}
 
     /**
+ * 본인인증이 완료된 유저만 등록 가능. 미인증 시 422 NOT_VERIFIED 반환.
  * @summary 커미션 등록 (본인인증 필요)
  */
 export const useCommissionCreate = <TError = ErrorResponse | VerifyIdentity422Response,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof commissionCreate>>, TError,{data: CreateCommissionRequest}, TContext>, }
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof commissionCreate>>, TError,CommissionCreateMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof commissionCreate>>,
         TError,
-        {data: CreateCommissionRequest},
+        CommissionCreateMutationVariables,
         TContext
       > => {
       return useMutation(getCommissionCreateMutationOptions(options), queryClient);
@@ -113,11 +117,13 @@ export const commissionUpdate = (
 
 
 
-export const getCommissionUpdateMutationOptions = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof commissionUpdate>>, TError,{id: string;data: CreateCommissionRequest}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof commissionUpdate>>, TError,{id: string;data: CreateCommissionRequest}, TContext> => {
+export const getCommissionUpdateMutationKey = () => ['commissionUpdate'] as const;
 
-const mutationKey = ['commissionUpdate'];
+export const getCommissionUpdateMutationOptions = <TError = ErrorResponse,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof commissionUpdate>>, TError,CommissionUpdateMutationVariables, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof commissionUpdate>>, TError,CommissionUpdateMutationVariables, TContext> => {
+
+const mutationKey = getCommissionUpdateMutationKey();
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -127,7 +133,7 @@ const {mutation: mutationOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof commissionUpdate>>, {id: string;data: CreateCommissionRequest}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof commissionUpdate>>, CommissionUpdateMutationVariables> = (props) => {
           const {id,data} = props ?? {};
 
           return  commissionUpdate(id,data,)
@@ -143,16 +149,18 @@ const {mutation: mutationOptions} = options ?
     export type CommissionUpdateMutationResult = NonNullable<Awaited<ReturnType<typeof commissionUpdate>>>
     export type CommissionUpdateMutationBody = CreateCommissionRequest
     export type CommissionUpdateMutationError = ErrorResponse
+    export type CommissionUpdateMutationVariables = {id: string;data: CreateCommissionRequest}
 
     /**
+ * 본인 소유 커미션을 전체 덮어쓰기로 수정. tags/questions/images/isPublic 모두 body 값으로 교체됨. 미존재/타인 소유/삭제된 커미션이면 404.
  * @summary 커미션 수정 (전체 덮어쓰기)
  */
 export const useCommissionUpdate = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof commissionUpdate>>, TError,{id: string;data: CreateCommissionRequest}, TContext>, }
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof commissionUpdate>>, TError,CommissionUpdateMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof commissionUpdate>>,
         TError,
-        {id: string;data: CreateCommissionRequest},
+        CommissionUpdateMutationVariables,
         TContext
       > => {
       return useMutation(getCommissionUpdateMutationOptions(options), queryClient);
@@ -176,11 +184,13 @@ export const commissionDelete = (
 
 
 
-export const getCommissionDeleteMutationOptions = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof commissionDelete>>, TError,{id: string}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof commissionDelete>>, TError,{id: string}, TContext> => {
+export const getCommissionDeleteMutationKey = () => ['commissionDelete'] as const;
 
-const mutationKey = ['commissionDelete'];
+export const getCommissionDeleteMutationOptions = <TError = ErrorResponse,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof commissionDelete>>, TError,CommissionDeleteMutationVariables, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof commissionDelete>>, TError,CommissionDeleteMutationVariables, TContext> => {
+
+const mutationKey = getCommissionDeleteMutationKey();
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -190,7 +200,7 @@ const {mutation: mutationOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof commissionDelete>>, {id: string}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof commissionDelete>>, CommissionDeleteMutationVariables> = (props) => {
           const {id} = props ?? {};
 
           return  commissionDelete(id,)
@@ -206,16 +216,18 @@ const {mutation: mutationOptions} = options ?
     export type CommissionDeleteMutationResult = NonNullable<Awaited<ReturnType<typeof commissionDelete>>>
 
     export type CommissionDeleteMutationError = ErrorResponse
+    export type CommissionDeleteMutationVariables = {id: string}
 
     /**
+ * 본인 소유 커미션을 삭제 처리(deletedAt 세팅). 진행 중인 거래는 보존됨. 미존재/타인 소유/이미 삭제된 커미션이면 404.
  * @summary 커미션 삭제 (soft delete)
  */
 export const useCommissionDelete = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof commissionDelete>>, TError,{id: string}, TContext>, }
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof commissionDelete>>, TError,CommissionDeleteMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof commissionDelete>>,
         TError,
-        {id: string},
+        CommissionDeleteMutationVariables,
         TContext
       > => {
       return useMutation(getCommissionDeleteMutationOptions(options), queryClient);

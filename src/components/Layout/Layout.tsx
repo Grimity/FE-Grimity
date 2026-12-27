@@ -74,6 +74,7 @@ const SUB_SEARCH_HIDDEN_ROUTES = [
 const EDITOR_GNB_ROUTES = ["/board/write", "/posts/[id]/edit"];
 const SETTINGS_GNB_TITLES: Record<string, string> = {
   "/settings": "설정",
+  "/settings/identity-verification": "본인 인증",
   ...Object.fromEntries(SETTINGS_NAV_ITEMS.map((i) => [i.path, i.label])),
 };
 export default function Layout({ children }: LayoutProps) {

@@ -193,6 +193,9 @@ importers:
 
   .:
     dependencies:
+      '@portone/browser-sdk':
+        specifier: ^0.2.3
+        version: 0.2.3
       '@react-oauth/google':
         specifier: ^0.12.1
         version: 0.12.2(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
@@ -2005,6 +2008,9 @@ packages:
         optional: true
       webpack-plugin-serve:
         optional: true
+
+  '@portone/browser-sdk@0.2.3':
+    resolution: {integrity: sha512-IwNYqz0Z4ebl3i1JpR6M62Z+nZLCllhK8eyFvDr95JC1qW/ZY1gztVQaqzBoqnrWiPZQpf/+vgvDL8XDaULriA==}
 
   '@react-oauth/google@0.12.2':
     resolution: {integrity: sha512-d1GVm2uD4E44EJft2RbKtp8Z1fp/gK8Lb6KHgs3pHlM0PxCXGLaq8LLYQYENnN4xPWO1gkL4apBtlPKzpLvZwg==}
@@ -6948,6 +6954,8 @@ snapshots:
     optionalDependencies:
       type-fest: 2.19.0
       webpack-hot-middleware: 2.26.1
+
+  '@portone/browser-sdk@0.2.3': {}
 
   '@react-oauth/google@0.12.2(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
     dependencies:

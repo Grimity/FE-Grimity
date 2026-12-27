@@ -117,6 +117,8 @@ export default function Author({ authorId, authorUrl }: AuthorProps) {
                 <Album
                   variant="mainTitle"
                   imageUrl={feed.thumbnail}
+                  isRestricted={feed.isRestricted}
+                  isPrivate={!feed.isPublic}
                   title={feed.title}
                   nickname={<AlbumAuthorNickname nickname={userData.name} authorUrl={authorUrl} />}
                   likeCount={feed.likeCount}

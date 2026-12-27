@@ -1,6 +1,6 @@
 import axiosInstance from "@/constants/baseurl";
 import { useInfiniteQuery } from "@tanstack/react-query";
-import { SearchedFeedsResponse } from "@grimity/dto";
+import { SearchedFeedsResponse } from "@/api/generated/model";
 
 export interface FeedSearchRequest {
   sort?: "latest" | "popular";

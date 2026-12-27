@@ -14,6 +14,7 @@
     "api:check": "orval && git diff --exit-code -- src/api/generated"
   },
   "dependencies": {
+    "@portone/browser-sdk": "^0.2.3",
     "@react-oauth/google": "^0.12.1",
     "@tanstack/react-query": "^5.64.1",
     "@tinymce/tinymce-react": "^6.3.1",

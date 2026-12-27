@@ -83,11 +83,13 @@ export const userCheckName = (
 
 
 
-export const getUserCheckNameMutationOptions = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof userCheckName>>, TError,{data: CheckNameRequest}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof userCheckName>>, TError,{data: CheckNameRequest}, TContext> => {
+export const getUserCheckNameMutationKey = () => ['userCheckName'] as const;
 
-const mutationKey = ['userCheckName'];
+export const getUserCheckNameMutationOptions = <TError = ErrorResponse,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof userCheckName>>, TError,UserCheckNameMutationVariables, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof userCheckName>>, TError,UserCheckNameMutationVariables, TContext> => {
+
+const mutationKey = getUserCheckNameMutationKey();
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -97,7 +99,7 @@ const {mutation: mutationOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof userCheckName>>, {data: CheckNameRequest}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof userCheckName>>, UserCheckNameMutationVariables> = (props) => {
           const {data} = props ?? {};
 
           return  userCheckName(data,)
@@ -113,16 +115,15 @@ const {mutation: mutationOptions} = options ?
     export type UserCheckNameMutationResult = NonNullable<Awaited<ReturnType<typeof userCheckName>>>
     export type UserCheckNameMutationBody = CheckNameRequest
     export type UserCheckNameMutationError = ErrorResponse
+    export type UserCheckNameMutationVariables = {data: CheckNameRequest}
 
-    /**
- * @summary 닉네임 중복 체크
- */
+    /** @summary 닉네임 중복 체크 */
 export const useUserCheckName = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof userCheckName>>, TError,{data: CheckNameRequest}, TContext>, }
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof userCheckName>>, TError,UserCheckNameMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof userCheckName>>,
         TError,
-        {data: CheckNameRequest},
+        UserCheckNameMutationVariables,
         TContext
       > => {
       return useMutation(getUserCheckNameMutationOptions(options), queryClient);
@@ -175,6 +176,7 @@ export type UserSearchUserQueryResult = NonNullable<Awaited<ReturnType<typeof us
 export type UserSearchUserQueryError = ErrorResponse
 
 
+/** @summary 유저 검색 */
 export function useUserSearchUser<TData = Awaited<ReturnType<typeof userSearchUser>>, TError = ErrorResponse>(
  params: UserSearchUserParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof userSearchUser>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -185,6 +187,7 @@ export function useUserSearchUser<TData = Awaited<ReturnType<typeof userSearchUs
       >, }
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary 유저 검색 */
 export function useUserSearchUser<TData = Awaited<ReturnType<typeof userSearchUser>>, TError = ErrorResponse>(
  params: UserSearchUserParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof userSearchUser>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -195,14 +198,12 @@ export function useUserSearchUser<TData = Awaited<ReturnType<typeof userSearchUs
       >, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary 유저 검색 */
 export function useUserSearchUser<TData = Awaited<ReturnType<typeof userSearchUser>>, TError = ErrorResponse>(
  params: UserSearchUserParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof userSearchUser>>, TError, TData>>, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary 유저 검색
- */
-
+/** @summary 유저 검색 */
 export function useUserSearchUser<TData = Awaited<ReturnType<typeof userSearchUser>>, TError = ErrorResponse>(
  params: UserSearchUserParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof userSearchUser>>, TError, TData>>, }
  , queryClient?: QueryClient
@@ -267,6 +268,7 @@ export type UserGetPopularUsersQueryResult = NonNullable<Awaited<ReturnType<type
 export type UserGetPopularUsersQueryError = ErrorResponse
 
 
+/** @summary 인기 유저 조회 */
 export function useUserGetPopularUsers<TData = Awaited<ReturnType<typeof userGetPopularUsers>>, TError = ErrorResponse>(
   options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof userGetPopularUsers>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -277,6 +279,7 @@ export function useUserGetPopularUsers<TData = Awaited<ReturnType<typeof userGet
       >, }
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary 인기 유저 조회 */
 export function useUserGetPopularUsers<TData = Awaited<ReturnType<typeof userGetPopularUsers>>, TError = ErrorResponse>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof userGetPopularUsers>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -287,14 +290,12 @@ export function useUserGetPopularUsers<TData = Awaited<ReturnType<typeof userGet
       >, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary 인기 유저 조회 */
 export function useUserGetPopularUsers<TData = Awaited<ReturnType<typeof userGetPopularUsers>>, TError = ErrorResponse>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof userGetPopularUsers>>, TError, TData>>, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary 인기 유저 조회
- */
-
+/** @summary 인기 유저 조회 */
 export function useUserGetPopularUsers<TData = Awaited<ReturnType<typeof userGetPopularUsers>>, TError = ErrorResponse>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof userGetPopularUsers>>, TError, TData>>, }
  , queryClient?: QueryClient
@@ -359,6 +360,7 @@ export type UserGetProfileByUrlQueryResult = NonNullable<Awaited<ReturnType<type
 export type UserGetProfileByUrlQueryError = ErrorResponse
 
 
+/** @summary url로 유저 정보 조회 - Optional Guard */
 export function useUserGetProfileByUrl<TData = Awaited<ReturnType<typeof userGetProfileByUrl>>, TError = ErrorResponse>(
  url: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof userGetProfileByUrl>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -369,6 +371,7 @@ export function useUserGetProfileByUrl<TData = Awaited<ReturnType<typeof userGet
       >, }
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary url로 유저 정보 조회 - Optional Guard */
 export function useUserGetProfileByUrl<TData = Awaited<ReturnType<typeof userGetProfileByUrl>>, TError = ErrorResponse>(
  url: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof userGetProfileByUrl>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -379,14 +382,12 @@ export function useUserGetProfileByUrl<TData = Awaited<ReturnType<typeof userGet
       >, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary url로 유저 정보 조회 - Optional Guard */
 export function useUserGetProfileByUrl<TData = Awaited<ReturnType<typeof userGetProfileByUrl>>, TError = ErrorResponse>(
  url: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof userGetProfileByUrl>>, TError, TData>>, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary url로 유저 정보 조회 - Optional Guard
- */
-
+/** @summary url로 유저 정보 조회 - Optional Guard */
 export function useUserGetProfileByUrl<TData = Awaited<ReturnType<typeof userGetProfileByUrl>>, TError = ErrorResponse>(
  url: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof userGetProfileByUrl>>, TError, TData>>, }
  , queryClient?: QueryClient
@@ -451,6 +452,7 @@ export type UserGetMetaByUrlQueryResult = NonNullable<Awaited<ReturnType<typeof 
 export type UserGetMetaByUrlQueryError = ErrorResponse
 
 
+/** @summary url로 유저 메타데이터 조회 */
 export function useUserGetMetaByUrl<TData = Awaited<ReturnType<typeof userGetMetaByUrl>>, TError = ErrorResponse>(
  url: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof userGetMetaByUrl>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -461,6 +463,7 @@ export function useUserGetMetaByUrl<TData = Awaited<ReturnType<typeof userGetMet
       >, }
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary url로 유저 메타데이터 조회 */
 export function useUserGetMetaByUrl<TData = Awaited<ReturnType<typeof userGetMetaByUrl>>, TError = ErrorResponse>(
  url: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof userGetMetaByUrl>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -471,14 +474,12 @@ export function useUserGetMetaByUrl<TData = Awaited<ReturnType<typeof userGetMet
       >, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary url로 유저 메타데이터 조회 */
 export function useUserGetMetaByUrl<TData = Awaited<ReturnType<typeof userGetMetaByUrl>>, TError = ErrorResponse>(
  url: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof userGetMetaByUrl>>, TError, TData>>, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary url로 유저 메타데이터 조회
- */
-
+/** @summary url로 유저 메타데이터 조회 */
 export function useUserGetMetaByUrl<TData = Awaited<ReturnType<typeof userGetMetaByUrl>>, TError = ErrorResponse>(
  url: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof userGetMetaByUrl>>, TError, TData>>, }
  , queryClient?: QueryClient
@@ -543,6 +544,7 @@ export type UserGetUserByIdQueryResult = NonNullable<Awaited<ReturnType<typeof u
 export type UserGetUserByIdQueryError = ErrorResponse
 
 
+/** @summary 유저 정보 조회 - Optional Guard */
 export function useUserGetUserById<TData = Awaited<ReturnType<typeof userGetUserById>>, TError = ErrorResponse>(
  id: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof userGetUserById>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -553,6 +555,7 @@ export function useUserGetUserById<TData = Awaited<ReturnType<typeof userGetUser
       >, }
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary 유저 정보 조회 - Optional Guard */
 export function useUserGetUserById<TData = Awaited<ReturnType<typeof userGetUserById>>, TError = ErrorResponse>(
  id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof userGetUserById>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -563,14 +566,12 @@ export function useUserGetUserById<TData = Awaited<ReturnType<typeof userGetUser
       >, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary 유저 정보 조회 - Optional Guard */
 export function useUserGetUserById<TData = Awaited<ReturnType<typeof userGetUserById>>, TError = ErrorResponse>(
  id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof userGetUserById>>, TError, TData>>, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary 유저 정보 조회 - Optional Guard
- */
-
+/** @summary 유저 정보 조회 - Optional Guard */
 export function useUserGetUserById<TData = Awaited<ReturnType<typeof userGetUserById>>, TError = ErrorResponse>(
  id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof userGetUserById>>, TError, TData>>, }
  , queryClient?: QueryClient
@@ -635,6 +636,7 @@ export type UserGetMetaQueryResult = NonNullable<Awaited<ReturnType<typeof userG
 export type UserGetMetaQueryError = ErrorResponse
 
 
+/** @summary 유저 메타데이터 조회 */
 export function useUserGetMeta<TData = Awaited<ReturnType<typeof userGetMeta>>, TError = ErrorResponse>(
  id: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof userGetMeta>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -645,6 +647,7 @@ export function useUserGetMeta<TData = Awaited<ReturnType<typeof userGetMeta>>, 
       >, }
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary 유저 메타데이터 조회 */
 export function useUserGetMeta<TData = Awaited<ReturnType<typeof userGetMeta>>, TError = ErrorResponse>(
  id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof userGetMeta>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -655,14 +658,12 @@ export function useUserGetMeta<TData = Awaited<ReturnType<typeof userGetMeta>>, 
       >, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary 유저 메타데이터 조회 */
 export function useUserGetMeta<TData = Awaited<ReturnType<typeof userGetMeta>>, TError = ErrorResponse>(
  id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof userGetMeta>>, TError, TData>>, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary 유저 메타데이터 조회
- */
-
+/** @summary 유저 메타데이터 조회 */
 export function useUserGetMeta<TData = Awaited<ReturnType<typeof userGetMeta>>, TError = ErrorResponse>(
  id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof userGetMeta>>, TError, TData>>, }
  , queryClient?: QueryClient
@@ -738,6 +739,7 @@ export type UserGetFeedsInfiniteQueryResult = NonNullable<Awaited<ReturnType<typ
 export type UserGetFeedsInfiniteQueryError = ErrorResponse
 
 
+/** @summary 유저별 피드 조회 - Optional Guard */
 export function useUserGetFeedsInfinite<TData = InfiniteData<Awaited<ReturnType<typeof userGetFeeds>>, UserGetFeedsParams['cursor']>, TError = ErrorResponse>(
  id: string,
     params: undefined |  UserGetFeedsParams, options: { query:Partial<UseInfiniteQueryOptions<Awaited<ReturnType<typeof userGetFeeds>>, TError, TData, QueryKey, UserGetFeedsParams['cursor']>> & Pick<
@@ -749,6 +751,7 @@ export function useUserGetFeedsInfinite<TData = InfiniteData<Awaited<ReturnType<
       >, }
  , queryClient?: QueryClient
   ):  DefinedUseInfiniteQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary 유저별 피드 조회 - Optional Guard */
 export function useUserGetFeedsInfinite<TData = InfiniteData<Awaited<ReturnType<typeof userGetFeeds>>, UserGetFeedsParams['cursor']>, TError = ErrorResponse>(
  id: string,
     params?: UserGetFeedsParams, options?: { query?:Partial<UseInfiniteQueryOptions<Awaited<ReturnType<typeof userGetFeeds>>, TError, TData, QueryKey, UserGetFeedsParams['cursor']>> & Pick<
@@ -760,15 +763,13 @@ export function useUserGetFeedsInfinite<TData = InfiniteData<Awaited<ReturnType<
       >, }
  , queryClient?: QueryClient
   ):  UseInfiniteQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary 유저별 피드 조회 - Optional Guard */
 export function useUserGetFeedsInfinite<TData = InfiniteData<Awaited<ReturnType<typeof userGetFeeds>>, UserGetFeedsParams['cursor']>, TError = ErrorResponse>(
  id: string,
     params?: UserGetFeedsParams, options?: { query?:Partial<UseInfiniteQueryOptions<Awaited<ReturnType<typeof userGetFeeds>>, TError, TData, QueryKey, UserGetFeedsParams['cursor']>>, }
  , queryClient?: QueryClient
   ):  UseInfiniteQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary 유저별 피드 조회 - Optional Guard
- */
-
+/** @summary 유저별 피드 조회 - Optional Guard */
 export function useUserGetFeedsInfinite<TData = InfiniteData<Awaited<ReturnType<typeof userGetFeeds>>, UserGetFeedsParams['cursor']>, TError = ErrorResponse>(
  id: string,
     params?: UserGetFeedsParams, options?: { query?:Partial<UseInfiniteQueryOptions<Awaited<ReturnType<typeof userGetFeeds>>, TError, TData, QueryKey, UserGetFeedsParams['cursor']>>, }
@@ -810,6 +811,7 @@ export type UserGetFeedsQueryResult = NonNullable<Awaited<ReturnType<typeof user
 export type UserGetFeedsQueryError = ErrorResponse
 
 
+/** @summary 유저별 피드 조회 - Optional Guard */
 export function useUserGetFeeds<TData = Awaited<ReturnType<typeof userGetFeeds>>, TError = ErrorResponse>(
  id: string,
     params: undefined |  UserGetFeedsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof userGetFeeds>>, TError, TData>> & Pick<
@@ -821,6 +823,7 @@ export function useUserGetFeeds<TData = Awaited<ReturnType<typeof userGetFeeds>>
       >, }
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary 유저별 피드 조회 - Optional Guard */
 export function useUserGetFeeds<TData = Awaited<ReturnType<typeof userGetFeeds>>, TError = ErrorResponse>(
  id: string,
     params?: UserGetFeedsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof userGetFeeds>>, TError, TData>> & Pick<
@@ -832,15 +835,13 @@ export function useUserGetFeeds<TData = Awaited<ReturnType<typeof userGetFeeds>>
       >, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary 유저별 피드 조회 - Optional Guard */
 export function useUserGetFeeds<TData = Awaited<ReturnType<typeof userGetFeeds>>, TError = ErrorResponse>(
  id: string,
     params?: UserGetFeedsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof userGetFeeds>>, TError, TData>>, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary 유저별 피드 조회 - Optional Guard
- */
-
+/** @summary 유저별 피드 조회 - Optional Guard */
 export function useUserGetFeeds<TData = Awaited<ReturnType<typeof userGetFeeds>>, TError = ErrorResponse>(
  id: string,
     params?: UserGetFeedsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof userGetFeeds>>, TError, TData>>, }
@@ -910,6 +911,7 @@ export type UserGetPostsQueryResult = NonNullable<Awaited<ReturnType<typeof user
 export type UserGetPostsQueryError = ErrorResponse
 
 
+/** @summary 유저별 게시글 조회 - 일관성을 위해서 경로는 이렇게하지만 accT는 있어야합니다 */
 export function useUserGetPosts<TData = Awaited<ReturnType<typeof userGetPosts>>, TError = ErrorResponse>(
  id: string,
     params: undefined |  UserGetPostsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof userGetPosts>>, TError, TData>> & Pick<
@@ -921,6 +923,7 @@ export function useUserGetPosts<TData = Awaited<ReturnType<typeof userGetPosts>>
       >, }
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary 유저별 게시글 조회 - 일관성을 위해서 경로는 이렇게하지만 accT는 있어야합니다 */
 export function useUserGetPosts<TData = Awaited<ReturnType<typeof userGetPosts>>, TError = ErrorResponse>(
  id: string,
     params?: UserGetPostsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof userGetPosts>>, TError, TData>> & Pick<
@@ -932,15 +935,13 @@ export function useUserGetPosts<TData = Awaited<ReturnType<typeof userGetPosts>>
       >, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary 유저별 게시글 조회 - 일관성을 위해서 경로는 이렇게하지만 accT는 있어야합니다 */
 export function useUserGetPosts<TData = Awaited<ReturnType<typeof userGetPosts>>, TError = ErrorResponse>(
  id: string,
     params?: UserGetPostsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof userGetPosts>>, TError, TData>>, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary 유저별 게시글 조회 - 일관성을 위해서 경로는 이렇게하지만 accT는 있어야합니다
- */
-
+/** @summary 유저별 게시글 조회 - 일관성을 위해서 경로는 이렇게하지만 accT는 있어야합니다 */
 export function useUserGetPosts<TData = Awaited<ReturnType<typeof userGetPosts>>, TError = ErrorResponse>(
  id: string,
     params?: UserGetPostsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof userGetPosts>>, TError, TData>>, }
@@ -1006,6 +1007,7 @@ export type UserGetUserCommissionNoticeQueryResult = NonNullable<Awaited<ReturnT
 export type UserGetUserCommissionNoticeQueryError = ErrorResponse
 
 
+/** @summary 유저의 커미션 공지 조회 */
 export function useUserGetUserCommissionNotice<TData = Awaited<ReturnType<typeof userGetUserCommissionNotice>>, TError = ErrorResponse>(
  id: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof userGetUserCommissionNotice>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -1016,6 +1018,7 @@ export function useUserGetUserCommissionNotice<TData = Awaited<ReturnType<typeof
       >, }
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary 유저의 커미션 공지 조회 */
 export function useUserGetUserCommissionNotice<TData = Awaited<ReturnType<typeof userGetUserCommissionNotice>>, TError = ErrorResponse>(
  id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof userGetUserCommissionNotice>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -1026,14 +1029,12 @@ export function useUserGetUserCommissionNotice<TData = Awaited<ReturnType<typeof
       >, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary 유저의 커미션 공지 조회 */
 export function useUserGetUserCommissionNotice<TData = Awaited<ReturnType<typeof userGetUserCommissionNotice>>, TError = ErrorResponse>(
  id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof userGetUserCommissionNotice>>, TError, TData>>, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary 유저의 커미션 공지 조회
- */
-
+/** @summary 유저의 커미션 공지 조회 */
 export function useUserGetUserCommissionNotice<TData = Awaited<ReturnType<typeof userGetUserCommissionNotice>>, TError = ErrorResponse>(
  id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof userGetUserCommissionNotice>>, TError, TData>>, }
  , queryClient?: QueryClient
@@ -1069,11 +1070,13 @@ export const userFollow = (
 
 
 
-export const getUserFollowMutationOptions = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof userFollow>>, TError,{id: string}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof userFollow>>, TError,{id: string}, TContext> => {
+export const getUserFollowMutationKey = () => ['userFollow'] as const;
 
-const mutationKey = ['userFollow'];
+export const getUserFollowMutationOptions = <TError = ErrorResponse,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof userFollow>>, TError,UserFollowMutationVariables, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof userFollow>>, TError,UserFollowMutationVariables, TContext> => {
+
+const mutationKey = getUserFollowMutationKey();
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -1083,7 +1086,7 @@ const {mutation: mutationOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof userFollow>>, {id: string}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof userFollow>>, UserFollowMutationVariables> = (props) => {
           const {id} = props ?? {};
 
           return  userFollow(id,)
@@ -1099,16 +1102,15 @@ const {mutation: mutationOptions} = options ?
     export type UserFollowMutationResult = NonNullable<Awaited<ReturnType<typeof userFollow>>>
 
     export type UserFollowMutationError = ErrorResponse
+    export type UserFollowMutationVariables = {id: string}
 
-    /**
- * @summary 팔로우
- */
+    /** @summary 팔로우 */
 export const useUserFollow = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof userFollow>>, TError,{id: string}, TContext>, }
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof userFollow>>, TError,UserFollowMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof userFollow>>,
         TError,
-        {id: string},
+        UserFollowMutationVariables,
         TContext
       > => {
       return useMutation(getUserFollowMutationOptions(options), queryClient);
@@ -1131,11 +1133,13 @@ export const userUnfollow = (
 
 
 
-export const getUserUnfollowMutationOptions = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof userUnfollow>>, TError,{id: string}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof userUnfollow>>, TError,{id: string}, TContext> => {
+export const getUserUnfollowMutationKey = () => ['userUnfollow'] as const;
 
-const mutationKey = ['userUnfollow'];
+export const getUserUnfollowMutationOptions = <TError = ErrorResponse,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof userUnfollow>>, TError,UserUnfollowMutationVariables, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof userUnfollow>>, TError,UserUnfollowMutationVariables, TContext> => {
+
+const mutationKey = getUserUnfollowMutationKey();
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -1145,7 +1149,7 @@ const {mutation: mutationOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof userUnfollow>>, {id: string}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof userUnfollow>>, UserUnfollowMutationVariables> = (props) => {
           const {id} = props ?? {};
 
           return  userUnfollow(id,)
@@ -1161,16 +1165,15 @@ const {mutation: mutationOptions} = options ?
     export type UserUnfollowMutationResult = NonNullable<Awaited<ReturnType<typeof userUnfollow>>>
 
     export type UserUnfollowMutationError = ErrorResponse
+    export type UserUnfollowMutationVariables = {id: string}
 
-    /**
- * @summary 언팔로우
- */
+    /** @summary 언팔로우 */
 export const useUserUnfollow = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof userUnfollow>>, TError,{id: string}, TContext>, }
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof userUnfollow>>, TError,UserUnfollowMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof userUnfollow>>,
         TError,
-        {id: string},
+        UserUnfollowMutationVariables,
         TContext
       > => {
       return useMutation(getUserUnfollowMutationOptions(options), queryClient);
@@ -1193,11 +1196,13 @@ export const userBlock = (
 
 
 
-export const getUserBlockMutationOptions = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof userBlock>>, TError,{id: string}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof userBlock>>, TError,{id: string}, TContext> => {
+export const getUserBlockMutationKey = () => ['userBlock'] as const;
 
-const mutationKey = ['userBlock'];
+export const getUserBlockMutationOptions = <TError = ErrorResponse,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof userBlock>>, TError,UserBlockMutationVariables, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof userBlock>>, TError,UserBlockMutationVariables, TContext> => {
+
+const mutationKey = getUserBlockMutationKey();
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -1207,7 +1212,7 @@ const {mutation: mutationOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof userBlock>>, {id: string}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof userBlock>>, UserBlockMutationVariables> = (props) => {
           const {id} = props ?? {};
 
           return  userBlock(id,)
@@ -1223,16 +1228,15 @@ const {mutation: mutationOptions} = options ?
     export type UserBlockMutationResult = NonNullable<Awaited<ReturnType<typeof userBlock>>>
 
     export type UserBlockMutationError = ErrorResponse
+    export type UserBlockMutationVariables = {id: string}
 
-    /**
- * @summary 차단
- */
+    /** @summary 차단 */
 export const useUserBlock = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof userBlock>>, TError,{id: string}, TContext>, }
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof userBlock>>, TError,UserBlockMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof userBlock>>,
         TError,
-        {id: string},
+        UserBlockMutationVariables,
         TContext
       > => {
       return useMutation(getUserBlockMutationOptions(options), queryClient);
@@ -1255,11 +1259,13 @@ export const userUnblock = (
 
 
 
-export const getUserUnblockMutationOptions = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof userUnblock>>, TError,{id: string}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof userUnblock>>, TError,{id: string}, TContext> => {
+export const getUserUnblockMutationKey = () => ['userUnblock'] as const;
 
-const mutationKey = ['userUnblock'];
+export const getUserUnblockMutationOptions = <TError = ErrorResponse,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof userUnblock>>, TError,UserUnblockMutationVariables, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof userUnblock>>, TError,UserUnblockMutationVariables, TContext> => {
+
+const mutationKey = getUserUnblockMutationKey();
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -1269,7 +1275,7 @@ const {mutation: mutationOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof userUnblock>>, {id: string}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof userUnblock>>, UserUnblockMutationVariables> = (props) => {
           const {id} = props ?? {};
 
           return  userUnblock(id,)
@@ -1285,16 +1291,15 @@ const {mutation: mutationOptions} = options ?
     export type UserUnblockMutationResult = NonNullable<Awaited<ReturnType<typeof userUnblock>>>
 
     export type UserUnblockMutationError = ErrorResponse
+    export type UserUnblockMutationVariables = {id: string}
 
-    /**
- * @summary 차단 풀기
- */
+    /** @summary 차단 풀기 */
 export const useUserUnblock = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof userUnblock>>, TError,{id: string}, TContext>, }
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof userUnblock>>, TError,UserUnblockMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof userUnblock>>,
         TError,
-        {id: string},
+        UserUnblockMutationVariables,
         TContext
       > => {
       return useMutation(getUserUnblockMutationOptions(options), queryClient);

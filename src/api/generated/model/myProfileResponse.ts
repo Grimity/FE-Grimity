@@ -27,4 +27,6 @@ export interface MyProfileResponse {
   followerCount: number;
   followingCount: number;
   isVerified: boolean;
+  /** 본인인증한 생년월일 기준 성인(연 19세 이상) 여부 */
+  isAdult: boolean;
 }

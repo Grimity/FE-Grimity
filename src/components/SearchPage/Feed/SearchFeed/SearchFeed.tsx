@@ -75,6 +75,7 @@ export default function SearchFeed() {
                   key={feed.id}
                   variant="mainTitle"
                   imageUrl={feed.thumbnail}
+                  isRestricted={feed.isRestricted}
                   title={<SearchHighlightText text={feed.title} keyword={keyword} />}
                   nickname={
                     <AlbumAuthorNickname nickname={feed.author?.name ?? ""} authorUrl={authorUrl} />

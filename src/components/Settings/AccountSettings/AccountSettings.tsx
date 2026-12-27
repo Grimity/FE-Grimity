@@ -10,6 +10,7 @@ import { useNewModalStore } from "@/states/modalStore";
 
 import { useLogout } from "@/hooks/useLogout";
 import { useToast } from "@/hooks/useToast";
+import { useIdentityVerification } from "@/hooks/useIdentityVerification";
 
 import { endSession } from "@/utils/authSession";
 
@@ -28,6 +29,7 @@ export default function AccountSettings() {
   const openNewModal = useNewModalStore((s) => s.openModal);
   const logout = useLogout();
   const { showToast } = useToast();
+  const { openVerification } = useIdentityVerification();
 
   const openBareModal = (render: (close: () => void) => ReactNode) => {
     openNewModal(uuidv4(), render, undefined, false, undefined, true);
@@ -35,6 +37,14 @@ export default function AccountSettings() {
 
   const openNicknameEdit = () => openBareModal((close) => <NicknameEditModal onClose={close} />);
   const openUrlEdit = () => openBareModal((close) => <ProfileUrlEditModal onClose={close} />);
+
+  const handleIdentityVerification = () => {
+    if (myData?.isVerified) {
+      router.push("/settings/identity-verification");
+      return;
+    }
+    openVerification();
+  };
 
   const handleWithdrawal = () => {
     openBareModal((close) => (
@@ -72,6 +82,12 @@ export default function AccountSettings() {
           text="프로필 URL"
           subText={myData?.url}
           onClick={openUrlEdit}
+        />
+        <ListItem
+          type="rightIcon"
+          text="본인 인증"
+          subText={myData?.isVerified ? "인증이 완료되었어요" : undefined}
+          onClick={handleIdentityVerification}
         />
         <ListItem type="textLg" text="로그아웃" onClick={logout} />
       </div>

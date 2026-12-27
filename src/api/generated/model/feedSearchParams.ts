@@ -7,16 +7,14 @@
 import type { FeedSearchSort } from './feedSearchSort';
 
 export type FeedSearchParams = {
-/**
- * 없으면 처음부터
- */
-cursor?: string;
-size?: number;
-/**
- * 2~20
- * @minLength 2
- * @maxLength 20
- */
-keyword: string;
-sort: FeedSearchSort;
+  /** 없으면 처음부터 */
+  cursor?: string;
+  size?: number;
+  /**
+   * 2~20
+   * @minLength 2
+   * @maxLength 20
+   */
+  keyword: string;
+  sort: FeedSearchSort;
 };

@@ -75,11 +75,13 @@ export const postCreate = (
 
 
 
-export const getPostCreateMutationOptions = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postCreate>>, TError,{data: CreatePostRequest}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof postCreate>>, TError,{data: CreatePostRequest}, TContext> => {
+export const getPostCreateMutationKey = () => ['postCreate'] as const;
 
-const mutationKey = ['postCreate'];
+export const getPostCreateMutationOptions = <TError = ErrorResponse,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postCreate>>, TError,PostCreateMutationVariables, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof postCreate>>, TError,PostCreateMutationVariables, TContext> => {
+
+const mutationKey = getPostCreateMutationKey();
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -89,7 +91,7 @@ const {mutation: mutationOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof postCreate>>, {data: CreatePostRequest}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof postCreate>>, PostCreateMutationVariables> = (props) => {
           const {data} = props ?? {};
 
           return  postCreate(data,)
@@ -105,16 +107,15 @@ const {mutation: mutationOptions} = options ?
     export type PostCreateMutationResult = NonNullable<Awaited<ReturnType<typeof postCreate>>>
     export type PostCreateMutationBody = CreatePostRequest
     export type PostCreateMutationError = ErrorResponse
+    export type PostCreateMutationVariables = {data: CreatePostRequest}
 
-    /**
- * @summary 게시글 생성
- */
+    /** @summary 게시글 생성 */
 export const usePostCreate = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postCreate>>, TError,{data: CreatePostRequest}, TContext>, }
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postCreate>>, TError,PostCreateMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof postCreate>>,
         TError,
-        {data: CreatePostRequest},
+        PostCreateMutationVariables,
         TContext
       > => {
       return useMutation(getPostCreateMutationOptions(options), queryClient);
@@ -167,6 +168,7 @@ export type PostGetPostsQueryResult = NonNullable<Awaited<ReturnType<typeof post
 export type PostGetPostsQueryError = ErrorResponse
 
 
+/** @summary 게시글 조회 */
 export function usePostGetPosts<TData = Awaited<ReturnType<typeof postGetPosts>>, TError = ErrorResponse>(
  params: PostGetPostsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof postGetPosts>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -177,6 +179,7 @@ export function usePostGetPosts<TData = Awaited<ReturnType<typeof postGetPosts>>
       >, }
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary 게시글 조회 */
 export function usePostGetPosts<TData = Awaited<ReturnType<typeof postGetPosts>>, TError = ErrorResponse>(
  params: PostGetPostsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof postGetPosts>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -187,14 +190,12 @@ export function usePostGetPosts<TData = Awaited<ReturnType<typeof postGetPosts>>
       >, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary 게시글 조회 */
 export function usePostGetPosts<TData = Awaited<ReturnType<typeof postGetPosts>>, TError = ErrorResponse>(
  params: PostGetPostsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof postGetPosts>>, TError, TData>>, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary 게시글 조회
- */
-
+/** @summary 게시글 조회 */
 export function usePostGetPosts<TData = Awaited<ReturnType<typeof postGetPosts>>, TError = ErrorResponse>(
  params: PostGetPostsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof postGetPosts>>, TError, TData>>, }
  , queryClient?: QueryClient
@@ -259,6 +260,7 @@ export type PostGetNoticesQueryResult = NonNullable<Awaited<ReturnType<typeof po
 export type PostGetNoticesQueryError = ErrorResponse
 
 
+/** @summary 공지사항 조회 */
 export function usePostGetNotices<TData = Awaited<ReturnType<typeof postGetNotices>>, TError = ErrorResponse>(
   options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof postGetNotices>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -269,6 +271,7 @@ export function usePostGetNotices<TData = Awaited<ReturnType<typeof postGetNotic
       >, }
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary 공지사항 조회 */
 export function usePostGetNotices<TData = Awaited<ReturnType<typeof postGetNotices>>, TError = ErrorResponse>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof postGetNotices>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -279,14 +282,12 @@ export function usePostGetNotices<TData = Awaited<ReturnType<typeof postGetNotic
       >, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary 공지사항 조회 */
 export function usePostGetNotices<TData = Awaited<ReturnType<typeof postGetNotices>>, TError = ErrorResponse>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof postGetNotices>>, TError, TData>>, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary 공지사항 조회
- */
-
+/** @summary 공지사항 조회 */
 export function usePostGetNotices<TData = Awaited<ReturnType<typeof postGetNotices>>, TError = ErrorResponse>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof postGetNotices>>, TError, TData>>, }
  , queryClient?: QueryClient
@@ -352,6 +353,7 @@ export type PostSearchPostsQueryResult = NonNullable<Awaited<ReturnType<typeof p
 export type PostSearchPostsQueryError = ErrorResponse
 
 
+/** @summary 게시글 검색 */
 export function usePostSearchPosts<TData = Awaited<ReturnType<typeof postSearchPosts>>, TError = ErrorResponse>(
  params: PostSearchPostsParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof postSearchPosts>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -362,6 +364,7 @@ export function usePostSearchPosts<TData = Awaited<ReturnType<typeof postSearchP
       >, }
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary 게시글 검색 */
 export function usePostSearchPosts<TData = Awaited<ReturnType<typeof postSearchPosts>>, TError = ErrorResponse>(
  params: PostSearchPostsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof postSearchPosts>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -372,14 +375,12 @@ export function usePostSearchPosts<TData = Awaited<ReturnType<typeof postSearchP
       >, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary 게시글 검색 */
 export function usePostSearchPosts<TData = Awaited<ReturnType<typeof postSearchPosts>>, TError = ErrorResponse>(
  params: PostSearchPostsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof postSearchPosts>>, TError, TData>>, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary 게시글 검색
- */
-
+/** @summary 게시글 검색 */
 export function usePostSearchPosts<TData = Awaited<ReturnType<typeof postSearchPosts>>, TError = ErrorResponse>(
  params: PostSearchPostsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof postSearchPosts>>, TError, TData>>, }
  , queryClient?: QueryClient
@@ -444,6 +445,7 @@ export type PostGetPostQueryResult = NonNullable<Awaited<ReturnType<typeof postG
 export type PostGetPostQueryError = ErrorResponse
 
 
+/** @summary 게시글 상세 조회 - Optional Guard */
 export function usePostGetPost<TData = Awaited<ReturnType<typeof postGetPost>>, TError = ErrorResponse>(
  id: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof postGetPost>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -454,6 +456,7 @@ export function usePostGetPost<TData = Awaited<ReturnType<typeof postGetPost>>, 
       >, }
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary 게시글 상세 조회 - Optional Guard */
 export function usePostGetPost<TData = Awaited<ReturnType<typeof postGetPost>>, TError = ErrorResponse>(
  id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof postGetPost>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -464,14 +467,12 @@ export function usePostGetPost<TData = Awaited<ReturnType<typeof postGetPost>>, 
       >, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary 게시글 상세 조회 - Optional Guard */
 export function usePostGetPost<TData = Awaited<ReturnType<typeof postGetPost>>, TError = ErrorResponse>(
  id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof postGetPost>>, TError, TData>>, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary 게시글 상세 조회 - Optional Guard
- */
-
+/** @summary 게시글 상세 조회 - Optional Guard */
 export function usePostGetPost<TData = Awaited<ReturnType<typeof postGetPost>>, TError = ErrorResponse>(
  id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof postGetPost>>, TError, TData>>, }
  , queryClient?: QueryClient
@@ -510,11 +511,13 @@ export const postUpdate = (
 
 
 
-export const getPostUpdateMutationOptions = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postUpdate>>, TError,{id: string;data: CreatePostRequest}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof postUpdate>>, TError,{id: string;data: CreatePostRequest}, TContext> => {
+export const getPostUpdateMutationKey = () => ['postUpdate'] as const;
 
-const mutationKey = ['postUpdate'];
+export const getPostUpdateMutationOptions = <TError = ErrorResponse,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postUpdate>>, TError,PostUpdateMutationVariables, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof postUpdate>>, TError,PostUpdateMutationVariables, TContext> => {
+
+const mutationKey = getPostUpdateMutationKey();
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -524,7 +527,7 @@ const {mutation: mutationOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof postUpdate>>, {id: string;data: CreatePostRequest}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof postUpdate>>, PostUpdateMutationVariables> = (props) => {
           const {id,data} = props ?? {};
 
           return  postUpdate(id,data,)
@@ -540,16 +543,15 @@ const {mutation: mutationOptions} = options ?
     export type PostUpdateMutationResult = NonNullable<Awaited<ReturnType<typeof postUpdate>>>
     export type PostUpdateMutationBody = CreatePostRequest
     export type PostUpdateMutationError = ErrorResponse
+    export type PostUpdateMutationVariables = {id: string;data: CreatePostRequest}
 
-    /**
- * @summary 게시글 수정
- */
+    /** @summary 게시글 수정 */
 export const usePostUpdate = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postUpdate>>, TError,{id: string;data: CreatePostRequest}, TContext>, }
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postUpdate>>, TError,PostUpdateMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof postUpdate>>,
         TError,
-        {id: string;data: CreatePostRequest},
+        PostUpdateMutationVariables,
         TContext
       > => {
       return useMutation(getPostUpdateMutationOptions(options), queryClient);
@@ -572,11 +574,13 @@ export const postDelete = (
 
 
 
-export const getPostDeleteMutationOptions = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postDelete>>, TError,{id: string}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof postDelete>>, TError,{id: string}, TContext> => {
+export const getPostDeleteMutationKey = () => ['postDelete'] as const;
 
-const mutationKey = ['postDelete'];
+export const getPostDeleteMutationOptions = <TError = ErrorResponse,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postDelete>>, TError,PostDeleteMutationVariables, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof postDelete>>, TError,PostDeleteMutationVariables, TContext> => {
+
+const mutationKey = getPostDeleteMutationKey();
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -586,7 +590,7 @@ const {mutation: mutationOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof postDelete>>, {id: string}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof postDelete>>, PostDeleteMutationVariables> = (props) => {
           const {id} = props ?? {};
 
           return  postDelete(id,)
@@ -602,16 +606,15 @@ const {mutation: mutationOptions} = options ?
     export type PostDeleteMutationResult = NonNullable<Awaited<ReturnType<typeof postDelete>>>
 
     export type PostDeleteMutationError = ErrorResponse
+    export type PostDeleteMutationVariables = {id: string}
 
-    /**
- * @summary 게시글 삭제
- */
+    /** @summary 게시글 삭제 */
 export const usePostDelete = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postDelete>>, TError,{id: string}, TContext>, }
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postDelete>>, TError,PostDeleteMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof postDelete>>,
         TError,
-        {id: string},
+        PostDeleteMutationVariables,
         TContext
       > => {
       return useMutation(getPostDeleteMutationOptions(options), queryClient);
@@ -663,6 +666,7 @@ export type PostGetMetaQueryResult = NonNullable<Awaited<ReturnType<typeof postG
 export type PostGetMetaQueryError = ErrorResponse
 
 
+/** @summary 게시글 메타데이터 조회 */
 export function usePostGetMeta<TData = Awaited<ReturnType<typeof postGetMeta>>, TError = ErrorResponse>(
  id: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof postGetMeta>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -673,6 +677,7 @@ export function usePostGetMeta<TData = Awaited<ReturnType<typeof postGetMeta>>, 
       >, }
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary 게시글 메타데이터 조회 */
 export function usePostGetMeta<TData = Awaited<ReturnType<typeof postGetMeta>>, TError = ErrorResponse>(
  id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof postGetMeta>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -683,14 +688,12 @@ export function usePostGetMeta<TData = Awaited<ReturnType<typeof postGetMeta>>, 
       >, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary 게시글 메타데이터 조회 */
 export function usePostGetMeta<TData = Awaited<ReturnType<typeof postGetMeta>>, TError = ErrorResponse>(
  id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof postGetMeta>>, TError, TData>>, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary 게시글 메타데이터 조회
- */
-
+/** @summary 게시글 메타데이터 조회 */
 export function usePostGetMeta<TData = Awaited<ReturnType<typeof postGetMeta>>, TError = ErrorResponse>(
  id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof postGetMeta>>, TError, TData>>, }
  , queryClient?: QueryClient
@@ -726,11 +729,13 @@ export const postLike = (
 
 
 
-export const getPostLikeMutationOptions = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postLike>>, TError,{id: string}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof postLike>>, TError,{id: string}, TContext> => {
+export const getPostLikeMutationKey = () => ['postLike'] as const;
 
-const mutationKey = ['postLike'];
+export const getPostLikeMutationOptions = <TError = ErrorResponse,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postLike>>, TError,PostLikeMutationVariables, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof postLike>>, TError,PostLikeMutationVariables, TContext> => {
+
+const mutationKey = getPostLikeMutationKey();
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -740,7 +745,7 @@ const {mutation: mutationOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof postLike>>, {id: string}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof postLike>>, PostLikeMutationVariables> = (props) => {
           const {id} = props ?? {};
 
           return  postLike(id,)
@@ -756,16 +761,15 @@ const {mutation: mutationOptions} = options ?
     export type PostLikeMutationResult = NonNullable<Awaited<ReturnType<typeof postLike>>>
 
     export type PostLikeMutationError = ErrorResponse
+    export type PostLikeMutationVariables = {id: string}
 
-    /**
- * @summary 게시글 좋아요
- */
+    /** @summary 게시글 좋아요 */
 export const usePostLike = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postLike>>, TError,{id: string}, TContext>, }
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postLike>>, TError,PostLikeMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof postLike>>,
         TError,
-        {id: string},
+        PostLikeMutationVariables,
         TContext
       > => {
       return useMutation(getPostLikeMutationOptions(options), queryClient);
@@ -788,11 +792,13 @@ export const postUnlike = (
 
 
 
-export const getPostUnlikeMutationOptions = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postUnlike>>, TError,{id: string}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof postUnlike>>, TError,{id: string}, TContext> => {
+export const getPostUnlikeMutationKey = () => ['postUnlike'] as const;
 
-const mutationKey = ['postUnlike'];
+export const getPostUnlikeMutationOptions = <TError = ErrorResponse,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postUnlike>>, TError,PostUnlikeMutationVariables, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof postUnlike>>, TError,PostUnlikeMutationVariables, TContext> => {
+
+const mutationKey = getPostUnlikeMutationKey();
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -802,7 +808,7 @@ const {mutation: mutationOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof postUnlike>>, {id: string}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof postUnlike>>, PostUnlikeMutationVariables> = (props) => {
           const {id} = props ?? {};
 
           return  postUnlike(id,)
@@ -818,16 +824,15 @@ const {mutation: mutationOptions} = options ?
     export type PostUnlikeMutationResult = NonNullable<Awaited<ReturnType<typeof postUnlike>>>
 
     export type PostUnlikeMutationError = ErrorResponse
+    export type PostUnlikeMutationVariables = {id: string}
 
-    /**
- * @summary 게시글 좋아요 취소
- */
+    /** @summary 게시글 좋아요 취소 */
 export const usePostUnlike = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postUnlike>>, TError,{id: string}, TContext>, }
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postUnlike>>, TError,PostUnlikeMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof postUnlike>>,
         TError,
-        {id: string},
+        PostUnlikeMutationVariables,
         TContext
       > => {
       return useMutation(getPostUnlikeMutationOptions(options), queryClient);
@@ -850,11 +855,13 @@ export const postSave = (
 
 
 
-export const getPostSaveMutationOptions = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postSave>>, TError,{id: string}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof postSave>>, TError,{id: string}, TContext> => {
+export const getPostSaveMutationKey = () => ['postSave'] as const;
 
-const mutationKey = ['postSave'];
+export const getPostSaveMutationOptions = <TError = ErrorResponse,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postSave>>, TError,PostSaveMutationVariables, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof postSave>>, TError,PostSaveMutationVariables, TContext> => {
+
+const mutationKey = getPostSaveMutationKey();
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -864,7 +871,7 @@ const {mutation: mutationOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof postSave>>, {id: string}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof postSave>>, PostSaveMutationVariables> = (props) => {
           const {id} = props ?? {};
 
           return  postSave(id,)
@@ -880,16 +887,15 @@ const {mutation: mutationOptions} = options ?
     export type PostSaveMutationResult = NonNullable<Awaited<ReturnType<typeof postSave>>>
 
     export type PostSaveMutationError = ErrorResponse
+    export type PostSaveMutationVariables = {id: string}
 
-    /**
- * @summary 게시글 저장
- */
+    /** @summary 게시글 저장 */
 export const usePostSave = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postSave>>, TError,{id: string}, TContext>, }
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postSave>>, TError,PostSaveMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof postSave>>,
         TError,
-        {id: string},
+        PostSaveMutationVariables,
         TContext
       > => {
       return useMutation(getPostSaveMutationOptions(options), queryClient);
@@ -912,11 +918,13 @@ export const postUnsave = (
 
 
 
-export const getPostUnsaveMutationOptions = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postUnsave>>, TError,{id: string}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof postUnsave>>, TError,{id: string}, TContext> => {
+export const getPostUnsaveMutationKey = () => ['postUnsave'] as const;
 
-const mutationKey = ['postUnsave'];
+export const getPostUnsaveMutationOptions = <TError = ErrorResponse,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postUnsave>>, TError,PostUnsaveMutationVariables, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof postUnsave>>, TError,PostUnsaveMutationVariables, TContext> => {
+
+const mutationKey = getPostUnsaveMutationKey();
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -926,7 +934,7 @@ const {mutation: mutationOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof postUnsave>>, {id: string}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof postUnsave>>, PostUnsaveMutationVariables> = (props) => {
           const {id} = props ?? {};
 
           return  postUnsave(id,)
@@ -942,16 +950,15 @@ const {mutation: mutationOptions} = options ?
     export type PostUnsaveMutationResult = NonNullable<Awaited<ReturnType<typeof postUnsave>>>
 
     export type PostUnsaveMutationError = ErrorResponse
+    export type PostUnsaveMutationVariables = {id: string}
 
-    /**
- * @summary 게시글 저장 취소
- */
+    /** @summary 게시글 저장 취소 */
 export const usePostUnsave = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postUnsave>>, TError,{id: string}, TContext>, }
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof postUnsave>>, TError,PostUnsaveMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof postUnsave>>,
         TError,
-        {id: string},
+        PostUnsaveMutationVariables,
         TContext
       > => {
       return useMutation(getPostUnsaveMutationOptions(options), queryClient);

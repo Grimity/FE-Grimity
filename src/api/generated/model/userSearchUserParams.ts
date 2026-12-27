@@ -6,15 +6,13 @@
  */
 
 export type UserSearchUserParams = {
-/**
- * 없으면 처음부터
- */
-cursor?: string;
-size?: number;
-/**
- * 2~20
- * @minLength 2
- * @maxLength 20
- */
-keyword: string;
+  /** 없으면 처음부터 */
+  cursor?: string;
+  size?: number;
+  /**
+   * 2~20
+   * @minLength 2
+   * @maxLength 20
+   */
+  keyword: string;
 };

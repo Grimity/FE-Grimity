@@ -72,11 +72,13 @@ export const commissionWorkCreate = (
 
 
 
-export const getCommissionWorkCreateMutationOptions = <TError = CreateCommissionWork400Response | ErrorResponse | CreateCommissionWork404Response,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof commissionWorkCreate>>, TError,{data: CreateCommissionWorkRequest}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof commissionWorkCreate>>, TError,{data: CreateCommissionWorkRequest}, TContext> => {
+export const getCommissionWorkCreateMutationKey = () => ['commissionWorkCreate'] as const;
 
-const mutationKey = ['commissionWorkCreate'];
+export const getCommissionWorkCreateMutationOptions = <TError = CreateCommissionWork400Response | ErrorResponse | CreateCommissionWork404Response,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof commissionWorkCreate>>, TError,CommissionWorkCreateMutationVariables, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof commissionWorkCreate>>, TError,CommissionWorkCreateMutationVariables, TContext> => {
+
+const mutationKey = getCommissionWorkCreateMutationKey();
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -86,7 +88,7 @@ const {mutation: mutationOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof commissionWorkCreate>>, {data: CreateCommissionWorkRequest}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof commissionWorkCreate>>, CommissionWorkCreateMutationVariables> = (props) => {
           const {data} = props ?? {};
 
           return  commissionWorkCreate(data,)
@@ -102,16 +104,18 @@ const {mutation: mutationOptions} = options ?
     export type CommissionWorkCreateMutationResult = NonNullable<Awaited<ReturnType<typeof commissionWorkCreate>>>
     export type CommissionWorkCreateMutationBody = CreateCommissionWorkRequest
     export type CommissionWorkCreateMutationError = CreateCommissionWork400Response | ErrorResponse | CreateCommissionWork404Response
+    export type CommissionWorkCreateMutationVariables = {data: CreateCommissionWorkRequest}
 
     /**
+ * commissionId가 있으면 FORM(폼) 신청, 없으면 DIRECT(직접 의뢰). 신청 시 CommissionWork와 CommissionRequest가 동시에 생성됨.
  * @summary 커미션 신청
  */
 export const useCommissionWorkCreate = <TError = CreateCommissionWork400Response | ErrorResponse | CreateCommissionWork404Response,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof commissionWorkCreate>>, TError,{data: CreateCommissionWorkRequest}, TContext>, }
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof commissionWorkCreate>>, TError,CommissionWorkCreateMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof commissionWorkCreate>>,
         TError,
-        {data: CreateCommissionWorkRequest},
+        CommissionWorkCreateMutationVariables,
         TContext
       > => {
       return useMutation(getCommissionWorkCreateMutationOptions(options), queryClient);
@@ -135,11 +139,13 @@ export const commissionWorkAccept = (
 
 
 
-export const getCommissionWorkAcceptMutationOptions = <TError = ErrorResponse | AcceptCommissionWork403Response | AcceptCommissionWork404Response | AcceptCommissionWork409Response,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof commissionWorkAccept>>, TError,{id: string}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof commissionWorkAccept>>, TError,{id: string}, TContext> => {
+export const getCommissionWorkAcceptMutationKey = () => ['commissionWorkAccept'] as const;
 
-const mutationKey = ['commissionWorkAccept'];
+export const getCommissionWorkAcceptMutationOptions = <TError = ErrorResponse | AcceptCommissionWork403Response | AcceptCommissionWork404Response | AcceptCommissionWork409Response,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof commissionWorkAccept>>, TError,CommissionWorkAcceptMutationVariables, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof commissionWorkAccept>>, TError,CommissionWorkAcceptMutationVariables, TContext> => {
+
+const mutationKey = getCommissionWorkAcceptMutationKey();
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -149,7 +155,7 @@ const {mutation: mutationOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof commissionWorkAccept>>, {id: string}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof commissionWorkAccept>>, CommissionWorkAcceptMutationVariables> = (props) => {
           const {id} = props ?? {};
 
           return  commissionWorkAccept(id,)
@@ -165,16 +171,18 @@ const {mutation: mutationOptions} = options ?
     export type CommissionWorkAcceptMutationResult = NonNullable<Awaited<ReturnType<typeof commissionWorkAccept>>>
 
     export type CommissionWorkAcceptMutationError = ErrorResponse | AcceptCommissionWork403Response | AcceptCommissionWork404Response | AcceptCommissionWork409Response
+    export type CommissionWorkAcceptMutationVariables = {id: string}
 
     /**
+ * 작가가 받은 PENDING 상태의 신청을 수락. ACCEPTED 상태로 전환.
  * @summary 커미션 수락
  */
 export const useCommissionWorkAccept = <TError = ErrorResponse | AcceptCommissionWork403Response | AcceptCommissionWork404Response | AcceptCommissionWork409Response,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof commissionWorkAccept>>, TError,{id: string}, TContext>, }
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof commissionWorkAccept>>, TError,CommissionWorkAcceptMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof commissionWorkAccept>>,
         TError,
-        {id: string},
+        CommissionWorkAcceptMutationVariables,
         TContext
       > => {
       return useMutation(getCommissionWorkAcceptMutationOptions(options), queryClient);
@@ -198,11 +206,13 @@ export const commissionWorkCancel = (
 
 
 
-export const getCommissionWorkCancelMutationOptions = <TError = ErrorResponse | CancelCommissionWork403Response | CancelCommissionWork404Response | CancelCommissionWork409Response,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof commissionWorkCancel>>, TError,{id: string}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof commissionWorkCancel>>, TError,{id: string}, TContext> => {
+export const getCommissionWorkCancelMutationKey = () => ['commissionWorkCancel'] as const;
 
-const mutationKey = ['commissionWorkCancel'];
+export const getCommissionWorkCancelMutationOptions = <TError = ErrorResponse | CancelCommissionWork403Response | CancelCommissionWork404Response | CancelCommissionWork409Response,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof commissionWorkCancel>>, TError,CommissionWorkCancelMutationVariables, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof commissionWorkCancel>>, TError,CommissionWorkCancelMutationVariables, TContext> => {
+
+const mutationKey = getCommissionWorkCancelMutationKey();
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -212,7 +222,7 @@ const {mutation: mutationOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof commissionWorkCancel>>, {id: string}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof commissionWorkCancel>>, CommissionWorkCancelMutationVariables> = (props) => {
           const {id} = props ?? {};
 
           return  commissionWorkCancel(id,)
@@ -228,16 +238,18 @@ const {mutation: mutationOptions} = options ?
     export type CommissionWorkCancelMutationResult = NonNullable<Awaited<ReturnType<typeof commissionWorkCancel>>>
 
     export type CommissionWorkCancelMutationError = ErrorResponse | CancelCommissionWork403Response | CancelCommissionWork404Response | CancelCommissionWork409Response
+    export type CommissionWorkCancelMutationVariables = {id: string}
 
     /**
+ * 신청자(의뢰인)가 본인이 보낸 PENDING 상태의 신청을 취소. CANCELED 상태로 전환. 작가가 이미 수락/거절했으면 409.
  * @summary 커미션 신청 취소
  */
 export const useCommissionWorkCancel = <TError = ErrorResponse | CancelCommissionWork403Response | CancelCommissionWork404Response | CancelCommissionWork409Response,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof commissionWorkCancel>>, TError,{id: string}, TContext>, }
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof commissionWorkCancel>>, TError,CommissionWorkCancelMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof commissionWorkCancel>>,
         TError,
-        {id: string},
+        CommissionWorkCancelMutationVariables,
         TContext
       > => {
       return useMutation(getCommissionWorkCancelMutationOptions(options), queryClient);
@@ -261,11 +273,13 @@ export const commissionWorkComplete = (
 
 
 
-export const getCommissionWorkCompleteMutationOptions = <TError = ErrorResponse | CompleteCommissionWork403Response | CompleteCommissionWork404Response | CompleteCommissionWork409Response,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof commissionWorkComplete>>, TError,{id: string}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof commissionWorkComplete>>, TError,{id: string}, TContext> => {
+export const getCommissionWorkCompleteMutationKey = () => ['commissionWorkComplete'] as const;
 
-const mutationKey = ['commissionWorkComplete'];
+export const getCommissionWorkCompleteMutationOptions = <TError = ErrorResponse | CompleteCommissionWork403Response | CompleteCommissionWork404Response | CompleteCommissionWork409Response,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof commissionWorkComplete>>, TError,CommissionWorkCompleteMutationVariables, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof commissionWorkComplete>>, TError,CommissionWorkCompleteMutationVariables, TContext> => {
+
+const mutationKey = getCommissionWorkCompleteMutationKey();
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -275,7 +289,7 @@ const {mutation: mutationOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof commissionWorkComplete>>, {id: string}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof commissionWorkComplete>>, CommissionWorkCompleteMutationVariables> = (props) => {
           const {id} = props ?? {};
 
           return  commissionWorkComplete(id,)
@@ -291,16 +305,18 @@ const {mutation: mutationOptions} = options ?
     export type CommissionWorkCompleteMutationResult = NonNullable<Awaited<ReturnType<typeof commissionWorkComplete>>>
 
     export type CommissionWorkCompleteMutationError = ErrorResponse | CompleteCommissionWork403Response | CompleteCommissionWork404Response | CompleteCommissionWork409Response
+    export type CommissionWorkCompleteMutationVariables = {id: string}
 
     /**
+ * 신청자(의뢰인)가 작업을 완료 처리. ACCEPTED/IN_PROGRESS/FINAL 상태에서 COMPLETED로 전환.
  * @summary 커미션 작업 완료
  */
 export const useCommissionWorkComplete = <TError = ErrorResponse | CompleteCommissionWork403Response | CompleteCommissionWork404Response | CompleteCommissionWork409Response,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof commissionWorkComplete>>, TError,{id: string}, TContext>, }
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof commissionWorkComplete>>, TError,CommissionWorkCompleteMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof commissionWorkComplete>>,
         TError,
-        {id: string},
+        CommissionWorkCompleteMutationVariables,
         TContext
       > => {
       return useMutation(getCommissionWorkCompleteMutationOptions(options), queryClient);
@@ -327,11 +343,13 @@ export const commissionWorkReject = (
 
 
 
-export const getCommissionWorkRejectMutationOptions = <TError = ErrorResponse | RejectCommissionWork403Response | RejectCommissionWork404Response | RejectCommissionWork409Response,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof commissionWorkReject>>, TError,{id: string;data: RejectCommissionWorkRequest}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof commissionWorkReject>>, TError,{id: string;data: RejectCommissionWorkRequest}, TContext> => {
+export const getCommissionWorkRejectMutationKey = () => ['commissionWorkReject'] as const;
 
-const mutationKey = ['commissionWorkReject'];
+export const getCommissionWorkRejectMutationOptions = <TError = ErrorResponse | RejectCommissionWork403Response | RejectCommissionWork404Response | RejectCommissionWork409Response,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof commissionWorkReject>>, TError,CommissionWorkRejectMutationVariables, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof commissionWorkReject>>, TError,CommissionWorkRejectMutationVariables, TContext> => {
+
+const mutationKey = getCommissionWorkRejectMutationKey();
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -341,7 +359,7 @@ const {mutation: mutationOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof commissionWorkReject>>, {id: string;data: RejectCommissionWorkRequest}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof commissionWorkReject>>, CommissionWorkRejectMutationVariables> = (props) => {
           const {id,data} = props ?? {};
 
           return  commissionWorkReject(id,data,)
@@ -357,16 +375,18 @@ const {mutation: mutationOptions} = options ?
     export type CommissionWorkRejectMutationResult = NonNullable<Awaited<ReturnType<typeof commissionWorkReject>>>
     export type CommissionWorkRejectMutationBody = RejectCommissionWorkRequest
     export type CommissionWorkRejectMutationError = ErrorResponse | RejectCommissionWork403Response | RejectCommissionWork404Response | RejectCommissionWork409Response
+    export type CommissionWorkRejectMutationVariables = {id: string;data: RejectCommissionWorkRequest}
 
     /**
+ * 작가가 받은 PENDING 상태의 신청을 거절. 거절 사유는 선택.
  * @summary 커미션 거절
  */
 export const useCommissionWorkReject = <TError = ErrorResponse | RejectCommissionWork403Response | RejectCommissionWork404Response | RejectCommissionWork409Response,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof commissionWorkReject>>, TError,{id: string;data: RejectCommissionWorkRequest}, TContext>, }
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof commissionWorkReject>>, TError,CommissionWorkRejectMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof commissionWorkReject>>,
         TError,
-        {id: string;data: RejectCommissionWorkRequest},
+        CommissionWorkRejectMutationVariables,
         TContext
       > => {
       return useMutation(getCommissionWorkRejectMutationOptions(options), queryClient);
@@ -393,11 +413,13 @@ export const commissionWorkUploadResult = (
 
 
 
-export const getCommissionWorkUploadResultMutationOptions = <TError = ErrorResponse | UploadCommissionWorkResult403Response | UploadCommissionWorkResult404Response | UploadCommissionWorkResult409Response,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof commissionWorkUploadResult>>, TError,{id: string;data: UploadCommissionWorkResultRequest}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof commissionWorkUploadResult>>, TError,{id: string;data: UploadCommissionWorkResultRequest}, TContext> => {
+export const getCommissionWorkUploadResultMutationKey = () => ['commissionWorkUploadResult'] as const;
 
-const mutationKey = ['commissionWorkUploadResult'];
+export const getCommissionWorkUploadResultMutationOptions = <TError = ErrorResponse | UploadCommissionWorkResult403Response | UploadCommissionWorkResult404Response | UploadCommissionWorkResult409Response,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof commissionWorkUploadResult>>, TError,CommissionWorkUploadResultMutationVariables, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof commissionWorkUploadResult>>, TError,CommissionWorkUploadResultMutationVariables, TContext> => {
+
+const mutationKey = getCommissionWorkUploadResultMutationKey();
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -407,7 +429,7 @@ const {mutation: mutationOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof commissionWorkUploadResult>>, {id: string;data: UploadCommissionWorkResultRequest}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof commissionWorkUploadResult>>, CommissionWorkUploadResultMutationVariables> = (props) => {
           const {id,data} = props ?? {};
 
           return  commissionWorkUploadResult(id,data,)
@@ -423,16 +445,18 @@ const {mutation: mutationOptions} = options ?
     export type CommissionWorkUploadResultMutationResult = NonNullable<Awaited<ReturnType<typeof commissionWorkUploadResult>>>
     export type CommissionWorkUploadResultMutationBody = UploadCommissionWorkResultRequest
     export type CommissionWorkUploadResultMutationError = ErrorResponse | UploadCommissionWorkResult403Response | UploadCommissionWorkResult404Response | UploadCommissionWorkResult409Response
+    export type CommissionWorkUploadResultMutationVariables = {id: string;data: UploadCommissionWorkResultRequest}
 
     /**
+ * 작가가 작업물 이미지를 업로드. 기존 작업물 전체를 덮어씀. 작업물이 있으면 IN_PROGRESS, 최종 체크 시 FINAL로 전환. 종료 상태(REJECTED/CANCELED/COMPLETED)면 409.
  * @summary 작업물 업로드 (덮어쓰기)
  */
 export const useCommissionWorkUploadResult = <TError = ErrorResponse | UploadCommissionWorkResult403Response | UploadCommissionWorkResult404Response | UploadCommissionWorkResult409Response,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof commissionWorkUploadResult>>, TError,{id: string;data: UploadCommissionWorkResultRequest}, TContext>, }
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof commissionWorkUploadResult>>, TError,CommissionWorkUploadResultMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof commissionWorkUploadResult>>,
         TError,
-        {id: string;data: UploadCommissionWorkResultRequest},
+        CommissionWorkUploadResultMutationVariables,
         TContext
       > => {
       return useMutation(getCommissionWorkUploadResultMutationOptions(options), queryClient);
@@ -459,11 +483,13 @@ export const commissionWorkCreateMemo = (
 
 
 
-export const getCommissionWorkCreateMemoMutationOptions = <TError = ErrorResponse | CreateCommissionWorkMemo403Response | CreateCommissionWorkMemo404Response,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof commissionWorkCreateMemo>>, TError,{id: string;data: CreateCommissionWorkMemoRequest}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof commissionWorkCreateMemo>>, TError,{id: string;data: CreateCommissionWorkMemoRequest}, TContext> => {
+export const getCommissionWorkCreateMemoMutationKey = () => ['commissionWorkCreateMemo'] as const;
 
-const mutationKey = ['commissionWorkCreateMemo'];
+export const getCommissionWorkCreateMemoMutationOptions = <TError = ErrorResponse | CreateCommissionWorkMemo403Response | CreateCommissionWorkMemo404Response,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof commissionWorkCreateMemo>>, TError,CommissionWorkCreateMemoMutationVariables, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof commissionWorkCreateMemo>>, TError,CommissionWorkCreateMemoMutationVariables, TContext> => {
+
+const mutationKey = getCommissionWorkCreateMemoMutationKey();
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -473,7 +499,7 @@ const {mutation: mutationOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof commissionWorkCreateMemo>>, {id: string;data: CreateCommissionWorkMemoRequest}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof commissionWorkCreateMemo>>, CommissionWorkCreateMemoMutationVariables> = (props) => {
           const {id,data} = props ?? {};
 
           return  commissionWorkCreateMemo(id,data,)
@@ -489,16 +515,18 @@ const {mutation: mutationOptions} = options ?
     export type CommissionWorkCreateMemoMutationResult = NonNullable<Awaited<ReturnType<typeof commissionWorkCreateMemo>>>
     export type CommissionWorkCreateMemoMutationBody = CreateCommissionWorkMemoRequest
     export type CommissionWorkCreateMemoMutationError = ErrorResponse | CreateCommissionWorkMemo403Response | CreateCommissionWorkMemo404Response
+    export type CommissionWorkCreateMemoMutationVariables = {id: string;data: CreateCommissionWorkMemoRequest}
 
     /**
+ * 작가가 해당 커미션 작업에 메모를 작성. 메모는 의뢰인에게 노출됨. 여러 개 작성 가능.
  * @summary 작업 메모 작성
  */
 export const useCommissionWorkCreateMemo = <TError = ErrorResponse | CreateCommissionWorkMemo403Response | CreateCommissionWorkMemo404Response,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof commissionWorkCreateMemo>>, TError,{id: string;data: CreateCommissionWorkMemoRequest}, TContext>, }
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof commissionWorkCreateMemo>>, TError,CommissionWorkCreateMemoMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof commissionWorkCreateMemo>>,
         TError,
-        {id: string;data: CreateCommissionWorkMemoRequest},
+        CommissionWorkCreateMemoMutationVariables,
         TContext
       > => {
       return useMutation(getCommissionWorkCreateMemoMutationOptions(options), queryClient);
@@ -525,11 +553,13 @@ export const commissionWorkCreateReview = (
 
 
 
-export const getCommissionWorkCreateReviewMutationOptions = <TError = ErrorResponse | CreateCommissionReview403Response | CreateCommissionReview404Response | CreateCommissionReview409Response,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof commissionWorkCreateReview>>, TError,{id: string;data: CreateCommissionReviewRequest}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof commissionWorkCreateReview>>, TError,{id: string;data: CreateCommissionReviewRequest}, TContext> => {
+export const getCommissionWorkCreateReviewMutationKey = () => ['commissionWorkCreateReview'] as const;
 
-const mutationKey = ['commissionWorkCreateReview'];
+export const getCommissionWorkCreateReviewMutationOptions = <TError = ErrorResponse | CreateCommissionReview403Response | CreateCommissionReview404Response | CreateCommissionReview409Response,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof commissionWorkCreateReview>>, TError,CommissionWorkCreateReviewMutationVariables, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof commissionWorkCreateReview>>, TError,CommissionWorkCreateReviewMutationVariables, TContext> => {
+
+const mutationKey = getCommissionWorkCreateReviewMutationKey();
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -539,7 +569,7 @@ const {mutation: mutationOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof commissionWorkCreateReview>>, {id: string;data: CreateCommissionReviewRequest}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof commissionWorkCreateReview>>, CommissionWorkCreateReviewMutationVariables> = (props) => {
           const {id,data} = props ?? {};
 
           return  commissionWorkCreateReview(id,data,)
@@ -555,16 +585,18 @@ const {mutation: mutationOptions} = options ?
     export type CommissionWorkCreateReviewMutationResult = NonNullable<Awaited<ReturnType<typeof commissionWorkCreateReview>>>
     export type CommissionWorkCreateReviewMutationBody = CreateCommissionReviewRequest
     export type CommissionWorkCreateReviewMutationError = ErrorResponse | CreateCommissionReview403Response | CreateCommissionReview404Response | CreateCommissionReview409Response
+    export type CommissionWorkCreateReviewMutationVariables = {id: string;data: CreateCommissionReviewRequest}
 
     /**
+ * COMPLETED 상태의 커미션에 대해 의뢰인/작가가 상대방에게 후기를 작성. 한 사람당 1회만 작성 가능.
  * @summary 커미션 후기(유저 평가) 작성
  */
 export const useCommissionWorkCreateReview = <TError = ErrorResponse | CreateCommissionReview403Response | CreateCommissionReview404Response | CreateCommissionReview409Response,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof commissionWorkCreateReview>>, TError,{id: string;data: CreateCommissionReviewRequest}, TContext>, }
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof commissionWorkCreateReview>>, TError,CommissionWorkCreateReviewMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof commissionWorkCreateReview>>,
         TError,
-        {id: string;data: CreateCommissionReviewRequest},
+        CommissionWorkCreateReviewMutationVariables,
         TContext
       > => {
       return useMutation(getCommissionWorkCreateReviewMutationOptions(options), queryClient);

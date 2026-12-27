@@ -1,9 +1,6 @@
 import axiosInstance from "@/constants/baseurl";
-import type {
-  UpdateUserRequest,
-  UpdateProfileConflictResponse,
-  MyProfileResponse,
-} from "@grimity/dto";
+import type { UpdateUserRequest, UpdateProfileConflictResponse } from "@grimity/dto";
+import type { MyProfileResponse } from "@/api/generated/model";
 export type { UpdateUserRequest, UpdateProfileConflictResponse };
 
 export function toProfileUpdatePayload(

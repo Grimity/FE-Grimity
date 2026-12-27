@@ -6,9 +6,7 @@
  */
 
 export type FeedGetFollowingFeedsParams = {
-/**
- * 없으면 처음부터
- */
-cursor?: string;
-size?: number;
+  /** 없으면 처음부터 */
+  cursor?: string;
+  size?: number;
 };

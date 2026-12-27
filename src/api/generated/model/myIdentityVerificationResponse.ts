@@ -7,6 +7,8 @@
 
 export interface MyIdentityVerificationResponse {
   isVerified: boolean;
+  /** 본인인증한 생년월일 기준 성인(연 19세 이상) 여부 */
+  isAdult: boolean;
   /** @nullable */
   name: string | null;
   /**
@@ -14,4 +16,14 @@ export interface MyIdentityVerificationResponse {
      * @nullable
      */
   birthDate: string | null;
+  /**
+     * 일부를 가린 휴대폰 번호, 미인증 시 null
+     * @nullable
+     */
+  phoneNumber: string | null;
+  /**
+     * 마지막 인증 시각, 미인증 시 null
+     * @nullable
+     */
+  verifiedAt: string | null;
 }

@@ -1,5 +1,5 @@
 import axiosInstance from "@/constants/baseurl";
-import type { CreateFeedRequest } from "@grimity/dto";
+import type { CreateFeedRequest } from "@/api/generated/model";
 export type { CreateFeedRequest };
 
 export interface PutEditFeedsProps {

@@ -39,6 +39,7 @@ export default function FeedDetail({ details }: Props) {
     <>
       <Head>
         <title>{`${details.title} - 그리미티`}</title>
+        {details.isPublic === false && <meta name="robots" content="noindex" />}
         <meta name="description" content={details.content ?? ""} />
         <meta name="keywords" content={`그리미티, grimity, ${details.tags}`} />
         <meta property="og:title" content={`${details.title} - 그리미티`} />

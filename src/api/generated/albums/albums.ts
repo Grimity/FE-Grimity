@@ -49,11 +49,13 @@ export const albumCreate = (
 
 
 
-export const getAlbumCreateMutationOptions = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof albumCreate>>, TError,{data: CreateAlbumRequest}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof albumCreate>>, TError,{data: CreateAlbumRequest}, TContext> => {
+export const getAlbumCreateMutationKey = () => ['albumCreate'] as const;
 
-const mutationKey = ['albumCreate'];
+export const getAlbumCreateMutationOptions = <TError = ErrorResponse,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof albumCreate>>, TError,AlbumCreateMutationVariables, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof albumCreate>>, TError,AlbumCreateMutationVariables, TContext> => {
+
+const mutationKey = getAlbumCreateMutationKey();
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -63,7 +65,7 @@ const {mutation: mutationOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof albumCreate>>, {data: CreateAlbumRequest}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof albumCreate>>, AlbumCreateMutationVariables> = (props) => {
           const {data} = props ?? {};
 
           return  albumCreate(data,)
@@ -79,16 +81,15 @@ const {mutation: mutationOptions} = options ?
     export type AlbumCreateMutationResult = NonNullable<Awaited<ReturnType<typeof albumCreate>>>
     export type AlbumCreateMutationBody = CreateAlbumRequest
     export type AlbumCreateMutationError = ErrorResponse
+    export type AlbumCreateMutationVariables = {data: CreateAlbumRequest}
 
-    /**
- * @summary 앨범 생성
- */
+    /** @summary 앨범 생성 */
 export const useAlbumCreate = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof albumCreate>>, TError,{data: CreateAlbumRequest}, TContext>, }
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof albumCreate>>, TError,AlbumCreateMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof albumCreate>>,
         TError,
-        {data: CreateAlbumRequest},
+        AlbumCreateMutationVariables,
         TContext
       > => {
       return useMutation(getAlbumCreateMutationOptions(options), queryClient);
@@ -113,11 +114,13 @@ export const albumUpdateOrder = (
 
 
 
-export const getAlbumUpdateOrderMutationOptions = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof albumUpdateOrder>>, TError,{data: UpdateAlbumOrderRequest}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof albumUpdateOrder>>, TError,{data: UpdateAlbumOrderRequest}, TContext> => {
+export const getAlbumUpdateOrderMutationKey = () => ['albumUpdateOrder'] as const;
 
-const mutationKey = ['albumUpdateOrder'];
+export const getAlbumUpdateOrderMutationOptions = <TError = ErrorResponse,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof albumUpdateOrder>>, TError,AlbumUpdateOrderMutationVariables, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof albumUpdateOrder>>, TError,AlbumUpdateOrderMutationVariables, TContext> => {
+
+const mutationKey = getAlbumUpdateOrderMutationKey();
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -127,7 +130,7 @@ const {mutation: mutationOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof albumUpdateOrder>>, {data: UpdateAlbumOrderRequest}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof albumUpdateOrder>>, AlbumUpdateOrderMutationVariables> = (props) => {
           const {data} = props ?? {};
 
           return  albumUpdateOrder(data,)
@@ -143,16 +146,15 @@ const {mutation: mutationOptions} = options ?
     export type AlbumUpdateOrderMutationResult = NonNullable<Awaited<ReturnType<typeof albumUpdateOrder>>>
     export type AlbumUpdateOrderMutationBody = UpdateAlbumOrderRequest
     export type AlbumUpdateOrderMutationError = ErrorResponse
+    export type AlbumUpdateOrderMutationVariables = {data: UpdateAlbumOrderRequest}
 
-    /**
- * @summary 앨범 순서 변경
- */
+    /** @summary 앨범 순서 변경 */
 export const useAlbumUpdateOrder = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof albumUpdateOrder>>, TError,{data: UpdateAlbumOrderRequest}, TContext>, }
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof albumUpdateOrder>>, TError,AlbumUpdateOrderMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof albumUpdateOrder>>,
         TError,
-        {data: UpdateAlbumOrderRequest},
+        AlbumUpdateOrderMutationVariables,
         TContext
       > => {
       return useMutation(getAlbumUpdateOrderMutationOptions(options), queryClient);
@@ -177,11 +179,13 @@ export const albumRemoveFeeds = (
 
 
 
-export const getAlbumRemoveFeedsMutationOptions = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof albumRemoveFeeds>>, TError,{data: RemoveFeedsAlbumRequest}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof albumRemoveFeeds>>, TError,{data: RemoveFeedsAlbumRequest}, TContext> => {
+export const getAlbumRemoveFeedsMutationKey = () => ['albumRemoveFeeds'] as const;
 
-const mutationKey = ['albumRemoveFeeds'];
+export const getAlbumRemoveFeedsMutationOptions = <TError = ErrorResponse,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof albumRemoveFeeds>>, TError,AlbumRemoveFeedsMutationVariables, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof albumRemoveFeeds>>, TError,AlbumRemoveFeedsMutationVariables, TContext> => {
+
+const mutationKey = getAlbumRemoveFeedsMutationKey();
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -191,7 +195,7 @@ const {mutation: mutationOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof albumRemoveFeeds>>, {data: RemoveFeedsAlbumRequest}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof albumRemoveFeeds>>, AlbumRemoveFeedsMutationVariables> = (props) => {
           const {data} = props ?? {};
 
           return  albumRemoveFeeds(data,)
@@ -207,16 +211,15 @@ const {mutation: mutationOptions} = options ?
     export type AlbumRemoveFeedsMutationResult = NonNullable<Awaited<ReturnType<typeof albumRemoveFeeds>>>
     export type AlbumRemoveFeedsMutationBody = RemoveFeedsAlbumRequest
     export type AlbumRemoveFeedsMutationError = ErrorResponse
+    export type AlbumRemoveFeedsMutationVariables = {data: RemoveFeedsAlbumRequest}
 
-    /**
- * @summary 앨범에서 피드 빼기
- */
+    /** @summary 앨범에서 피드 빼기 */
 export const useAlbumRemoveFeeds = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof albumRemoveFeeds>>, TError,{data: RemoveFeedsAlbumRequest}, TContext>, }
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof albumRemoveFeeds>>, TError,AlbumRemoveFeedsMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof albumRemoveFeeds>>,
         TError,
-        {data: RemoveFeedsAlbumRequest},
+        AlbumRemoveFeedsMutationVariables,
         TContext
       > => {
       return useMutation(getAlbumRemoveFeedsMutationOptions(options), queryClient);
@@ -242,11 +245,13 @@ export const albumInsertFeeds = (
 
 
 
-export const getAlbumInsertFeedsMutationOptions = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof albumInsertFeeds>>, TError,{id: string;data: InsertFeedsRequest}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof albumInsertFeeds>>, TError,{id: string;data: InsertFeedsRequest}, TContext> => {
+export const getAlbumInsertFeedsMutationKey = () => ['albumInsertFeeds'] as const;
 
-const mutationKey = ['albumInsertFeeds'];
+export const getAlbumInsertFeedsMutationOptions = <TError = ErrorResponse,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof albumInsertFeeds>>, TError,AlbumInsertFeedsMutationVariables, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof albumInsertFeeds>>, TError,AlbumInsertFeedsMutationVariables, TContext> => {
+
+const mutationKey = getAlbumInsertFeedsMutationKey();
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -256,7 +261,7 @@ const {mutation: mutationOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof albumInsertFeeds>>, {id: string;data: InsertFeedsRequest}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof albumInsertFeeds>>, AlbumInsertFeedsMutationVariables> = (props) => {
           const {id,data} = props ?? {};
 
           return  albumInsertFeeds(id,data,)
@@ -272,16 +277,15 @@ const {mutation: mutationOptions} = options ?
     export type AlbumInsertFeedsMutationResult = NonNullable<Awaited<ReturnType<typeof albumInsertFeeds>>>
     export type AlbumInsertFeedsMutationBody = InsertFeedsRequest
     export type AlbumInsertFeedsMutationError = ErrorResponse
+    export type AlbumInsertFeedsMutationVariables = {id: string;data: InsertFeedsRequest}
 
-    /**
- * @summary 앨범에 피드 넣기
- */
+    /** @summary 앨범에 피드 넣기 */
 export const useAlbumInsertFeeds = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof albumInsertFeeds>>, TError,{id: string;data: InsertFeedsRequest}, TContext>, }
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof albumInsertFeeds>>, TError,AlbumInsertFeedsMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof albumInsertFeeds>>,
         TError,
-        {id: string;data: InsertFeedsRequest},
+        AlbumInsertFeedsMutationVariables,
         TContext
       > => {
       return useMutation(getAlbumInsertFeedsMutationOptions(options), queryClient);
@@ -307,11 +311,13 @@ export const albumUpdateOne = (
 
 
 
-export const getAlbumUpdateOneMutationOptions = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof albumUpdateOne>>, TError,{id: string;data: UpdateAlbumRequest}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof albumUpdateOne>>, TError,{id: string;data: UpdateAlbumRequest}, TContext> => {
+export const getAlbumUpdateOneMutationKey = () => ['albumUpdateOne'] as const;
 
-const mutationKey = ['albumUpdateOne'];
+export const getAlbumUpdateOneMutationOptions = <TError = ErrorResponse,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof albumUpdateOne>>, TError,AlbumUpdateOneMutationVariables, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof albumUpdateOne>>, TError,AlbumUpdateOneMutationVariables, TContext> => {
+
+const mutationKey = getAlbumUpdateOneMutationKey();
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -321,7 +327,7 @@ const {mutation: mutationOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof albumUpdateOne>>, {id: string;data: UpdateAlbumRequest}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof albumUpdateOne>>, AlbumUpdateOneMutationVariables> = (props) => {
           const {id,data} = props ?? {};
 
           return  albumUpdateOne(id,data,)
@@ -337,16 +343,15 @@ const {mutation: mutationOptions} = options ?
     export type AlbumUpdateOneMutationResult = NonNullable<Awaited<ReturnType<typeof albumUpdateOne>>>
     export type AlbumUpdateOneMutationBody = UpdateAlbumRequest
     export type AlbumUpdateOneMutationError = ErrorResponse
+    export type AlbumUpdateOneMutationVariables = {id: string;data: UpdateAlbumRequest}
 
-    /**
- * @summary 앨범 수정
- */
+    /** @summary 앨범 수정 */
 export const useAlbumUpdateOne = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof albumUpdateOne>>, TError,{id: string;data: UpdateAlbumRequest}, TContext>, }
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof albumUpdateOne>>, TError,AlbumUpdateOneMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof albumUpdateOne>>,
         TError,
-        {id: string;data: UpdateAlbumRequest},
+        AlbumUpdateOneMutationVariables,
         TContext
       > => {
       return useMutation(getAlbumUpdateOneMutationOptions(options), queryClient);
@@ -369,11 +374,13 @@ export const albumDeleteOne = (
 
 
 
-export const getAlbumDeleteOneMutationOptions = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof albumDeleteOne>>, TError,{id: string}, TContext>, }
-): UseMutationOptions<Awaited<ReturnType<typeof albumDeleteOne>>, TError,{id: string}, TContext> => {
+export const getAlbumDeleteOneMutationKey = () => ['albumDeleteOne'] as const;
 
-const mutationKey = ['albumDeleteOne'];
+export const getAlbumDeleteOneMutationOptions = <TError = ErrorResponse,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof albumDeleteOne>>, TError,AlbumDeleteOneMutationVariables, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof albumDeleteOne>>, TError,AlbumDeleteOneMutationVariables, TContext> => {
+
+const mutationKey = getAlbumDeleteOneMutationKey();
 const {mutation: mutationOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
@@ -383,7 +390,7 @@ const {mutation: mutationOptions} = options ?
 
 
 
-      const mutationFn: MutationFunction<Awaited<ReturnType<typeof albumDeleteOne>>, {id: string}> = (props) => {
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof albumDeleteOne>>, AlbumDeleteOneMutationVariables> = (props) => {
           const {id} = props ?? {};
 
           return  albumDeleteOne(id,)
@@ -399,16 +406,15 @@ const {mutation: mutationOptions} = options ?
     export type AlbumDeleteOneMutationResult = NonNullable<Awaited<ReturnType<typeof albumDeleteOne>>>
 
     export type AlbumDeleteOneMutationError = ErrorResponse
+    export type AlbumDeleteOneMutationVariables = {id: string}
 
-    /**
- * @summary 앨범 삭제
- */
+    /** @summary 앨범 삭제 */
 export const useAlbumDeleteOne = <TError = ErrorResponse,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof albumDeleteOne>>, TError,{id: string}, TContext>, }
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof albumDeleteOne>>, TError,AlbumDeleteOneMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof albumDeleteOne>>,
         TError,
-        {id: string},
+        AlbumDeleteOneMutationVariables,
         TContext
       > => {
       return useMutation(getAlbumDeleteOneMutationOptions(options), queryClient);
