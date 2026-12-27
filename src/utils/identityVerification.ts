@@ -48,7 +48,7 @@ export function isAdultVerificationRequired(error: unknown): boolean {
 export function leavesPageToVerify(): boolean {
   const { userAgent, maxTouchPoints } = window.navigator;
   const isIpadAsMac = userAgent.includes("Macintosh") && maxTouchPoints > 1;
-  return isIpadAsMac || /Android|iPhone|iPad|iPod/.test(userAgent);
+  return isIpadAsMac || /Android|iPhone|iPad|iPod|Mobile|Tablet/.test(userAgent);
 }
 
 export function takePendingVerification(): PendingVerification | null {
