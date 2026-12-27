@@ -112,7 +112,7 @@ export default function FollowingFeed({ feed }: FollowingFeedProps) {
     : [
         {
           label: "신고하기",
-          onClick: () => openReportModal({ refType: "FEED", refId: feed.author.id }),
+          onClick: () => openReportModal({ refType: "FEED", refId: feed.id }),
         },
       ];
 

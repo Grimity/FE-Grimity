@@ -126,8 +126,8 @@ export default function Detail({ id }: DetailProps) {
   };
 
   const handleOpenReportModal = () => {
-    if (!details?.author.id) return;
-    openReportModal({ refType: "FEED", refId: details.author.id });
+    if (!details) return;
+    openReportModal({ refType: "FEED", refId: id });
   };
 
   useEffect(() => {
