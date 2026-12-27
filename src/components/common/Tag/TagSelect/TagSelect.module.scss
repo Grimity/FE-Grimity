@@ -4,7 +4,6 @@
 @use "@/styles/tokens/radius" as radius;
 
 .container {
-  position: relative;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -32,11 +31,10 @@
   padding-left: spacing.$spacing-4;
 
   &.full {
-    position: absolute;
-    right: 0;
-    bottom: 0;
+    flex: none;
     width: 1px;
     min-width: 0;
+    margin-right: -100%;
     padding-left: 0;
   }
 }
