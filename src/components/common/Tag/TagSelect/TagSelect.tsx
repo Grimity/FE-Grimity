@@ -62,6 +62,7 @@ export default function TagSelect({
           onFocus={() => setIsFocused(true)}
           onBlur={() => setIsFocused(false)}
           placeholder={isFull ? undefined : placeholder}
+          aria-label={isFull ? `태그 ${maxTags}개를 모두 추가했어요` : placeholder}
           readOnly={isFull}
         />
       </div>
