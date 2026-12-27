@@ -48,6 +48,11 @@ const MAX_TAG_LENGTH = 20;
 const ADULT_ONLY_MESSAGE = "본인 인증한 생년월일 기준으로 19세 이상만 선택할 수 있어요.";
 const UPLOAD_DESCRIPTION = ["JPG/PNG", "1장 당 10MB 이내", "최대 10장까지 업로드"];
 
+const countSearchKeywordLength = (text: string) =>
+  text.length -
+  (text.match(/[^\uFE0F\uFE0E][\uFE0F\uFE0E]/g)?.length ?? 0) -
+  (text.match(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g)?.length ?? 0);
+
 export default function FeedForm({
   isEditMode,
   initialValues,
@@ -431,14 +436,12 @@ export default function FeedForm({
   const handleAddTag = (rawTag: string) => {
     const newTag = rawTag.replace(/#/g, "").trim();
 
-    const tagLength = [...newTag].length;
-
-    if (tagLength < MIN_TAG_LENGTH) {
+    if (countSearchKeywordLength(newTag.replaceAll(" ", "")) < MIN_TAG_LENGTH) {
       showToast(`태그는 ${MIN_TAG_LENGTH}자부터 입력할 수 있어요`, "error");
       return false;
     }
 
-    if (tagLength > MAX_TAG_LENGTH) {
+    if (newTag.length > MAX_TAG_LENGTH) {
       showToast(`태그는 ${MAX_TAG_LENGTH}자까지 입력할 수 있어요`, "error");
       return false;
     }
