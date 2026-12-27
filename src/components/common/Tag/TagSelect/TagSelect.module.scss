@@ -29,6 +29,11 @@
   flex: 1;
   min-width: 60px;
   padding-left: spacing.$spacing-4;
+
+  &.full {
+    min-width: 0;
+    padding-left: 0;
+  }
 }
 
 .prefix {
