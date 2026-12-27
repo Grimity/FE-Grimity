@@ -31,10 +31,12 @@
   padding-left: spacing.$spacing-4;
 
   &.full {
+    position: sticky;
+    right: spacing.$spacing-16;
     flex: none;
     width: 1px;
     min-width: 0;
-    margin-right: -100%;
+    margin-right: -100vw;
     padding-left: 0;
   }
 }
