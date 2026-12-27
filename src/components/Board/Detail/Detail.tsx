@@ -88,9 +88,9 @@ export default function PostDetail({ id }: PostDetailProps) {
   }, [pathname, refetch]);
 
   const handleOpenReportModal = useCallback(() => {
-    if (!posts?.author.id) return;
-    openReportModal({ refType: "POST", refId: posts.author.id });
-  }, [openReportModal, posts?.author.id]);
+    if (!posts) return;
+    openReportModal({ refType: "POST", refId: id });
+  }, [openReportModal, id, posts]);
 
   const handleLikeClick = useCallback(() => {
     if (!isLoggedIn) {
