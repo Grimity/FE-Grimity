@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import fs from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
@@ -60,16 +61,17 @@ const resolveOnly = (urls) => {
   return `--host-resolver-rules=${[...allowed, "MAP * ~NOTFOUND"].join(", ")}`;
 };
 
-const timestamp = () => new Date().toISOString().replace(/\D/g, "").slice(8, 17);
+const uniqueName = () =>
+  `${new Date().toISOString().replace(/\D/g, "").slice(8, 17)}-${randomUUID().slice(0, 4)}`;
 
 export const openBrowser = async ({ name, isMobile = false }) => {
   const run = readRun();
   await assertServing(run);
   const { chromium } = createRequire(path.join(TOOLS_DIR, "package.json"))("playwright-core");
   const viewport = isMobile ? "mobile" : "pc";
-  const startedAt = timestamp();
-  const session = `${name}-${viewport}-${startedAt}`;
-  const evidenceDir = path.join(run.evidenceDir, `${name}-${viewport}`, startedAt);
+  const openedAs = uniqueName();
+  const session = `${name}-${viewport}-${openedAs}`;
+  const evidenceDir = path.join(run.evidenceDir, `${name}-${viewport}`, openedAs);
   fs.mkdirSync(path.dirname(evidenceDir), { recursive: true });
   fs.mkdirSync(evidenceDir);
 
