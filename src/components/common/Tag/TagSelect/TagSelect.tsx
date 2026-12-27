@@ -24,8 +24,7 @@ export default function TagSelect({
 
     if ((e.key === "Enter" || e.key === " ") && inputValue.trim()) {
       e.preventDefault();
-      onAddTag(inputValue.trim());
-      setInputValue("");
+      if (onAddTag(inputValue.trim()) !== false) setInputValue("");
     } else if (e.key === "Backspace" && !inputValue && tags.length > 0) {
       onRemoveTag(tags.length - 1);
     }
@@ -51,22 +50,22 @@ export default function TagSelect({
           {tag}
         </Tag>
       ))}
-      {!isFull && (
-        <div className={styles.inputWrapper}>
-          <span className={styles.prefix}>#</span>
-          <input
-            ref={inputRef}
-            type="text"
-            className={styles.input}
-            value={inputValue}
-            onChange={(e) => setInputValue(e.target.value)}
-            onKeyDown={handleKeyDown}
-            onFocus={() => setIsFocused(true)}
-            onBlur={() => setIsFocused(false)}
-            placeholder={placeholder}
-          />
-        </div>
-      )}
+      <div className={clsx(styles.inputWrapper, isFull && styles.full)}>
+        {!isFull && <span className={styles.prefix}>#</span>}
+        <input
+          ref={inputRef}
+          type="text"
+          className={styles.input}
+          value={inputValue}
+          onChange={(e) => setInputValue(e.target.value)}
+          onKeyDown={handleKeyDown}
+          onFocus={() => setIsFocused(true)}
+          onBlur={() => setIsFocused(false)}
+          placeholder={isFull ? undefined : placeholder}
+          aria-label={isFull ? `태그 ${maxTags}개를 모두 추가했어요` : placeholder}
+          readOnly={isFull}
+        />
+      </div>
     </div>
   );
 }

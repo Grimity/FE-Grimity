@@ -21,7 +21,7 @@ export default function PopularTag() {
       <Swiper spaceBetween={14} slidesPerView="auto" className={styles.swiper}>
         {data?.map((tag) => (
           <SwiperSlide key={tag.tagName} className={styles.slide}>
-            <Link href={`/search?tab=feed&keyword=${tag.tagName}`}>
+            <Link href={`/search?tab=feed&keyword=${encodeURIComponent(tag.tagName)}`}>
               <Tag tagName={tag.tagName} thumbnail={tag.thumbnail} />
             </Link>
           </SwiperSlide>
