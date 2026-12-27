@@ -36,6 +36,7 @@ import { useToast } from "@/hooks/useToast";
 
 import { removeUrlPrefix } from "@/utils/removeUrlPrefix";
 import { getImageDimensions } from "@/utils/getImageDimensions";
+import { leavesPageToVerify } from "@/utils/identityVerification";
 import { convertToWebP } from "@/utils/convertToWebP";
 
 import styles from "@/components/Upload/FeedForm/FeedForm.module.scss";
@@ -414,7 +415,7 @@ export default function FeedForm({
       return;
     }
     openVerification({
-      description: isMobile
+      description: leavesPageToVerify()
         ? "19금 그림은 본인 인증 후 올릴 수 있어요. 인증 화면으로 이동하면 작성 중인 내용이 사라져요."
         : "19금 그림은 본인 인증 후 올릴 수 있어요.",
       onVerified: async () => {

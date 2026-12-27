@@ -45,6 +45,12 @@ export function isAdultVerificationRequired(error: unknown): boolean {
   return getErrorCode(error) === FeedAdultOnly403ResponseErrorCode.ADULT_VERIFICATION_REQUIRED;
 }
 
+export function leavesPageToVerify(): boolean {
+  const { userAgent, maxTouchPoints } = window.navigator;
+  const isIpadAsMac = userAgent.includes("Macintosh") && maxTouchPoints > 1;
+  return isIpadAsMac || /Android|iPhone|iPad|iPod/.test(userAgent);
+}
+
 export function takePendingVerification(): PendingVerification | null {
   const stored = sessionStorage.getItem(PENDING_KEY);
   sessionStorage.removeItem(PENDING_KEY);
