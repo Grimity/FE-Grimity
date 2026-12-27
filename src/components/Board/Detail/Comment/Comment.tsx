@@ -300,7 +300,7 @@ export default function PostComment({ postId, postWriterId, commentCount }: Post
     if (writer.id === user_id) {
       items.push({ label: "삭제하기", onClick: () => handleCommentDelete(commentId), danger: true });
     } else if (isLoggedIn) {
-      items.push({ label: "신고하기", onClick: () => handleReport(writer.id), danger: true });
+      items.push({ label: "신고하기", onClick: () => handleReport(commentId), danger: true });
     }
 
     return items;
