@@ -27,8 +27,7 @@ export default function Search() {
   const [OGUrl, setOGUrl] = useState(serviceUrl);
   useScrollRestoration("search-scroll");
 
-  const keyword =
-    typeof router.query.keyword === "string" ? decodeURIComponent(router.query.keyword) : "";
+  const keyword = typeof router.query.keyword === "string" ? router.query.keyword : "";
 
   const highlightContextValue = useMemo(
     () => ({
