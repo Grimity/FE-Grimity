@@ -11,7 +11,6 @@ import {
 import { CONFIG } from "@/config";
 
 const PENDING_KEY = "identity_verification_pending";
-const PAGE_LEAVE_GRACE_MS = 3000;
 
 export const IDENTITY_VERIFICATION_CALLBACK_PATH = "/identity-verification";
 
@@ -52,32 +51,30 @@ export function takePendingVerification(): PendingVerification | null {
   return stored ? (JSON.parse(stored) as PendingVerification) : null;
 }
 
-function leavesPageToVerify() {
-  return window.matchMedia("(pointer: coarse)").matches;
-}
-
 function watchForStayOnPage(onStayedOnPage: () => void) {
   const controller = new AbortController();
+  const { signal } = controller;
+  const { navigation } = window;
   const notifyOnce = () => {
-    if (controller.signal.aborted) return;
     controller.abort();
     onStayedOnPage();
   };
-  const startPageLeaveGracePeriod = () => setTimeout(notifyOnce, PAGE_LEAVE_GRACE_MS);
-  const startGracePeriodAfterLeavePromptCloses = () => setTimeout(startPageLeaveGracePeriod);
 
-  if (leavesPageToVerify()) {
-    window.addEventListener("beforeunload", startGracePeriodAfterLeavePromptCloses, {
-      signal: controller.signal,
-    });
-    window.addEventListener(
-      "pageshow",
-      (event) => {
-        if (event.persisted) notifyOnce();
-      },
-      { signal: controller.signal },
-    );
-  }
+  navigation?.addEventListener(
+    "navigate",
+    ({ destination }) => {
+      if (destination.sameDocument) return;
+      navigation.addEventListener("navigateerror", notifyOnce, { signal });
+    },
+    { signal },
+  );
+  window.addEventListener(
+    "pageshow",
+    (event) => {
+      if (event.persisted) notifyOnce();
+    },
+    { signal },
+  );
 
   return () => controller.abort();
 }

@@ -27,8 +27,26 @@ interface AppleIDAuth {
   signIn: () => Promise<AppleIDSignInOnSuccess>;
 }
 
+interface NavigateEvent extends Event {
+  readonly destination: { readonly sameDocument: boolean };
+}
+
+interface Navigation extends EventTarget {
+  addEventListener(
+    type: "navigate",
+    listener: (event: NavigateEvent) => void,
+    options?: AddEventListenerOptions,
+  ): void;
+  addEventListener(
+    type: "navigateerror",
+    listener: (event: ErrorEvent) => void,
+    options?: AddEventListenerOptions,
+  ): void;
+}
+
 declare global {
   interface Window {
+    navigation?: Navigation;
     Kakao: any;
     google: any;
     gtag: (type: string, action: string, params?: Record<string, any>) => void;
